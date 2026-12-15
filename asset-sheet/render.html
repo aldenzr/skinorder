@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skinorder Asset Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--milk:#FBF8F3;--paper:#fff;--mist:#EFEBE5;--ink:#18171C;--ink-2:#5d5a63;
+--mint:#D3EDE0;--mint-d:#2E6B52;--lilac:#E0D7F7;--lilac-d:#5643A0;--powder:#D2E4F7;--powder-d:#2C5A8C;--butter:#F8EAB0;--butter-d:#7A5E00;
+--blush:#F6D9D3;--coral:#E8785F;--ok:#2E6B52;--warn:#8a5a00;--bad:#b3402a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--milk);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;padding:56px 48px 96px}
+.wrap{max-width:1360px;margin:0 auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-bottom:28px;border-bottom:1px solid #e4dfd8;margin-bottom:40px}
+.lock{display:flex;align-items:center;gap:14px}
+.lock img{height:56px}
+.lock span{font:44px/1 'Instrument Serif',serif;letter-spacing:-.01em}
+.meta{font:12px/1.6 'Geist Mono',monospace;color:var(--ink-2);text-align:right;text-transform:uppercase;letter-spacing:.06em}
+h2{font:400 40px/1.1 'Instrument Serif',serif;margin:56px 0 6px}
+h2 em{font-style:italic}
+.lede{color:var(--ink-2);max-width:760px;margin-bottom:24px}
+.label{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.pill{display:inline-block;padding:5px 10px;border-radius:99px;font:500 11px/1 'Geist Mono',monospace;letter-spacing:.04em}
+.ok{background:var(--mint);color:var(--mint-d)} .warn{background:var(--butter);color:var(--butter-d)} .pend{background:var(--lilac);color:var(--lilac-d)} .bad{background:var(--blush);color:var(--bad)}
+.grid{display:grid;gap:16px}
+.products{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--paper);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.stage{border-radius:16px;height:260px;display:grid;place-items:center;overflow:hidden}
+.stage img{max-height:230px;max-width:80%;filter:drop-shadow(0 18px 18px rgba(24,23,28,.12))}
+.s-cleanse{background:var(--mint)} .s-treat{background:var(--lilac)} .s-hydrate{background:var(--powder)} .s-protect{background:var(--butter)}
+.card h3{font:600 15px/1.3 Geist,sans-serif}
+.brand{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px}
+dt{font:11px/1.6 'Geist Mono',monospace;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+dd{font-variant-numeric:tabular-nums}
+.stock{grid-template-columns:repeat(4,1fr)}
+.stock .card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.logo-row{grid-template-columns:1fr 1fr 1.3fr}
+.logo-box{background:var(--paper);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.logo-box .im{height:300px;display:grid;place-items:center;border-radius:16px;background:var(--milk)}
+.logo-box .im img{height:260px}
+.dusk{background:linear-gradient(135deg,#1F2240,#3A3470)!important}
+.dusk img{filter:invert(1)}
+.big{font:400 56px/1 'Instrument Serif',serif}
+.todo{background:var(--paper);border-radius:24px;padding:8px 24px}
+.todo li{list-style:none;display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--mist)}
+.todo li:last-child{border:0}
+.palette{grid-template-columns:repeat(8,1fr)}
+.sw{border-radius:18px;height:110px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:11px/1.4 'Geist Mono',monospace}
+.note{font-size:12.5px;color:var(--ink-2)}
+@media (max-width:1000px){.products,.stock{grid-template-columns:repeat(2,1fr)}.logo-row{grid-template-columns:1fr}.palette{grid-template-columns:repeat(4,1fr)}body{padding:32px 16px}}
+
+/* inline-render overrides: thread supplies the background */
+body{background:none!important;padding:0!important;color:var(--foreground)}
+header,h2,.lede{color:var(--foreground)} .lede,.meta{color:var(--muted-foreground)!important}
+header{border-color:var(--border)!important}
+.lock img{filter:var(--logo-filter,none)}
+@media (prefers-color-scheme:dark){.lock img{filter:invert(1)}}
+.products,.stock{grid-template-columns:repeat(2,1fr)!important}.logo-row{grid-template-columns:1fr!important}.palette{grid-template-columns:repeat(4,1fr)!important}
+h2{font-size:32px} .card,.logo-box,.todo{color:#18171C} .card .note,.logo-box .note{color:#5d5a63}
+</style>
+</head>
+<body><div class="wrap">
+
+<header>
+  <div class="lock"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/logo.svg" alt=""><span>Skinorder</span></div>
+  <div class="meta">Phase 1 · Asset sheet<br>15 Dec 2026 · All dimensions measured from the files</div>
+</header>
+
+<p class="lede"><span class="pill ok">Ready</span> &nbsp;in use as-is &nbsp;·&nbsp; <span class="pill warn">Usable · limit</span> &nbsp;fine with a stated limit &nbsp;·&nbsp; <span class="pill pend">Pending</span> &nbsp;needs your approval &nbsp;·&nbsp; <span class="pill bad">Improve</span> &nbsp;should be replaced. "UHD" here means at least 3840 px on the long side and 2160 px on the short side. Nothing has been upscaled.</p>
+
+<h2>01 · Logo <em>symbol</em></h2>
+<p class="lede">Your PNG was traced to SVG. Neither the outline nor the proportions were redrawn. Rendered back at the original size, the SVG matches the PNG at <b>99.71%</b> pixel overlap (IoU). The 1,275 pixels that differ out of 437,664 inked pixels sit on the anti-aliased edge. Fill colour can switch between black and white; the shape stays locked.</p>
+<div class="grid logo-row">
+  <div class="logo-box"><div class="im"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/logo-orig.png" alt="Original logo PNG"></div><div><div class="label">Original PNG</div><div class="note">1925 × 2000 px · as supplied</div></div><span class="pill ok" style="align-self:flex-start">Kept as master</span></div>
+  <div class="logo-box"><div class="im"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/logo.svg" alt="Traced SVG"></div><div><div class="label">Traced SVG · black</div><div class="note">Vector, cropped to the symbol (889 × 1539 viewBox) · 10.7 KB</div></div><span class="pill ok" style="align-self:flex-start">99.71% match</span></div>
+  <div class="logo-box"><div class="im dusk" style="gap:16px;display:flex;justify-content:center"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/logo.svg" alt="" style="height:120px"><span class="big" style="color:#fff">Skinorder</span></div><div><div class="label">Lockup on dusk · approved wordmark</div><div class="note">Symbol + "Skinorder" in Instrument Serif. Only the fill colour changes here.</div></div><span class="pill ok" style="align-self:flex-start">Ready</span></div>
+</div>
+
+<h2>02 · Products · <em>official packaging, transparent</em></h2>
+<p class="lede">All eight are official packshots: from the brand's own site, or from Sephora (an authorized retailer) where Sephora had a cleaner or larger image of the same packaging. Only the background was removed. The matte was made solid inside, so white packaging can't turn see-through, while every label, colour and pixel of the pack is left untouched. <b>None of the packshots is UHD/4K; the brands don't publish them that large.</b> In layouts, each product is capped at its sharp display size.</p>
+<div class="grid products">
+  <div class="card"><div class="stage s-cleanse"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-krave-cleanser.png" alt=""></div><div class="brand">KraveBeauty · Cleanse</div><h3>Matcha Hemp Hydrating Cleanser</h3><dl><dt>Source</dt><dd>kravebeauty.com (official)</dd><dt>Original</dt><dd>1800 × 2400 · lime background</dd><dt>Cutout</dt><dd>644 × 1798 · transparent</dd><dt>Sharp up to</dt><dd>≈ 900 px tall on 2× screens</dd></dl><span class="pill warn">Usable · limit</span></div>
+  <div class="card"><div class="stage s-treat"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-pc-bha.png" alt=""></div><div class="brand">Paula's Choice · Treat · Breakouts</div><h3>Skin Perfecting 2% BHA Liquid Exfoliant</h3><dl><dt>Source</dt><dd>paulaschoice.com (official)</dd><dt>Original</dt><dd>3000 × 4000 · already transparent</dd><dt>Cutout</dt><dd>932 × 3330 · trimmed only</dd><dt>Sharp up to</dt><dd>≈ 1660 px tall on 2× screens</dd></dl><span class="pill ok">Ready · largest</span></div>
+  <div class="card"><div class="stage s-treat"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-pc-c15.png" alt=""></div><div class="brand">Paula's Choice · Treat · Dullness</div><h3>C15 Brightening Super Booster</h3><dl><dt>Source</dt><dd>paulaschoice.com (official)</dd><dt>Original</dt><dd>2000 × 2667 · white background</dd><dt>Cutout</dt><dd>667 × 2014 · transparent</dd><dt>Note</dt><dd>Pack reads "C15 Super Booster"; the site uses the newer name</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><div class="stage s-treat"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-byoma-serum.png" alt=""></div><div class="brand">BYOMA · Treat · Dryness</div><h3>Hydrating Serum</h3><dl><dt>Source</dt><dd>byoma.com (official)</dd><dt>Original</dt><dd>3000 × 3000 · transparent, with printed shadow</dd><dt>Cutout</dt><dd>663 × 1687 · printed shadow removed</dd><dt>Edge</dt><dd>Base corners cleaned by symmetry (transparency only)</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><div class="stage s-hydrate"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-byoma-gel.png" alt=""></div><div class="brand">BYOMA · Hydrate · AM</div><h3>Moisturising Gel Cream</h3><dl><dt>Source</dt><dd>byoma.com (official)</dd><dt>Original</dt><dd>3000 × 3000 · transparent + eczema seal</dd><dt>Cutout</dt><dd>608 × 2040 · seal and shadow removed</dd><dt>Edge</dt><dd>Base cleaned the same way; pack untouched</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><div class="stage s-treat"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-drjart-cicapair.png" alt=""></div><div class="brand">Dr.Jart+ · Treat · Redness</div><h3>Cicapair™ Intensive Soothing Repair Serum</h3><dl><dt>Source</dt><dd>Sephora (authorized), same pack as drjart.com</dd><dt>Original</dt><dd>2000 × 2000 (drjart.com only serves 1000 × 1000)</dd><dt>Cutout</dt><dd>674 × 1953 · transparent</dd><dt>Gain</dt><dd>2× the official site's resolution, no badge</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><div class="stage s-hydrate"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-drjart-ceramidin.png" alt=""></div><div class="brand">Dr.Jart+ · Hydrate · PM</div><h3>Ceramidin™ Skin Barrier Moisturizing Cream</h3><dl><dt>Source</dt><dd>Sephora (authorized) · 50 mL tube</dd><dt>Original</dt><dd>2000 × 2000 (official: 1000 × 1000 + badge)</dd><dt>Cutout</dt><dd>626 × 1973 · transparent</dd><dt>Price used</dt><dd>$52, the official drjart.com price</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><div class="stage s-protect"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/p-supergoop-unseen.png" alt=""></div><div class="brand">Supergoop! · Protect · AM</div><h3>Unseen Sunscreen SPF 50</h3><dl><dt>Source</dt><dd>Sephora (authorized) · 1.7 fl oz / 50 mL</dd><dt>Original</dt><dd>2000 × 2000 · clean white background</dd><dt>Cutout</dt><dd>821 × 1971 · transparent</dd><dt>Why not official</dt><dd>supergoop.com's 1.7 oz shot has an Allure seal and swatch baked in; removing them made the tube see-through</dd></dl><span class="pill ok">Ready</span></div>
+</div>
+
+<h2>03 · Stock photography · <em>free licences only</em></h2>
+<p class="lede">Unsplash License or Pexels License only; no Unsplash+ (paid). Every dimension below was measured from the downloaded original file. All twelve are at UHD size or above. That alone doesn't make them sharp, though, so I checked each at 100%.</p>
+<div class="grid stock">
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-hero-a2.jpg" alt=""><div class="brand">Hero A · primary</div><h3>Eyes closed, blush haze</h3><dl><dt>Pexels</dt><dd>#20718311 · İlkin Efendiyev</dd><dt>Original</dt><dd>5584 × 8368 · 46.7 MP</dd><dt>100% check</dt><dd>Sharp; fine hair visible on the skin</dd></dl><span class="pill ok">Ready · true high-res</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-hero-a1.jpg" alt=""><div class="brand">Hero · backup</div><h3>Studio, white shirt</h3><dl><dt>Pexels</dt><dd>#39873699 · Alexander Mass</dd><dt>Original</dt><dd>4000 × 6000 · only 812 KB</dd><dt>100% check</dt><dd>Soft, heavily retouched, compressed</dd></dl><span class="pill warn">Backup · not for large use</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-hero-a3.jpg" alt=""><div class="brand">Portrait · alt</div><h3>Bare skin, white background</h3><dl><dt>Pexels</dt><dd>#3785574 · Andrea Piacquadio</dd><dt>Original</dt><dd>5100 × 4200</dd><dt>Note</dt><dd>Direct, neutral gaze; less "personal"</dd></dl><span class="pill warn">Alt</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-portrait-2.jpg" alt=""><div class="brand">Portrait 2 · reviews / steps</div><h3>White top, white background</h3><dl><dt>Unsplash</dt><dd>uaRFLJ1okfI · McFollis</dd><dt>Original</dt><dd>4388 × 5485</dd><dt>Use</dt><dd>Diverse second face; crops well</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-bath-1.jpg" alt=""><div class="brand">Hero C · morning bathroom</div><h3>Tub by a sunlit window</h3><dl><dt>Pexels</dt><dd>#1358912 · Rene Terp</dd><dt>Original</dt><dd>5760 × 3840</dd><dt>Issue</dt><dd>Real morning light, but green foliage outside and a darker floor</dd></dl><span class="pill bad">Improve</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-bath-2.jpg" alt=""><div class="brand">Hero C · alt</div><h3>White marble bathroom</h3><dl><dt>Pexels</dt><dd>#8089072 · Max Vakhtbovych</dd><dt>Original</dt><dd>7309 × 4878</dd><dt>Issue</dt><dd>Clean, but hotel-like; pendant lamps, no morning mood</dd></dl><span class="pill bad">Improve</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-hands.jpg" alt=""><div class="brand">Hands applying</div><h3>Fingertip cream, bright</h3><dl><dt>Pexels</dt><dd>#29755259 · Pırıl Şahin</dd><dt>Original</dt><dd>2730 × 4096</dd><dt>Use</dt><dd>Card or step panel, not full-bleed</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-hands-2.jpg" alt=""><div class="brand">Hands · alt</div><h3>Cream dots, peach background</h3><dl><dt>Pexels</dt><dd>#3762877 · Shiny Diamond</dd><dt>Original</dt><dd>4912 × 7360</dd><dt>Note</dt><dd>Peach background fights the step colours; use cropped</dd></dl><span class="pill warn">Alt</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-tex-gel.jpg" alt=""><div class="brand">Texture · Cleanse (gel)</div><h3>Clear gel with bubbles</h3><dl><dt>Pexels</dt><dd>#15268873 · Allec Gomes</dd><dt>Original</dt><dd>4000 × 6000</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-tex-serum.jpg" alt=""><div class="brand">Texture · Treat (serum)</div><h3>Pipette drip</h3><dl><dt>Pexels</dt><dd>#6387845 · Jill Burrow</dd><dt>Original</dt><dd>5419 × 4480</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-tex-cream.jpg" alt=""><div class="brand">Texture · Hydrate (cream)</div><h3>White cream smear</h3><dl><dt>Unsplash</dt><dd>JiqTLjzEH18 · Jocelyn Morales</dd><dt>Original</dt><dd>4898 × 3265</dd></dl><span class="pill ok">Ready</span></div>
+  <div class="card"><img src="/Users/apple/.t3/scratch/2026-12-14-skinorder-pdf-t3-context-v1-63407009/skinorder/asset-sheet/t/s-tex-lotion.jpg" alt=""><div class="brand">Texture · Protect (SPF)</div><h3>Lotion swatch on arm</h3><dl><dt>Pexels</dt><dd>#3852167 · Anna Shvets</dd><dt>Original</dt><dd>4000 × 6000</dd></dl><span class="pill ok">Ready</span></div>
+</div>
+
+<h2>04 · AI images · <em>awaiting your OK</em></h2>
+<div class="todo"><ul style="padding:0">
+  <li><span class="pill pend">Pending</span><div><b>Noor Haddad portrait</b>: esthetician behind a bright shop counter, natural skin. Max output is <b>2048 px</b> (the tool's limit, so not 4K); used at portrait-card size, where it stays sharp.</div></li>
+  <li><span class="pill pend">Pending</span><div><b>Blank packaging bases</b>: routine box, shipping box, sample kit, with no logo or text. The real SVG symbol and wordmark are placed on them in code, because AI can't reproduce your logo exactly. Max 2048 px.</div></li>
+  <li><span class="pill pend">Cost</span><div>Figma's tool doesn't show a price before each call; it only says cost depends on the model. Plan: <b>about 6–9 generations</b> (Noor 2–3 tries, packaging 1–2 tries each), on the cheapest model that looks realistic. Nothing has been generated yet.</div></li>
+</ul></div>
+
+<h2>05 · Still to <em>improve</em></h2>
+<div class="todo"><ul style="padding:0">
+  <li><span class="pill bad">Hero C</span><div>Neither bathroom photo has the airy, sink-by-the-window morning feel. I'll keep looking for a better free photo. Otherwise Hero C becomes a close-up morning-light portrait using the Hero A source, cropped differently.</div></li>
+  <li><span class="pill warn">Products</span><div>None of the packshots is 4K, because no official source publishes them larger. The BHA is the largest, at 3000 × 4000. Layouts will show each product at or below its sharp size; nothing will be upscaled.</div></li>
+  <li><span class="pill warn">Sources</span><div>Three packshots come from Sephora instead of the brand site (Cicapair, Ceramidin, Unseen). They show the same packaging at higher resolution and without baked-in badges. Prices still come from the official brand sites.</div></li>
+</ul></div>
+
+<h2>06 · Palette · <em>colour carries meaning</em></h2>
+<div class="grid palette">
+  <div class="sw" style="background:#FBF8F3;border:1px solid #e9e4dc">Milk<br>#FBF8F3</div>
+  <div class="sw" style="background:#18171C;color:#fff">Ink<br>#18171C</div>
+  <div class="sw" style="background:#D3EDE0;color:#2E6B52">01 Cleanse<br>#D3EDE0</div>
+  <div class="sw" style="background:#E0D7F7;color:#5643A0">02 Treat<br>#E0D7F7</div>
+  <div class="sw" style="background:#D2E4F7;color:#2C5A8C">03 Hydrate<br>#D2E4F7</div>
+  <div class="sw" style="background:#F8EAB0;color:#7A5E00">04 Protect<br>#F8EAB0</div>
+  <div class="sw" style="background:#F6D9D3;color:#8a3b2c">Blush aura<br>#F6D9D3</div>
+  <div class="sw" style="background:linear-gradient(135deg,#1F2240,#3A3470);color:#fff">Dusk · PM<br>#1F2240</div>
+</div>
+
+</div></body></html>

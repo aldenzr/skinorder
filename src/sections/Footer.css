@@ -1,0 +1,173 @@
+.ft {
+  background: var(--ink);
+  color: var(--milk);
+  padding-top: clamp(72px, 8vw, 120px);
+  overflow: hidden;
+}
+.ft-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 48px;
+  align-items: end;
+  padding-bottom: clamp(48px, 6vw, 88px);
+  border-bottom: 1px solid rgba(251, 248, 243, 0.14);
+}
+.ft-k {
+  font-size: 10.5px;
+  color: rgba(251, 248, 243, 0.55);
+}
+.ft-title {
+  font-size: clamp(34px, 3.8vw, 58px);
+  line-height: 1.04;
+  margin-top: 18px;
+  max-width: 18ch;
+}
+.ft-title em {
+  color: rgba(251, 248, 243, 0.55);
+}
+.ft-field {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(251, 248, 243, 0.4);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.ft-field:focus-within {
+  border-color: var(--milk);
+}
+.ft-field.is-error {
+  border-color: var(--coral);
+}
+.ft-field input {
+  flex: 1;
+  height: 56px;
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--milk);
+  font: 400 18px var(--sans);
+}
+.ft-field input::placeholder {
+  color: rgba(251, 248, 243, 0.45);
+}
+.ft-field button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--milk);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: transform var(--t-fast) var(--ease);
+}
+.ft-field button:hover {
+  transform: rotate(-45deg);
+}
+.ft-note {
+  font-size: 12.5px;
+  color: rgba(251, 248, 243, 0.5);
+  margin-top: 10px;
+}
+.is-error + .ft-note {
+  color: #f3a594;
+}
+.ft-ok {
+  font-family: var(--serif);
+  font-size: 26px;
+}
+
+.ft-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-block: 48px;
+}
+.ft-cols > * {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ft-cols .mono {
+  font-size: 10.5px;
+  color: rgba(251, 248, 243, 0.5);
+  margin-bottom: 6px;
+}
+.ft-cols a,
+.ft-cols button,
+.ft-credits summary {
+  font-size: 15px;
+  color: rgba(251, 248, 243, 0.85);
+  transition: color var(--t-fast) var(--ease);
+  text-align: left;
+}
+.ft-cols a:hover,
+.ft-cols button:hover,
+.ft-credits summary:hover {
+  color: var(--paper);
+}
+.ft-credits summary {
+  cursor: pointer;
+  list-style: none;
+}
+.ft-credits summary::after {
+  content: ' +';
+}
+.ft-credits[open] summary::after {
+  content: ' −';
+}
+.ft-credits ul {
+  margin-top: 10px;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: rgba(251, 248, 243, 0.55);
+}
+
+.ft-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2vw;
+  color: var(--milk);
+  padding-bottom: 2.4vw;
+}
+.ft-mark svg {
+  height: 15.5vw;
+  max-height: 230px;
+  width: auto;
+}
+.ft-mark .serif {
+  font-size: clamp(80px, 19vw, 300px);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+.ft-fine {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  align-items: flex-end;
+  padding: 28px 0 32px;
+  border-top: 1px solid rgba(251, 248, 243, 0.14);
+  font-size: 12.5px;
+  color: rgba(251, 248, 243, 0.5);
+}
+.ft-fine p:first-child {
+  max-width: 760px;
+}
+.ft-fine .mono {
+  font-size: 10px;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .ft-top {
+    grid-template-columns: 1fr;
+  }
+  .ft-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ft-fine {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,310 @@
+/* ─────────────────────────────────────────────────────────────
+   SKINORDER · "Daylight" system
+   A routine is a day: light moving across skin, morning to night.
+   Warm directional light, plaster and travertine, espresso ink.
+   Type: Inter Tight (light, tight) for voice · Instrument Serif
+   italic for one accent word, never a whole headline · Geist Mono
+   for index numbers, captions and figures.
+   ───────────────────────────────────────────────────────────── */
+:root.v2 {
+  --bone: #efe9e0;
+  --plaster: #f6f2ec;
+  --linen: #e4dbcf;
+  --sand: #cdbba3;
+  --clay: #9a7556;
+  --umber: #5d4737;
+  --espresso: #1c1612;
+
+  /* legacy names, re-pointed so shared components (consult, cart, box) inherit the new palette */
+  --milk: var(--bone);
+  --paper: var(--plaster);
+  --mist: var(--linen);
+  --ink: #221b16;
+  --ink-2: #6a5d52;
+  --ink-3: #a29384;
+  --line: rgba(34, 27, 22, 0.14);
+
+  /* steps keep their meaning but move to earth tones; used as small marks, not big fills */
+  --cleanse: #dfe5dc;
+  --cleanse-d: #56705c;
+  --treat: #eadbd3;
+  --treat-d: #8c5a49;
+  --hydrate: #dde2e6;
+  --hydrate-d: #54697a;
+  --protect: #efe1c4;
+  --protect-d: #8a6a2c;
+
+  --sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --r-panel: 2px;
+  --r-card: 2px;
+  --r-pill: 2px;
+  --shadow-soft: 0 1px 0 rgba(34, 27, 22, 0.06), 0 18px 40px -24px rgba(34, 27, 22, 0.25);
+
+  --m: clamp(20px, 3.4vw, 52px); /* page margin */
+  --g: clamp(12px, 1.4vw, 20px); /* column gap */
+  --nav-h: 76px;
+  --promo-h: 0px;
+}
+.v2 body {
+  background: var(--bone);
+  font: 400 16px/1.55 var(--sans);
+  letter-spacing: -0.006em;
+}
+.v2 ::selection {
+  background: var(--sand);
+}
+.v2 :focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 0;
+}
+
+/* ── type ── */
+.v2 .mono {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+}
+.d-display {
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+.d-display em,
+.d-say em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: 1.06em;
+}
+.d-say {
+  font-weight: 300;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+}
+.d-grey {
+  color: var(--ink-3);
+}
+.d-k {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  color: var(--ink-2);
+}
+.d-k b {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.d-fig {
+  color: var(--ink-2);
+  margin-top: 10px;
+}
+
+/* ── controls: square, quiet, one job each ── */
+.v2 .btn {
+  height: 54px;
+  padding: 0 22px 0 24px;
+  gap: 28px;
+  border-radius: 1px;
+  background: var(--espresso);
+  color: var(--plaster);
+  font-weight: 450;
+  font-size: 14.5px;
+  letter-spacing: -0.005em;
+}
+.v2 .btn:hover {
+  transform: none;
+  background: #000;
+}
+.v2 .btn .btn-dot {
+  width: auto;
+  height: auto;
+  background: none;
+  color: inherit;
+}
+.v2 .btn:hover .btn-dot {
+  transform: translateX(4px);
+}
+.d-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+.d-link:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+/* ── layout ── */
+.d-wrap {
+  padding-inline: var(--m);
+}
+.d-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--g);
+}
+
+/* ── header ── */
+.dn {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 25fr) minmax(0, 40fr);
+  align-items: center;
+  padding-inline: var(--m);
+  transition: background 0.5s var(--ease), color 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.dn.is-scrolled {
+  background: color-mix(in srgb, var(--bone) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--line);
+}
+.dn-logo {
+  justify-self: start;
+  color: var(--ink);
+}
+.dn-links {
+  display: flex;
+  padding-left: clamp(18px, 2vw, 36px);
+  gap: clamp(18px, 2.4vw, 40px);
+  font-size: 13.5px;
+}
+.dn-links a,
+.dn-act button {
+  position: relative;
+  padding-block: 6px;
+}
+.dn-links a::after,
+.dn-act .dn-consult::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+.dn-links a:hover::after,
+.dn-act .dn-consult:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.dn-act {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 34px);
+  font-size: 13.5px;
+}
+.dn-bag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.dn-bag .mono {
+  display: inline-block;
+  min-width: 2ch;
+  font-size: 11px;
+}
+.dn-burger {
+  display: none;
+}
+.dn-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--espresso);
+  color: var(--plaster);
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--m) 32px;
+}
+.dn-sheet-top {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dn-sheet nav {
+  margin-top: 6vh;
+  display: grid;
+}
+.dn-sheet nav a {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid rgba(246, 242, 236, 0.14);
+  font: 300 clamp(30px, 8vw, 44px) / 1.1 var(--sans);
+  letter-spacing: -0.04em;
+}
+.dn-sheet nav a .mono {
+  color: rgba(246, 242, 236, 0.5);
+}
+.dn-sheet .btn {
+  margin-top: auto;
+  background: var(--plaster);
+  color: var(--espresso);
+  justify-content: space-between;
+}
+
+@media (max-width: 1200px) {
+  .dn {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 24fr) minmax(0, 36fr);
+  }
+  .dn-links {
+    gap: 18px;
+  }
+}
+@media (max-width: 1100px) {
+  .dn {
+    grid-template-columns: 1fr auto;
+  }
+  .dn-links {
+    display: none;
+  }
+  .dn-links,
+  .dn-consult {
+    display: none;
+  }
+  .dn-burger {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 901px) {
+  /* over the photo plate the bag and consult read light until the page scrolls */
+  .dn:not(.is-scrolled) .dn-act {
+    color: var(--plaster);
+  }
+}
+
+/* ── section rhythm ── */
+.d-sec {
+  padding-block: clamp(96px, 12vw, 200px);
+}
+.d-rule {
+  border-top: 1px solid var(--line);
+}
+
+/* ── shared component overrides (cart, consult, box, footer) ── */
+.v2 .cart,
+.v2 .cs {
+  font-family: var(--sans);
+}
+.v2 .chip {
+  border-radius: 1px;
+}

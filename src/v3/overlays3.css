@@ -1,0 +1,43 @@
+/* Clear dress for the shared overlays (Skin Consult, quick view, bag).
+   Behaviour and markup are untouched; type, edges and light follow the page. */
+.v3 :is(.cs-title, .cs-build h2, .cs-res-title, .qv-name, .cs-visual-n).serif,
+.v3 .cs-step-in .serif,
+.v3 .cs-sum .serif,
+.v3 .cart .serif {
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.v3 .cs-title em,
+.v3 .cs-res-title em,
+.v3 .qv-name em {
+  font-family: var(--sans);
+  font-style: normal;
+  color: var(--ink-2);
+}
+.v3 .cs-opt {
+  background: #fff;
+  border-color: var(--line);
+  border-radius: 18px;
+}
+.v3 .cs-opt[aria-checked='true'] {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+.v3 .cs-visual {
+  border-radius: 28px;
+}
+.v3 .qv {
+  background: #fff;
+  border-radius: 28px;
+}
+.v3 .qv-media {
+  border-radius: 22px;
+  background: linear-gradient(160deg, #f7f3ff, #e2e9fb 55%, #fbe9ef);
+}
+.v3 .cs-step-in {
+  border-radius: 20px;
+}
+.v3 .cart {
+  background: #fff;
+}

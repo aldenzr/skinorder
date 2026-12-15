@@ -1,0 +1,664 @@
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
+import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from 'motion/react'
+import { CONCERNS, PLAN_LABEL, PRODUCTS, brandById, buildRoutine, money, routineSummary, type Daypart, type Product } from '../data/catalog'
+import { QUESTIONS, SUGGEST, isComplete, label, loadAnswers, saveAnswers, tipFor, whyFor, type Answers, type QuestionId } from '../data/consult'
+import { useStore, type ConsultOpen } from '../state/store'
+import { Img } from '../lib/Img'
+import { Lockup } from './Logo'
+import { Arrow, Back, Close, Moon, Sun } from './icons'
+import './Consult.css'
+
+const EASE = [0.22, 1, 0.36, 1] as const
+type Stage = number | 'building' | 'results'
+
+/** The Skin Consult: a guided, four-question routine finder that ends in a shoppable routine. */
+export function Consult() {
+  const { consult } = useStore()
+  return <AnimatePresence>{consult && <Panel key="consult" init={consult} />}</AnimatePresence>
+}
+
+function initialState(init: ConsultOpen): { answers: Answers; stage: Stage } {
+  const saved = loadAnswers()
+  if (init.concern) return { answers: { ...saved, concern: init.concern }, stage: 0 }
+  if (init.product) return { answers: {}, stage: 0 }
+  if (isComplete(saved)) return { answers: saved, stage: 'results' }
+  return { answers: init.results ? saved : {}, stage: 0 }
+}
+
+function Panel({ init }: { init: ConsultOpen }) {
+  const { closeConsult } = useStore()
+  const reduce = useReducedMotion()
+  const [{ answers: a0, stage: s0 }] = useState(() => initialState(init))
+  const [answers, setAnswers] = useState<Answers>(a0)
+  const [stage, setStage] = useState<Stage>(s0)
+  const [dir, setDir] = useState(1)
+  const timer = useRef<number>(0)
+  const root = useRef<HTMLDivElement>(null)
+  // opened from a product: its drops land on the first photo, once
+  const [drip, setDrip] = useState(() => (reduce ? undefined : PRODUCTS.find((x) => x.id === init.product)))
+
+  const go = useCallback((next: Stage, d = 1) => {
+    window.clearTimeout(timer.current)
+    setDrip(undefined)
+    setDir(d)
+    setStage(next)
+  }, [])
+
+  // body lock, focus in, focus back out
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null
+    document.body.style.overflow = 'hidden'
+    root.current?.focus()
+    return () => {
+      document.body.style.overflow = ''
+      window.clearTimeout(timer.current)
+      prev?.focus?.()
+    }
+  }, [])
+
+  // building → results; the hero orbit and the day section follow the consult's answer
+  const { setPicked, setConcern } = useStore()
+  useEffect(() => {
+    if (stage !== 'building') return
+    saveAnswers(answers)
+    if (answers.concern) {
+      setPicked(answers.concern)
+      setConcern(answers.concern)
+    }
+    timer.current = window.setTimeout(() => go('results'), reduce ? 250 : 2100)
+    return () => window.clearTimeout(timer.current)
+  }, [stage, answers, reduce, go, setPicked, setConcern])
+
+  const qIndex = typeof stage === 'number' ? stage : -1
+  const q = qIndex >= 0 ? QUESTIONS[qIndex] : null
+
+  const advance = useCallback(
+    (from: number) => {
+      if (from < QUESTIONS.length - 1) go(from + 1)
+      else go('building')
+    },
+    [go],
+  )
+
+  const pick = (id: QuestionId, v: string) => {
+    setAnswers((a) => ({ ...a, [id]: v }))
+    window.clearTimeout(timer.current)
+    const from = qIndex
+    timer.current = window.setTimeout(() => advance(from), reduce ? 120 : 460)
+  }
+
+  // keyboard: Esc closes, digits answer, Enter continues
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return closeConsult()
+      if (!q) return
+      const n = Number(e.key)
+      if (n >= 1 && n <= q.options.length && !e.metaKey && !e.ctrlKey) pick(q.id, q.options[n - 1].value)
+      if (e.key === 'Enter' && answers[q.id] && (e.target as HTMLElement).getAttribute('role') !== 'radio') advance(qIndex)
+    }
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  })
+
+  const progress = (i: number) => (stage === 'building' || stage === 'results' ? 1 : i < qIndex ? 1 : i === qIndex ? (answers[QUESTIONS[i].id] ? 1 : 0.42) : 0)
+
+  return (
+    <motion.div
+      ref={root}
+      className="cs"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Skin Consult: find your routine"
+      tabIndex={-1}
+      initial={{ clipPath: 'inset(100% 0% 0% 0% round 40px)' }}
+      animate={{ clipPath: 'inset(0% 0% 0% 0% round 0px)' }}
+      exit={{ clipPath: 'inset(0% 0% 100% 0% round 40px)' }}
+      transition={{ duration: reduce ? 0 : 0.75, ease: EASE }}
+    >
+      <header className="cs-top">
+        <Lockup size={26} />
+        <div className="cs-progress" aria-hidden={stage === 'results'}>
+          <div className="cs-bars">
+            {QUESTIONS.map((x, i) => (
+              <span key={x.id} className={`cs-bar step-${x.step}`}>
+                <motion.i initial={false} animate={{ scaleX: progress(i) }} transition={{ duration: 0.7, ease: EASE }} />
+              </span>
+            ))}
+          </div>
+          <p className="mono cs-count" aria-live="polite">
+            {q ? (
+              <>
+                <span className="cs-roll">
+                  <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+                    <motion.span key={qIndex} custom={dir} initial={{ y: dir * 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: dir * -14, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>
+                      {String(qIndex + 1).padStart(2, '0')}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+                <span>&nbsp;/&nbsp;{String(QUESTIONS.length).padStart(2, '0')}</span>
+              </>
+            ) : stage === 'building' ? (
+              'Building'
+            ) : (
+              'Your routine'
+            )}
+          </p>
+        </div>
+        <button className="cs-close" onClick={closeConsult} aria-label="Close the consult">
+          <Close />
+        </button>
+      </header>
+
+      <AnimatePresence mode="wait" initial={false} custom={dir}>
+        {q && (
+          <motion.div key="q" className="cs-q" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
+            <Visual index={qIndex} drip={qIndex === 0 ? drip : undefined} />
+            <div className="cs-q-main">
+              <AnimatePresence mode="wait" custom={dir} initial={false}>
+                <QuestionView
+                  key={q.id}
+                  index={qIndex}
+                  dir={dir}
+                  answers={answers}
+                  onPick={pick}
+                />
+              </AnimatePresence>
+              <footer className="cs-foot">
+                {qIndex > 0 ? (
+                  <button className="cs-back" onClick={() => go(qIndex - 1, -1)}>
+                    <Back /> Back
+                  </button>
+                ) : (
+                  <span className="cs-hint mono">Press 1–{q.options.length} to answer</span>
+                )}
+                <AnswerRail answers={answers} current={qIndex} onJump={(i) => go(i, i < qIndex ? -1 : 1)} />
+                <AnimatePresence>
+                  {answers[q.id] && (
+                    <motion.button
+                      className="btn cs-next"
+                      onClick={() => advance(qIndex)}
+                      initial={{ opacity: 0, x: 12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 12 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                    >
+                      {qIndex === QUESTIONS.length - 1 ? 'See my routine' : 'Continue'}
+                      <span className="btn-dot">
+                        <Arrow />
+                      </span>
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+              </footer>
+            </div>
+          </motion.div>
+        )}
+        {stage === 'building' && isComplete(answers) && <Building key="b" answers={answers} />}
+        {stage === 'results' && isComplete(answers) && (
+          <Results key="r" answers={answers} onEdit={(i) => go(i, -1)} onRetake={() => { setAnswers({}); go(0, -1) }} />
+        )}
+      </AnimatePresence>
+    </motion.div>
+  )
+}
+
+/* ───────────── question screen ───────────── */
+
+function Visual({ index, drip }: { index: number; drip?: Product }) {
+  const q = QUESTIONS[index]
+  return (
+    <div className={`cs-visual step-${q.step}`}>
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={q.id}
+          className="cs-visual-img"
+          initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+          animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+          exit={{ opacity: 0, transition: { delay: 0.8, duration: 0.01 } }}
+          transition={{ duration: 0.9, ease: EASE }}
+        >
+          <motion.div className="cs-visual-zoom" initial={{ scale: 1.18 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: EASE }}>
+            <Img k={q.img} sizes="(max-width: 900px) 100vw, 42vw" alt={q.imgAlt} priority={index === 0} />
+          </motion.div>
+        </motion.div>
+      </AnimatePresence>
+      <AnimatePresence>{drip && <SkinDrops key={drip.id} p={drip} />}</AnimatePresence>
+      <div className="cs-visual-cap">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.p key={q.id} className="serif cs-visual-n" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: 0.7, ease: EASE }}>
+            0{index + 1}
+          </motion.p>
+        </AnimatePresence>
+        <p className="mono">{q.eyebrow}</p>
+      </div>
+    </div>
+  )
+}
+
+function QuestionView({ index, dir, answers, onPick }: { index: number; dir: number; answers: Answers; onPick: (id: QuestionId, v: string) => void }) {
+  const q = QUESTIONS[index]
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const value = answers[q.id]
+  const suggested = q.id === 'concern' && answers.feel ? SUGGEST[answers.feel] : null
+  const fromHero = q.id === 'concern' && value && !answers.feel
+  const sel = Math.max(0, q.options.findIndex((o) => o.value === value))
+
+  useEffect(() => {
+    // put keyboard focus on the current answer (or the first) as each question arrives
+    const t = window.setTimeout(() => refs.current[sel]?.focus({ preventScroll: true }), 420)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.id])
+
+  const onKey = (e: React.KeyboardEvent, i: number) => {
+    const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0
+    if (!d) return
+    e.preventDefault()
+    refs.current[(i + d + q.options.length) % q.options.length]?.focus()
+  }
+
+  return (
+    <motion.div
+      className={`cs-question step-${q.step}`}
+      custom={dir}
+      variants={{
+        enter: (d: number) => ({ opacity: 0, y: d * 40, filter: 'blur(6px)' }),
+        center: { opacity: 1, y: 0, filter: 'blur(0px)' },
+        exit: (d: number) => ({ opacity: 0, y: d * -40, filter: 'blur(6px)' }),
+      }}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={{ duration: 0.5, ease: EASE }}
+    >
+      <p className="mono cs-eyebrow">
+        <span className="cs-step-dot" /> Question {index + 1} of {QUESTIONS.length} · {q.eyebrow}
+      </p>
+      <h2 className="serif cs-title" id={`cs-title-${q.id}`}>
+        {q.title.split(' ').map((w, i) => (
+          <span key={i}>
+            <span className="cs-word">
+              <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.08 + i * 0.045, duration: 0.7, ease: EASE }}>
+                {w}
+              </motion.span>
+            </span>{' '}
+          </span>
+        ))}
+      </h2>
+      <div className={`cs-options n${q.options.length}`} role="radiogroup" aria-labelledby={`cs-title-${q.id}`}>
+        {q.options.map((o, i) => {
+          const on = o.value === value
+          return (
+            <motion.button
+              key={o.value}
+              ref={(el) => {
+                refs.current[i] = el
+              }}
+              role="radio"
+              aria-checked={on}
+              tabIndex={i === sel ? 0 : -1}
+              className="cs-opt"
+              onClick={() => onPick(q.id, o.value)}
+              onKeyDown={(e) => onKey(e, i)}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 + i * 0.05, duration: 0.55, ease: EASE }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <span className="mono cs-opt-k" aria-hidden>
+                {i + 1}
+              </span>
+              <span className="cs-opt-text">
+                <span className="cs-opt-label">{o.label}</span>
+                <span className="cs-opt-sub">{o.sub}</span>
+              </span>
+              {(o.value === suggested || (fromHero && on)) && (
+                <span className="mono cs-opt-tag">{fromHero ? 'Your pick' : 'Fits your answer'}</span>
+              )}
+              <span className="cs-check" aria-hidden>
+                <svg viewBox="0 0 20 20">
+                  <motion.path d="M5.5 10.5l3 3 6-7" initial={false} animate={{ pathLength: on ? 1 : 0 }} transition={{ duration: 0.35, ease: EASE }} />
+                </svg>
+              </span>
+            </motion.button>
+          )
+        })}
+      </div>
+    </motion.div>
+  )
+}
+
+function AnswerRail({ answers, current, onJump }: { answers: Answers; current: number; onJump: (i: number) => void }) {
+  return (
+    <ul className="cs-rail" aria-label="Your answers">
+      <AnimatePresence initial={false}>
+        {QUESTIONS.map((q, i) =>
+          answers[q.id] && i !== current ? (
+            <motion.li key={q.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.3, ease: EASE }}>
+              <button className={`step-${q.step}`} onClick={() => onJump(i)} title={`Change: ${q.title}`}>
+                <span className="mono">{q.short}</span> {label(q.id, answers[q.id])}
+              </button>
+            </motion.li>
+          ) : null,
+        )}
+      </AnimatePresence>
+    </ul>
+  )
+}
+
+/* ───────────── building interstitial ───────────── */
+
+function Building({ answers }: { answers: Required<Answers> }) {
+  const part: Daypart = answers.time === 'pm' ? 'pm' : 'am'
+  const steps = buildRoutine(answers.concern, part)
+  return (
+    <motion.div className="cs-build" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -24, transition: { duration: 0.4 } }} role="status">
+      <p className="mono">Putting it in order</p>
+      <div className="cs-stack">
+        {steps.map((s, i) => (
+          <motion.div
+            key={s.step.id}
+            className={`cs-stack-row step-${s.step.id}`}
+            initial={{ x: i % 2 ? 80 : -80, opacity: 0, rotate: i % 2 ? 3 : -3 }}
+            animate={{ x: 0, opacity: 1, rotate: 0 }}
+            transition={{ delay: 0.15 + i * 0.22, duration: 0.7, ease: EASE }}
+          >
+            <span className="cs-stack-n">{s.step.n}</span>
+            <span className="cs-stack-name">{s.step.name}</span>
+            <motion.span className="cs-stack-prod" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.22 }}>
+              {s.product ? brandById(s.product.brand).name : 'Rests tonight'}
+            </motion.span>
+          </motion.div>
+        ))}
+      </div>
+      <h2 className="serif">
+        Your {label('concern', answers.concern).toLowerCase()} routine, <em>in order.</em>
+      </h2>
+    </motion.div>
+  )
+}
+
+/* ───────────── results ───────────── */
+
+function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; onEdit: (i: number) => void; onRetake: () => void }) {
+  const { addRoutine, addProduct, setCartOpen, closeConsult, lines, setConcern, setHour } = useStore()
+  const parts: Daypart[] = answers.time === 'both' ? ['am', 'pm'] : [answers.time]
+  const [part, setPart] = useState<Daypart>(parts[0])
+  const steps = buildRoutine(answers.concern, part)
+  const sum = routineSummary(answers.concern, answers.time)
+  const key = 'r:' + answers.concern + (answers.time === 'both' ? '' : ':' + answers.time)
+  const inCart = lines.some((l) => l.key === key)
+  const concernName = CONCERNS.find((c) => c.id === answers.concern)!.name
+
+  const viewCart = () => {
+    closeConsult()
+    window.setTimeout(() => setCartOpen(true), 380)
+  }
+  const seeDay = () => {
+    setConcern(answers.concern)
+    setHour(part === 'pm' ? 21.5 : 8)
+    closeConsult()
+    window.setTimeout(() => document.getElementById('routine')?.scrollIntoView({ behavior: 'smooth' }), 420)
+  }
+
+  return (
+    <motion.div className="cs-res" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+      <div className="cs-res-head">
+        <div>
+          <motion.p className="mono cs-eyebrow" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.5 }}>
+            Your routine · {PLAN_LABEL[answers.time]}
+          </motion.p>
+          <h2 className="serif cs-res-title">
+            <span className="cs-line">
+              <motion.span initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ delay: 0.12, duration: 0.8, ease: EASE }}>
+                {concernName} first.
+              </motion.span>
+            </span>
+            <span className="cs-line">
+              <motion.span initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ delay: 0.22, duration: 0.8, ease: EASE }}>
+                <em>Everything in order.</em>
+              </motion.span>
+            </span>
+          </h2>
+          <motion.ul className="cs-answers" aria-label="Your answers, select one to change it" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
+            {QUESTIONS.map((q, i) => (
+              <li key={q.id}>
+                <button className={`step-${q.step}`} onClick={() => onEdit(i)}>
+                  <span className="mono">{q.short}</span> {label(q.id, answers[q.id])}
+                </button>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        {parts.length > 1 && (
+          <LayoutGroup id="cs-day">
+            <div className="cs-day" role="tablist" aria-label="Time of day">
+              {parts.map((p) => (
+                <button key={p} role="tab" aria-selected={part === p} onClick={() => setPart(p)}>
+                  {part === p && <motion.span layoutId="cs-day-pill" className="cs-day-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                  <span className="cs-day-in">
+                    {p === 'am' ? <Sun /> : <Moon />} {p === 'am' ? 'Morning · 4 steps' : 'Night · 3 steps'}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </LayoutGroup>
+        )}
+      </div>
+
+      <ol className="cs-steps">
+        {steps.map((s, i) => (
+          <li key={s.step.id} className={`cs-step step-${s.step.id}${s.product ? '' : ' is-rest'}`}>
+            <motion.div
+              className="cs-step-in cs-glint"
+              style={{ transformOrigin: '0% 50%', ['--gd' as string]: `${1.25 + i * 0.16}s` }}
+              initial={{ opacity: 0, y: 60, rotateY: -62, transformPerspective: 1200 }}
+              animate={{ opacity: 1, y: 0, rotateY: 0 }}
+              transition={{ delay: 0.3 + i * 0.16, duration: 1.05, ease: EASE }}
+            >
+              <p className="cs-step-head">
+                <span className="cs-step-n">{s.step.n}</span>
+                <span>{s.step.name}</span>
+              </p>
+              <AnimatePresence mode="popLayout" initial={false}>
+                {s.product ? (
+                  <StepProduct key={s.product.id + part} p={s.product} answers={answers} delay={0.55 + i * 0.16} onAdd={() => addProduct(s.product!.id)} />
+                ) : (
+                  <motion.div key={'rest' + part} className="cs-rest" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                    <Moon size={22} />
+                    <p className="serif">Sunscreen rests tonight.</p>
+                    <p className="muted">{answers.time === 'pm' ? 'Not in a night box, but daytime skin still needs SPF.' : 'Back every morning, last step.'}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </li>
+        ))}
+      </ol>
+
+      <motion.div className="cs-sum" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.7, duration: 0.7, ease: EASE }}>
+        <div className="cs-sum-text">
+          <p>
+            {sum.count} products from {sum.brands} brands · <s><Count to={sum.total} /></s>
+          </p>
+          <p>
+            Skinorder routine box <b><Count to={sum.box} delay={1.1} /></b> <span className="muted">(demo, 10% off)</span>
+          </p>
+        </div>
+        <div className="cs-sum-actions">
+          <button className="btn-ghost" onClick={onRetake}>
+            Start over
+          </button>
+          <button className="btn-ghost" onClick={seeDay}>
+            See it through the day
+          </button>
+          {inCart ? (
+            <button className="btn cs-add is-in" onClick={viewCart}>
+              In your cart · View
+              <span className="btn-dot">
+                <Arrow />
+              </span>
+            </button>
+          ) : (
+            <button className="btn cs-add" onClick={() => addRoutine(answers.concern, answers.time)}>
+              Add my routine
+              <span className="btn-dot">
+                <Arrow />
+              </span>
+            </button>
+          )}
+        </div>
+      </motion.div>
+
+      <p className="cs-note muted">
+        General guidance for a demo store, not a diagnosis. If your skin often reacts, check with a dermatologist before starting a new active.{' '}
+        <a href="#about" onClick={closeConsult}>
+          Still unsure? Ask Noor, our (fictional) esthetician.
+        </a>
+      </p>
+    </motion.div>
+  )
+}
+
+function StepProduct({ p, answers, delay, onAdd }: { p: Product; answers: Required<Answers>; delay: number; onAdd: () => void }) {
+  const [added, setAdded] = useState(false)
+  const reduce = useReducedMotion()
+  const tip = tipFor(p, answers)
+  return (
+    <motion.div className="cs-prod" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+      <div className="cs-prod-img">
+        {!reduce && (
+          <>
+            <motion.span className="cs-halo" aria-hidden="true" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: [0, 1, 0], scale: [0.4, 1.05, 1.45] }} transition={{ delay: delay + 0.35, duration: 1.5, ease: EASE }} />
+            {SPARK.map((a, k) => (
+              <motion.i
+                key={k}
+                className="cs-spark"
+                aria-hidden="true"
+                initial={{ x: 0, y: 0, opacity: 0, scale: 0.4 }}
+                animate={{ x: Math.cos(a) * 86, y: Math.sin(a) * 70, opacity: [0, 1, 0], scale: [0.4, 1, 0.5] }}
+                transition={{ delay: delay + 0.45 + k * 0.02, duration: 1.2, ease: EASE }}
+              />
+            ))}
+          </>
+        )}
+        <motion.div
+          initial={reduce ? { opacity: 0 } : { y: 50, opacity: 0, scale: 0.82, filter: 'blur(8px)' }}
+          animate={{ y: 0, opacity: 1, scale: 1, filter: 'blur(0px)' }}
+          transition={{ delay, duration: 1.05, ease: EASE }}
+        >
+          <Img k={p.img} sizes="160px" alt={`${brandById(p.brand).name} ${p.name}`} />
+        </motion.div>
+      </div>
+      <p className="mono cs-prod-brand">{brandById(p.brand).name}</p>
+      <p className="cs-prod-name">{p.name}</p>
+      <p className="cs-prod-meta">
+        {p.size} · {money(p.price)}
+      </p>
+      <p className="cs-prod-why">{whyFor(p, answers)}</p>
+      {tip && <p className="cs-prod-tip">{tip}</p>}
+      <button
+        className="cs-prod-add"
+        onClick={() => {
+          onAdd()
+          setAdded(true)
+        }}
+        aria-label={`Add ${p.name} on its own`}
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span key={String(added)} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ duration: 0.2 }}>
+            {added ? 'Added' : 'Add just this'}
+          </motion.span>
+        </AnimatePresence>
+      </button>
+    </motion.div>
+  )
+}
+
+/* ───────────── wow: drops on skin, sparks, count-up ───────────── */
+
+const SPARK = [-2.6, -1.9, -1.2, -0.5, 0.3, 2.9].map((a) => a)
+
+/** A price that counts up to its value as the results arrive. */
+function Count({ to, delay = 0.9 }: { to: number; delay?: number }) {
+  const reduce = useReducedMotion()
+  const [v, setV] = useState(reduce ? to : 0)
+  useEffect(() => {
+    if (reduce) return setV(to)
+    const c = animate(0, to, { duration: 1.4, delay, ease: EASE, onUpdate: setV, onComplete: () => setV(to) })
+    return () => c.stop()
+  }, [to, delay, reduce])
+  return <>{money(Math.round(v * 100) / 100)}</>
+}
+
+// where the drops land on the first photo (% of the panel) and when each one starts to form (s)
+const DRIP = [
+  { x: 33, y: 50, at: 0.75 },
+  { x: 47, y: 61, at: 2.15 },
+  { x: 25, y: 66, at: 3.55 },
+]
+const TIP = 30
+const WAIT = 1.05 // the photo finishes opening first
+
+/** The product hovers over the face, tips, and lets three drops fall; each lands as a dewy sheen. */
+function SkinDrops({ p }: { p: Product }) {
+  const id = useId()
+  const T = 5.1
+  const t = [0, 0.7, 1.6, 2.1, 3.0, 3.5, 4.4, 5.1].map((x) => x / T)
+  return (
+    <motion.div className="cs-drip" aria-hidden="true" exit={{ opacity: 0, transition: { duration: 0.3 } }}>
+      <svg width="0" height="0" style={{ position: 'absolute' }}>
+        <defs>
+          <radialGradient id={id} cx="38%" cy="62%" r="70%">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
+            <stop offset="0.5" stopColor="#fff" stopOpacity="0.4" />
+            <stop offset="1" stopColor="#d9e9ff" stopOpacity="0.7" />
+          </radialGradient>
+        </defs>
+      </svg>
+      <motion.div
+        className="cs-drip-bottle"
+        initial={{ left: `${DRIP[0].x}%`, top: '-40%' }}
+        animate={{
+          left: [0, 0, 0, 1, 1, 2, 2, 2].map((k) => `${DRIP[k].x}%`),
+          top: ['-40%', '4%', '4%', '4%', '4%', '4%', '4%', '-40%'],
+        }}
+        transition={{ delay: WAIT, duration: T, times: t, ease: EASE }}
+      >
+        <Img k={p.img} sizes="120px" alt="" />
+      </motion.div>
+      {DRIP.map((d, i) => (
+        <Fragment key={i}>
+          <motion.span
+            className="cs-drop"
+            style={{ left: `${d.x}%` }}
+            initial={{ top: `${TIP}%`, opacity: 0, scaleX: 0, scaleY: 0 }}
+            animate={{ top: [`${TIP}%`, `${TIP}%`, `${d.y}%`, `${d.y}%`], scaleX: [0, 1, 0.82, 2.4], scaleY: [0, 1, 1.3, 0.15], opacity: [0, 1, 1, 0] }}
+            transition={{ delay: WAIT + d.at, duration: 0.88, times: [0, 0.28, 0.9, 1], ease: ['easeOut', 'easeIn', 'easeOut'] }}
+          >
+            <svg viewBox="0 0 20 28">
+              <path d="M10 0C10 0 19 12 19 18.5A9 9 0 0 1 1 18.5C1 12 10 0 10 0Z" fill={`url(#${CSS.escape(id)})`} stroke="rgba(255,255,255,.95)" strokeWidth=".8" />
+              <ellipse cx="6.6" cy="18.5" rx="2" ry="3.3" fill="#fff" opacity=".9" />
+            </svg>
+          </motion.span>
+          <motion.span
+            className="cs-splat"
+            style={{ left: `${d.x}%`, top: `calc(${d.y}% + 22px)` }}
+            initial={{ opacity: 0, scale: 0.2 }}
+            animate={{ opacity: [0, 0.95, 0.6, 0], scale: [0.2, 1.3, 1.7, 2] }}
+            transition={{ delay: WAIT + d.at + 0.8, duration: 3.4, times: [0, 0.1, 0.55, 1], ease: EASE }}
+          />
+          <motion.span
+            className="cs-ring"
+            style={{ left: `${d.x}%`, top: `calc(${d.y}% + 22px)` }}
+            initial={{ opacity: 0, scale: 0.2 }}
+            animate={{ opacity: [0, 0.9, 0], scale: [0.2, 1.4, 2.8] }}
+            transition={{ delay: WAIT + d.at + 0.8, duration: 1.2, ease: EASE }}
+          />
+        </Fragment>
+      ))}
+      <span className="cs-dew" style={{ animationDelay: `${WAIT + 4.5}s` }} />
+    </motion.div>
+  )
+}

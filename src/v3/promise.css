@@ -1,0 +1,233 @@
+/* ───────────── Our promise: tilted oval + floating cards ───────────── */
+.op {
+  overflow: hidden;
+  padding-bottom: clamp(60px, 7vw, 110px);
+}
+.op .o-h2 {
+  margin-top: 30px;
+}
+.op-stage {
+  position: relative;
+  max-width: 1440px;
+  margin: clamp(40px, 5vw, 70px) auto 0;
+  height: clamp(760px, 66vw, 960px);
+}
+.op-oval {
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  width: min(1040px, 74vw);
+  aspect-ratio: 1.82;
+  margin-left: calc(min(1040px, 74vw) / -2);
+  margin-top: calc(min(1040px, 74vw) / -3.64);
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(60% 70% at 50% 40%, #f5ede5, #ece0d4);
+  will-change: transform;
+}
+/* a cutout of Noor stands inside the oval: her head sits clear, and the oval's edge crops her arms and body */
+.op-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40%;
+  aspect-ratio: 1639 / 2596;
+  translate: -50% -38%;
+}
+.op-photo-in {
+  position: absolute;
+  inset: 0;
+}
+.op-photo picture,
+.op-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.op-line {
+  position: absolute;
+  right: 6%;
+  top: -40px;
+  width: 260px;
+  height: 420px;
+  overflow: visible;
+  pointer-events: none;
+}
+.op-line path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.op-float {
+  position: absolute;
+  z-index: 3;
+  will-change: transform;
+  pointer-events: none;
+}
+.op-float img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.op-float picture {
+  display: block;
+  height: 100%;
+}
+.op-float-1 {
+  right: 13%;
+  top: 2%;
+  height: clamp(150px, 14vw, 210px);
+}
+.op-float-2 {
+  left: 36%;
+  bottom: -2%;
+  height: clamp(120px, 11vw, 170px);
+}
+.op-bob {
+  display: block;
+  height: 100%;
+  animation: op-bob 6s ease-in-out infinite alternate;
+}
+.op-bob-2 {
+  animation-duration: 7.5s;
+  animation-delay: -2s;
+}
+@keyframes op-bob {
+  from {
+    transform: translate3d(0, -8px, 0) rotate(-3deg);
+  }
+  to {
+    transform: translate3d(0, 10px, 0) rotate(3deg);
+  }
+}
+.op-card {
+  position: absolute;
+  z-index: 2;
+  width: clamp(196px, 15.5vw, 240px);
+  will-change: transform;
+}
+.op-card-in {
+  background: #f4f4f4;
+  border-radius: 18px;
+  padding: 20px 22px 24px;
+  text-align: center;
+  transition: transform 0.6s var(--ease), background 0.4s;
+}
+.op-card-in:hover {
+  transform: translateY(-6px);
+  background: #f0eef3;
+}
+.op-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+}
+.op-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.op-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.op-card p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #3f3f3f;
+}
+.op-card-1 {
+  left: 3%;
+  top: 16%;
+}
+.op-card-2 {
+  left: 23%;
+  top: -2%;
+}
+.op-card-3 {
+  right: 3%;
+  top: 50%;
+}
+.op-card-4 {
+  left: 9%;
+  top: 64%;
+}
+.op-credit {
+  text-align: right;
+  max-width: 1440px;
+  margin: 14px auto 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-bob {
+    animation: none;
+  }
+}
+
+/* tablets and phones: the oval on top, the cards as a stack that overlaps its lower edge */
+@media (max-width: 900px) {
+  .op-stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .op-oval {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 30px 0 0;
+    width: 112vw;
+    flex: none;
+  }
+  .op-line {
+    display: none;
+  }
+  .op-float-1 {
+    right: 4%;
+    top: 0;
+    height: 120px;
+  }
+  .op-float-2 {
+    left: 4%;
+    top: 34vw;
+    bottom: auto;
+    height: 96px;
+  }
+  .op-cards {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin-top: -60px;
+  }
+  .op-card {
+    position: relative;
+    inset: auto;
+    width: auto;
+    transform: none !important; /* no parallax once the cards are stacked */
+  }
+  .op-card-in {
+    padding: 22px 22px 26px;
+  }
+  .op-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+  }
+  .op-card-in {
+    height: 100%;
+  }
+}

@@ -1,0 +1,1004 @@
+/* Brief sections added to the Clear page. Built only from the existing tokens,
+   type classes (.o-label / .o-h2 / .o-sub / .o-pill / .o-mini) and step tints. */
+
+/* ───────────── 02 · Your routine ───────────── */
+.oy .o-h2 {
+  margin-top: 30px;
+}
+.oy-pick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 32px auto 0;
+}
+.oy-chip[aria-checked='true'] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.oy-days {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1100px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+}
+.oy-day {
+  border-radius: 40px;
+  padding: clamp(24px, 3vw, 40px);
+  box-shadow: 0 30px 60px -40px rgba(60, 40, 90, 0.25);
+}
+/* morning in the Protect tint; night in ink, so the routine visibly moves from day to night */
+.oy-am {
+  background: linear-gradient(160deg, #fff8f1 0%, #fbe5d4 55%, #fdeef3 100%);
+}
+.oy-pm {
+  background: var(--ink);
+  color: #fff;
+}
+.oy-k {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.oy-pm .oy-k {
+  color: var(--ink-3);
+}
+.oy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.oy-list li {
+  display: grid;
+  grid-template-columns: 56px 6.5em 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(16, 15, 13, 0.1);
+  font-size: 14.5px;
+}
+.oy-pm .oy-list li {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+.oy-thumb {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.oy-thumb-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.oy-thumb-in picture,
+.oy-thumb-in img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10%;
+}
+.oy-step {
+  color: var(--ink-2);
+}
+.oy-pm .oy-step,
+.oy-pm .oy-name {
+  color: var(--ink-3);
+}
+.oy-name {
+  color: var(--ink-2);
+}
+.oy-name b {
+  font-weight: 400;
+  color: var(--ink);
+}
+.oy-pm .oy-name b {
+  color: #fff;
+}
+.oy-sum {
+  margin-top: 32px;
+}
+.oy-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* ───────────── 05 · Brands, as rows under the shelf ───────────── */
+.ob {
+  max-width: 1000px;
+  margin: clamp(56px, 6vw, 88px) auto 0;
+}
+.ob-k {
+  font-weight: 400;
+}
+.ob-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.ob-list li {
+  display: grid;
+  grid-template-columns: 13em 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.ob-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.ob-list .os-brand {
+  justify-self: start;
+}
+.ob-line {
+  margin: 0;
+  font-size: 15px;
+}
+.ob-n {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ───────────── 06 · Thin to thick, inside How it works ───────────── */
+.oo-stack {
+  flex-wrap: wrap;
+}
+.oo-why {
+  flex: 0 0 100%;
+  margin-top: clamp(48px, 5vw, 72px);
+  text-align: center;
+}
+.oo-why > * {
+  max-width: 620px;
+  margin-inline: auto;
+}
+.oo-why .oo-why-t {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 auto 12px;
+}
+
+/* ───────────── 07 · From the counter, heading the oval section ───────────── */
+.op .op-q {
+  max-width: 21em;
+}
+.op-who {
+  margin-top: 18px;
+}
+
+/* ───────────── 01 · Promo bar ───────────── */
+:root.v3 {
+  --pb: 34px;
+}
+.o-promo {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 41;
+  height: var(--pb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--m);
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  transition: translate 0.4s var(--ease);
+}
+.o-promo span {
+  color: var(--ink-3);
+  margin-left: 6px;
+}
+.o-promo.is-hidden {
+  translate: 0 -100%;
+}
+.v3 .o-nav {
+  top: var(--pb);
+  transition:
+    height 0.4s var(--ease),
+    top 0.4s var(--ease),
+    background 0.4s,
+    box-shadow 0.4s;
+}
+.v3 .o-nav.is-scrolled {
+  top: 0;
+}
+.v3 .oh {
+  padding-top: calc(var(--pb) + var(--nav-h) + clamp(40px, 7vh, 96px));
+}
+
+/* ───────────── Shelf additions: step filter, size, add ───────────── */
+.os-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 32px auto 0;
+}
+.os-filter .o-mini[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.os-row {
+  justify-content: safe center;
+}
+.os-meta em {
+  font-style: normal;
+  color: var(--ink-2);
+}
+.os-add {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* ───────────── Footer additions ───────────── */
+.of-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 24px var(--m) 0;
+  font-size: 14px;
+}
+.of-links a {
+  color: var(--ink);
+}
+.of-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .oy-days {
+    grid-template-columns: 1fr;
+  }
+  .oy-list li {
+    grid-template-columns: 48px 1fr auto;
+    gap: 4px 12px;
+  }
+  .oy-thumb {
+    width: 48px;
+    height: 48px;
+    grid-row: span 2;
+  }
+  .oy-name {
+    grid-column: 2;
+  }
+  .oy-price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .ob-list li {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+  }
+  .ob-line {
+    grid-column: 1 / -1;
+  }
+  .ob-n {
+    grid-column: 1;
+  }
+  :root.v3 {
+    --pb: 30px;
+  }
+  .o-promo {
+    font-size: 12px;
+  }
+}
+
+/* ───────────── How it works: interactive motion ───────────── */
+.oo-n {
+  position: relative;
+}
+.oo-step.is-on .oo-n {
+  border-color: transparent;
+}
+.oo-n-ring {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+}
+.oo-card {
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+}
+.oo-card:active {
+  cursor: grabbing;
+}
+.oo-card img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.oo-hint {
+  flex: 0 0 100%;
+  margin-top: 18px;
+}
+.oo-hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .oo-hint-mouse {
+    display: none;
+  }
+  .oo-hint-touch {
+    display: inline;
+  }
+}
+
+/* ───────────── Shelf: depth, float ───────────── */
+.os-row {
+  perspective: 1200px;
+}
+.os-deal {
+  transform-origin: 50% 100%;
+}
+/* each product floats softly in its card, out of step with its neighbours */
+.os-card picture {
+  animation: os-float 6s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+@keyframes os-float {
+  from {
+    transform: translate3d(0, -7px, 0);
+  }
+  to {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .os-card picture {
+    animation: none;
+  }
+}
+
+/* ───────────── Shelf: glide, arc, glint, pill ───────────── */
+.os-row.is-glide {
+  scroll-snap-type: none;
+}
+.os-arc {
+  will-change: transform;
+}
+/* a soft glint sweeps across each card in turn, like light moving along a shelf */
+.os-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.6) 47%, rgba(255, 255, 255, 0) 62%);
+  transform: translateX(-130%);
+  animation: os-glint 8s var(--ease) infinite;
+  animation-delay: calc(var(--i, 0) * 0.45s + 1.4s);
+}
+@keyframes os-glint {
+  0% {
+    transform: translateX(-130%);
+  }
+  26%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+.os-w {
+  display: inline-block;
+}
+.os-filter .o-mini.os-step {
+  position: relative;
+  isolation: isolate;
+}
+.os-filter .o-mini.os-step[aria-pressed='true'] {
+  background: transparent;
+  border-color: transparent;
+}
+.os-pill {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--ink);
+  z-index: -1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .os-card::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ───────────── Quick view: the bottle flies in ───────────── */
+.os-card.is-fly picture {
+  visibility: hidden;
+}
+.qv-fly {
+  position: fixed;
+  z-index: 95;
+  pointer-events: none;
+  will-change: transform;
+}
+.qv-fly picture,
+.qv-fly img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 22px rgba(40, 30, 60, 0.22));
+}
+.qv-bloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  margin: -39% 0 0 -39%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 55%, transparent);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+@media (max-width: 800px) {
+  .qv-bloom {
+    width: 60%;
+    margin: -30% 0 0 -30%;
+  }
+}
+.qv.is-fly .qv-body > * {
+  animation: qv-rise 0.8s var(--ease) both;
+}
+.qv.is-fly .qv-body > :nth-child(2) { animation-delay: 0.45s; }
+.qv.is-fly .qv-body > :nth-child(3) { animation-delay: 0.52s; }
+.qv.is-fly .qv-body > :nth-child(4) { animation-delay: 0.59s; }
+.qv.is-fly .qv-body > :nth-child(5) { animation-delay: 0.66s; }
+.qv.is-fly .qv-body > :nth-child(6) { animation-delay: 0.73s; }
+.qv.is-fly .qv-body > :nth-child(7) { animation-delay: 0.8s; }
+.qv.is-fly .qv-body > :nth-child(8) { animation-delay: 0.87s; }
+.qv.is-fly .qv-body > :first-child { animation-delay: 0.6s; }
+@keyframes qv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ───────────── Consult: drops on skin ───────────── */
+.cs-drip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cs-drip-bottle {
+  position: absolute;
+  width: 15%;
+  height: 26%;
+  margin-left: -7.5%;
+  rotate: 172deg;
+  filter: drop-shadow(0 -14px 16px rgba(24, 23, 28, 0.28));
+}
+.cs-drip-bottle picture,
+.cs-drip-bottle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cs-drop {
+  position: absolute;
+  width: 20px;
+  height: 28px;
+  margin-left: -10px;
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 3px 3px rgba(24, 23, 28, 0.22));
+}
+.cs-drop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cs-splat,
+.cs-ring {
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  margin: -15px 0 0 -30px;
+  border-radius: 50%;
+}
+.cs-splat {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35) 55%, transparent);
+  mix-blend-mode: screen;
+}
+.cs-ring {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+/* the skin catches the light once the drops have landed */
+.cs-dew {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.4) 48%, transparent 64%);
+  mix-blend-mode: soft-light;
+  transform: translateX(-120%);
+  animation: cs-dew 1.8s var(--ease) both;
+}
+@keyframes cs-dew {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ───────────── Consult results: halo, sparks, glint ───────────── */
+.cs-prod-img {
+  position: relative;
+}
+.cs-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  margin: -95px 0 0 -95px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.3) 60%, transparent);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+.cs-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 9px;
+  margin: -4px 0 0 -3px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 35%, #fff, rgba(255, 255, 255, 0.5));
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+.cs-prod-img > div {
+  position: relative;
+}
+.cs-glint {
+  position: relative;
+  overflow: hidden;
+}
+.cs-glint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.65) 47%, transparent 62%);
+  transform: translateX(-130%);
+  animation: cs-glint 1.3s var(--ease) both;
+  animation-delay: var(--gd, 1s);
+}
+@keyframes cs-glint {
+  to {
+    transform: translateX(130%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-glint::after,
+  .cs-dew {
+    display: none;
+  }
+}
+
+/* ───────────── Shelf: hold a bottle to pour ───────────── */
+.os-card {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.os-card img {
+  -webkit-user-drag: none;
+}
+.os-tip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform 0.8s var(--ease);
+}
+.os-card.is-pour .os-tip {
+  transform: translate(-6%, -4%) rotate(128deg) scale(0.72);
+}
+.os-nozzle {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  width: 2px;
+  height: 2px;
+}
+.os-card.is-down .os-nozzle {
+  top: 86%;
+}
+.os-card.is-down.is-pour .os-tip {
+  transform: translate(0, -20%) rotate(14deg) scale(0.78, 0.74);
+}
+.os-drip,
+.os-pool {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.95) 0 16%, transparent 32%), var(--liq);
+}
+.os-drip {
+  width: 10px;
+  height: 13px;
+  margin: -6px 0 0 -5px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  box-shadow: inset 0 -1.5px 2px rgba(24, 23, 28, 0.14), 0 2px 3px rgba(40, 30, 60, 0.16);
+}
+.os-pool {
+  top: 83%;
+  width: 52%;
+  height: 10%;
+  margin: -2% 0 0 -26%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(ellipse at 40% 32%, rgba(255, 255, 255, 0.9) 0 10%, transparent 26%), var(--liq);
+  box-shadow: inset 0 -2px 5px rgba(24, 23, 28, 0.12), 0 4px 8px -2px rgba(40, 30, 60, 0.18);
+}
+.os-try {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.86);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease), translate 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .os-card:hover .os-try {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+.os-card.is-pour .os-try {
+  opacity: 0;
+}
+
+/* ───────────── From the counter: hold a floating bottle to pour ───────────── */
+.op-pour {
+  position: relative;
+  display: block;
+  height: 100%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.op-pour.is-pour {
+  cursor: grabbing;
+}
+.op-pour img {
+  -webkit-user-drag: none;
+}
+.op-tip {
+  position: relative;
+  display: block;
+  height: 100%;
+  transition: transform 0.85s var(--ease);
+}
+.op-pour.is-pour .op-tip {
+  transform: rotate(var(--tip)) scale(0.94);
+}
+.op-nozzle {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 2px;
+  height: 2px;
+}
+.op-try {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% 4px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px -6px rgba(24, 23, 28, 0.25);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease), translate 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .op-pour:hover .op-try {
+    opacity: 1;
+    translate: -50% 10px;
+  }
+}
+.op-pour.is-pour .op-try {
+  opacity: 0;
+}
+.op-drop-at {
+  position: absolute;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.op-drop,
+.op-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.op-drop {
+  width: 11px;
+  height: 14px;
+  margin: -7px 0 0 -5.5px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.95) 0 16%, transparent 32%), var(--liq);
+  box-shadow: inset 0 -1.5px 2px rgba(24, 23, 28, 0.16), 0 2px 4px rgba(40, 30, 60, 0.2);
+}
+.op-ring {
+  width: 34px;
+  height: 12px;
+  margin: -6px 0 0 -17px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--liq), 0 0 0 2.5px rgba(24, 23, 28, 0.06);
+}
+
+/* ───────────── Hero: the product in her hand ───────────── */
+.hc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(620px, calc(100svh - var(--pb) - var(--nav-h)), 900px);
+  margin-top: calc(var(--pb) + var(--nav-h));
+  overflow: hidden;
+  background: radial-gradient(60% 80% at 62% 40%, #fde0cf 0%, #fad7c2 55%, #f8d3bd 100%);
+  isolation: isolate;
+}
+.hc-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 1000 / 630;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+}
+.hc-photo > picture,
+.hc-photo > picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the product stands on her open palm */
+.hc-palm {
+  position: absolute;
+  left: 54.5%;
+  bottom: 31.5%;
+  height: 30%;
+  aspect-ratio: 0.62;
+  translate: -50% 0;
+  z-index: 2;
+}
+.hc-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -14%;
+  width: 190%;
+  height: 46%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.hc-prod {
+  position: absolute;
+  inset: 0;
+}
+.hc-bob {
+  display: block;
+  height: 100%;
+  animation: hc-bob 3.4s ease-in-out infinite alternate;
+}
+@keyframes hc-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-9px);
+  }
+}
+.hc-bob picture,
+.hc-bob img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 16px 14px rgba(120, 60, 40, 0.22));
+}
+.hc-tag-at {
+  position: absolute;
+  left: 37%;
+  top: 79%;
+  z-index: 2;
+}
+.hc-label {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 214px;
+  padding: 12px 44px 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 30px -18px rgba(120, 60, 40, 0.45);
+  text-align: left;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.hc-label-k {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.hc-label-n {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.hc-label-p {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.hc-label-go {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  transition: transform 0.4s var(--ease);
+}
+.hc-label:hover .hc-label-go {
+  transform: rotate(45deg);
+}
+.hc-text {
+  position: relative;
+  z-index: 3;
+  width: min(540px, 42%);
+  margin-left: var(--m);
+}
+.hc-h1 {
+  margin: 0;
+  font-size: clamp(42px, 4.8vw, 76px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.hc-b {
+  font-weight: 600;
+}
+.hc-sub {
+  margin-top: clamp(16px, 1.6vw, 24px);
+  min-height: 3em;
+}
+.hc-sub p {
+  margin: 0;
+  max-width: 30em;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.5;
+  color: #5b4a42;
+}
+.hc-ask {
+  margin: clamp(22px, 2.2vw, 32px) 0 10px;
+  font-size: 12.5px;
+  color: #7a655b;
+}
+.hc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hc-tag {
+  padding: 0;
+  border-radius: 99px;
+}
+.hc-tag > span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.hc-tag:hover > span:not(.is-on),
+.hc-tag > span.is-show {
+  background: #fff;
+  border-color: #fff;
+}
+.hc-tag > span.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.hc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(22px, 2.2vw, 32px);
+}
+.hc-shop {
+  background: rgba(255, 255, 255, 0.45);
+}
+.hc-fine {
+  margin-top: 14px;
+  text-align: left;
+  color: #7a655b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-bob {
+    animation: none;
+  }
+}
+/* mid widths: slide the photo right so her hand clears the text */
+@media (max-width: 1200px) and (min-width: 801px) {
+  .hc-photo {
+    right: -16%;
+  }
+  .hc-tag-at {
+    left: 30%;
+  }
+}
+/* phones: text first, then the photo cropped to her and her hand */
+@media (max-width: 800px) {
+  .hc {
+    display: block;
+    height: auto;
+  }
+  .hc-text {
+    width: auto;
+    margin: 0;
+    padding: 32px var(--m) 8px;
+  }
+  .hc-photo {
+    position: relative;
+    top: auto;
+    right: auto;
+    height: auto;
+    width: 150vw;
+    margin-left: -50vw;
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
+    mask-image: linear-gradient(180deg, #000 82%, transparent);
+  }
+  .hc-tag-at {
+    left: 36%;
+    top: 7%;
+  }
+  .hc-label {
+    width: 168px;
+    padding: 9px 38px 9px 11px;
+  }
+  .hc-label-n {
+    font-size: 13px;
+  }
+}

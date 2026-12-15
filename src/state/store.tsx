@@ -1,0 +1,146 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { type BrandId, type ConcernId, type Plan, type StepId, productById, routineSummary, round2 } from '../data/catalog'
+
+export type CartLine =
+  | { key: string; kind: 'product'; productId: string; qty: number }
+  | { key: string; kind: 'routine'; concern: ConcernId; plan?: Plan; qty: number }
+
+export interface ShopFilter {
+  step: StepId | 'all'
+  brand: BrandId | 'all'
+}
+
+interface Store {
+  /** the concern picked on the hero orbit (null until someone picks) */
+  picked: ConcernId | null
+  setPicked: (c: ConcernId | null) => void
+  /** shop-by-step filters, settable from other sections */
+  shop: ShopFilter
+  setShop: (f: ShopFilter) => void
+  concern: ConcernId
+  setConcern: (c: ConcernId) => void
+  /** hour of day for the routine section, 7..22 */
+  hour: number
+  setHour: (h: number) => void
+  lines: CartLine[]
+  addProduct: (id: string) => void
+  addRoutine: (c: ConcernId, plan?: Plan) => void
+  setQty: (key: string, qty: number) => void
+  remove: (key: string) => void
+  count: number
+  subtotal: number
+  cartOpen: boolean
+  setCartOpen: (o: boolean) => void
+  /** increments on every add, drives the badge pulse */
+  pulse: number
+  /** the guided Skin Consult overlay */
+  consult: ConsultOpen | null
+  openConsult: (o?: ConsultOpen) => void
+  closeConsult: () => void
+}
+
+/** How the consult opens: optionally with a concern already picked (from a hero), or straight to the saved result. */
+export interface ConsultOpen {
+  concern?: ConcernId
+  results?: boolean
+  /** product id when opened from a product: its serum drops onto the first photo */
+  product?: string
+}
+
+const Ctx = createContext<Store | null>(null)
+const KEY = 'skinorder.cart.v1'
+
+export function linePrice(l: CartLine) {
+  return l.kind === 'product' ? productById(l.productId).price : routineSummary(l.concern, l.plan).box
+}
+
+function load(): CartLine[] {
+  try {
+    const raw = localStorage.getItem(KEY)
+    return raw ? (JSON.parse(raw) as CartLine[]) : []
+  } catch {
+    return []
+  }
+}
+
+export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const [concern, setConcern] = useState<ConcernId>('breakouts')
+  const [picked, setPicked] = useState<ConcernId | null>(null)
+  const [shop, setShop] = useState<ShopFilter>({ step: 'all', brand: 'all' })
+  const [hour, setHour] = useState(8)
+  const [lines, setLines] = useState<CartLine[]>(load)
+  const [cartOpen, setCartOpen] = useState(false)
+  const [pulse, setPulse] = useState(0)
+  const [consult, setConsult] = useState<ConsultOpen | null>(() => (location.hash === '#consult' ? {} : null))
+
+  // The consult lives at #consult so the browser Back button closes it.
+  useEffect(() => {
+    const on = () => {
+      if (location.hash !== '#consult') pushed.current = false
+      setConsult((c) => (location.hash === '#consult' ? (c ?? {}) : null))
+    }
+    window.addEventListener('popstate', on)
+    return () => window.removeEventListener('popstate', on)
+  }, [])
+  const pushed = useRef(false)
+  const openConsult = useCallback((o: ConsultOpen = {}) => {
+    if (location.hash !== '#consult') {
+      history.pushState(null, '', '#consult')
+      pushed.current = true
+    }
+    setCartOpen(false)
+    setConsult(o)
+  }, [])
+  const closeConsult = useCallback(() => {
+    setConsult(null)
+    if (location.hash !== '#consult') return
+    if (pushed.current) history.back()
+    else history.replaceState(null, '', location.pathname + location.search)
+    pushed.current = false
+  }, [])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(lines))
+    } catch {
+      /* storage unavailable: cart still works for this visit */
+    }
+  }, [lines])
+
+  const addProduct = useCallback((id: string) => {
+    setLines((ls) => {
+      const key = 'p:' + id
+      const hit = ls.find((l) => l.key === key)
+      return hit ? ls.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { key, kind: 'product', productId: id, qty: 1 }]
+    })
+    setPulse((p) => p + 1)
+  }, [])
+
+  const addRoutine = useCallback((c: ConcernId, plan: Plan = 'both') => {
+    setLines((ls) => {
+      const key = 'r:' + c + (plan === 'both' ? '' : ':' + plan)
+      const hit = ls.find((l) => l.key === key)
+      return hit ? ls.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { key, kind: 'routine', concern: c, plan, qty: 1 }]
+    })
+    setPulse((p) => p + 1)
+  }, [])
+
+  const setQty = useCallback((key: string, qty: number) => {
+    setLines((ls) => (qty <= 0 ? ls.filter((l) => l.key !== key) : ls.map((l) => (l.key === key ? { ...l, qty } : l))))
+  }, [])
+  const remove = useCallback((key: string) => setLines((ls) => ls.filter((l) => l.key !== key)), [])
+
+  const value = useMemo<Store>(() => {
+    const count = lines.reduce((s, l) => s + (l.kind === 'routine' ? routineSummary(l.concern, l.plan).count : 1) * l.qty, 0)
+    const subtotal = round2(lines.reduce((s, l) => s + linePrice(l) * l.qty, 0))
+    return { picked, setPicked, shop, setShop, concern, setConcern, hour, setHour, lines, addProduct, addRoutine, setQty, remove, count, subtotal, cartOpen, setCartOpen, pulse, consult, openConsult, closeConsult }
+  }, [picked, shop, concern, hour, lines, addProduct, addRoutine, setQty, remove, cartOpen, pulse, consult, openConsult, closeConsult])
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
+}
+
+export function useStore() {
+  const s = useContext(Ctx)
+  if (!s) throw new Error('useStore outside StoreProvider')
+  return s
+}

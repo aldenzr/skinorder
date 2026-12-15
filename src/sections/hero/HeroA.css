@@ -1,0 +1,363 @@
+/* Concern colours, registered so the aura can cross-fade smoothly. */
+@property --a1 { syntax: '<color>'; inherits: true; initial-value: #f6d9d3; }
+@property --a2 { syntax: '<color>'; inherits: true; initial-value: #f8eab0; }
+@property --a3 { syntax: '<color>'; inherits: true; initial-value: #d2e4f7; }
+@property --acc { syntax: '<color>'; inherits: true; initial-value: #18171c; }
+
+.ha {
+  --a1: var(--blush);
+  --a2: var(--protect);
+  --a3: var(--hydrate);
+  --acc: var(--ink);
+  transition:
+    --a1 1.2s var(--ease),
+    --a2 1.2s var(--ease),
+    --a3 1.2s var(--ease),
+    --acc 0.6s var(--ease);
+  position: relative;
+  min-height: max(720px, calc(100svh - var(--promo-h)));
+  margin-top: calc(var(--nav-h) * -1);
+  padding-top: var(--nav-h);
+  overflow: hidden;
+  isolation: isolate;
+}
+.ha-aura {
+  position: absolute;
+  inset: -10% -10% 0 -10%;
+  z-index: -1;
+  background:
+    radial-gradient(42% 52% at 74% 44%, color-mix(in srgb, var(--a1) 95%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 96% 8%, color-mix(in srgb, var(--a2) 75%, transparent), transparent 70%),
+    radial-gradient(36% 42% at 12% 96%, color-mix(in srgb, var(--a3) 60%, transparent), transparent 70%);
+}
+.ha[data-c='breakouts'] { --a1: #cdebdc; --a2: #e8f3d2; --a3: #d2e4f7; --acc: var(--cleanse-d); }
+.ha[data-c='dullness'] { --a1: #fbdcc0; --a2: #f8eab0; --a3: #f6d9d3; --acc: #a55a1c; }
+.ha[data-c='dryness'] { --a1: #cfe1f6; --a2: #e6eefb; --a3: #d3ede0; --acc: var(--hydrate-d); }
+.ha[data-c='redness'] { --a1: #f3d3dc; --a2: #e0d7f7; --a3: #f6d9d3; --acc: #a1485f; }
+
+/* a soft wash of the concern colour over the portrait */
+.ha-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 30% 80%, var(--a1), transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.ha-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: calc(max(720px, calc(100svh - var(--promo-h))) - var(--nav-h));
+  padding-block: 24px 40px;
+}
+.ha-eyebrow {
+  color: var(--ink-2);
+  margin-bottom: 22px;
+}
+.ha-title {
+  font-size: clamp(60px, 8.6vw, 136px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+.ha-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.ha-line > span {
+  display: block;
+}
+.ha-sub {
+  max-width: 440px;
+  font-size: 17px;
+  margin-top: 26px;
+}
+.ha-chips {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.ha-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+/* stage */
+.ha-stage {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 620 / 760;
+  justify-self: center;
+}
+.ha-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+}
+.ha-orbit-back {
+  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
+  stroke-width: 1;
+}
+.ha-orbit-front {
+  stroke: color-mix(in srgb, var(--acc) 60%, transparent);
+  stroke-width: 1.2;
+  z-index: 3;
+}
+.ha-mask {
+  position: absolute;
+  left: 17.7%;
+  top: 7%;
+  width: 64.5%;
+  height: 80%;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: rotate(-12deg);
+  z-index: 2;
+  box-shadow: 0 40px 80px -40px rgba(120, 60, 50, 0.35);
+}
+.ha-photo {
+  position: absolute;
+  inset: -12%;
+  transform-origin: 50% 40%;
+}
+.ha-photo picture,
+.ha-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 18%;
+  transform: rotate(12deg) scale(1.08);
+}
+
+/* travelling ring */
+.ha-comet {
+  z-index: 4;
+}
+.ha-comet-ring {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 1.5;
+}
+.ha-comet-glow {
+  fill: color-mix(in srgb, var(--a1) 80%, transparent);
+  stroke: none;
+  filter: blur(4px);
+}
+
+/* nodes on the orbit: the dot sits exactly on the line, the label hangs below */
+.ha-nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.ha-node {
+  position: absolute;
+  pointer-events: auto;
+  translate: -50% -17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 14px;
+}
+.ha-node:nth-child(1) { left: 7.6%; top: 71.19%; }
+.ha-node:nth-child(2) { left: 35.94%; top: 75.05%; }
+.ha-node:nth-child(3) { left: 71.4%; top: 68.9%; }
+.ha-node:nth-child(4) { left: 95.37%; top: 55.97%; }
+.ha-node-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--milk) 80%, transparent);
+}
+.ha-node[aria-checked='false'] .ha-node-dot {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+.ha-node-label {
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  backdrop-filter: blur(8px);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.ha-node[aria-checked='true'] .ha-node-label {
+  background: var(--acc);
+  color: var(--paper);
+}
+.ha-node:hover .ha-node-label {
+  background: var(--paper);
+}
+.ha-node[aria-checked='true']:hover .ha-node-label {
+  background: var(--acc);
+}
+
+/* floating treat product */
+.ha-treat {
+  position: absolute;
+  right: -2%;
+  top: 3%;
+  z-index: 5;
+  width: 176px;
+}
+.ha-treat-float {
+  border-radius: 22px;
+  background: var(--step);
+  padding: 14px 14px 16px;
+  box-shadow: 0 30px 50px -28px rgba(54, 40, 110, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.ha-treat-img {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: radial-gradient(60% 60% at 50% 60%, rgba(255, 255, 255, 0.75), transparent 75%);
+}
+.ha-treat-img img {
+  max-height: 138px;
+  width: auto;
+  filter: drop-shadow(0 14px 12px rgba(24, 23, 28, 0.22));
+}
+.ha-treat-k {
+  font-size: 9.5px;
+  color: var(--step-d);
+  margin-top: 10px;
+}
+.ha-treat-name {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+.ha-treat-meta {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+/* steps card */
+.ha-card {
+  position: absolute;
+  left: -6%;
+  top: 14%;
+  z-index: 5;
+  width: 248px;
+  padding: 16px 16px 14px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: var(--shadow-soft);
+  font-size: 13.5px;
+}
+.ha-card-k {
+  font-size: 10.5px;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.ha-card ol {
+  display: grid;
+  gap: 6px;
+}
+.ha-card li {
+  display: grid;
+  grid-template-columns: 26px 64px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 5px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--step) 75%, transparent);
+}
+.ha-card-n {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--step-d);
+  display: grid;
+  place-items: center;
+  font: 500 11px/1 var(--mono);
+}
+.ha-card-step {
+  font-weight: 500;
+}
+.ha-card-prod {
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ha-card-sum {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.ha-card-sum b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ha-grid {
+    grid-template-columns: 1fr;
+    padding-top: 16px;
+  }
+  .ha-chips {
+    display: flex;
+  }
+  .ha-nodes {
+    display: none;
+  }
+  .ha-stage {
+    max-width: 520px;
+    margin-top: 8px;
+    margin-bottom: 190px;
+  }
+  /* on small screens the routine card tucks under the portrait instead of beside it */
+  .ha-card {
+    left: 0;
+    right: 0;
+    top: 84%;
+    width: auto;
+    font-size: 14px;
+  }
+  .ha-card li {
+    grid-template-columns: 26px 80px 1fr;
+  }
+  .ha-treat {
+    width: 128px;
+    right: -1%;
+    top: 0;
+  }
+  .ha-treat-float {
+    padding: 10px 10px 12px;
+  }
+  .ha-treat-img {
+    height: 96px;
+  }
+  .ha-treat-img img {
+    max-height: 88px;
+  }
+  .ha-treat-name {
+    font-size: 12.5px;
+  }
+  .ha-treat-meta {
+    font-size: 11.5px;
+  }
+}

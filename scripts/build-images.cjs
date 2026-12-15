@@ -1,0 +1,25 @@
+// Responsive derivatives. Never upscales: widths above the source width are skipped.
+const sharp = require('sharp'); const fs = require('fs'); const path = require('path');
+const OUT = 'public/img'; const manifest = {};
+const jobs = [
+  ...fs.readdirSync('assets-src/cutouts-final').map(f => ({ src: 'assets-src/cutouts-final/' + f, key: 'p/' + f.replace('.png', ''), widths: [200, 400, 700, 1000] })),
+  ...['hero-a2', 'portrait-2', 'hands', 'tex-gel', 'tex-serum', 'tex-cream', 'tex-lotion', 'hero-a3', 'hero-palm', 'd-hero', 'd-profile', 'd-night', 'd-skin', 'd-glow', 'd-arm', 'd-wall', 'd-leaf', 'd-neck'].map(f => ({ src: `assets-src/stock/${f}.jpg`, key: 's/' + f, widths: [640, 1080, 1600, 2400, 3200, 3840] })),
+  // Background removed locally with rembg (open source), from Pexels photos hero-a3, d-profile, d-smile (3763156) and portrait-2.
+  ...['face-front', 'face-profile', 'face-smile', 'noor'].map(f => ({ src: `assets-src/faces/${f}.png`, key: 'f/' + f, widths: [640, 1080, 1600, 2400] })),
+];
+(async () => {
+  for (const j of jobs) {
+    const meta = await sharp(j.src).metadata(); const ws = j.widths.filter(w => w <= meta.width);
+    if (!ws.includes(meta.width) && meta.width < j.widths[j.widths.length - 1]) ws.push(meta.width);
+    const dir = path.join(OUT, path.dirname(j.key)); fs.mkdirSync(dir, { recursive: true });
+    for (const w of ws) {
+      const base = path.join(OUT, `${j.key}-${w}`);
+      const im = sharp(j.src).resize({ width: w });
+      await im.clone().avif({ quality: 62, effort: 4 }).toFile(base + '.avif');
+      await im.clone().webp({ quality: 84 }).toFile(base + '.webp');
+    }
+    manifest[j.key] = { w: meta.width, h: meta.height, widths: ws };
+    console.log(j.key, meta.width + 'x' + meta.height, '->', ws.join(','));
+  }
+  fs.writeFileSync('src/data/images.json', JSON.stringify(manifest, null, 1));
+})();

@@ -1,0 +1,123 @@
+.ct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(40px, 6vw, 112px);
+  align-items: start;
+}
+.ct-quote {
+  font-size: clamp(36px, 3.9vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin-top: 24px;
+}
+.ct-quote span {
+  color: var(--ink-3);
+}
+.ct-sign {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.ct-name {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+}
+.ct-sign .mono {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.ct-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(40px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+}
+.ct-notes li + li {
+  border-left: 1px solid var(--line);
+}
+.ct-notes li {
+  height: 100%;
+  padding: 20px 20px 4px;
+}
+.ct-notes li:first-child {
+  padding-left: 0;
+}
+.ct-notes .mono {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.ct-notes h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-top: 14px;
+}
+.ct-notes p {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  margin-top: 6px;
+}
+.ct-ask {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--paper);
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.ct-ask > p {
+  font-size: 17px;
+}
+.ct-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ct-photo {
+  position: sticky;
+  top: 108px;
+}
+.ct-photo-in {
+  aspect-ratio: 4 / 5;
+  border-radius: 28px 28px 220px 28px;
+  overflow: hidden;
+  background: var(--mist);
+}
+.ct-photo-in picture,
+.ct-photo-in img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.ct-cap {
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .ct-grid {
+    grid-template-columns: 1fr;
+  }
+  .ct-photo {
+    position: relative;
+    top: 0;
+    order: -1;
+    max-width: 520px;
+  }
+  .ct-notes {
+    grid-template-columns: 1fr;
+  }
+  .ct-notes li + li {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ct-notes li,
+  .ct-notes li:first-child {
+    padding: 18px 0;
+  }
+}

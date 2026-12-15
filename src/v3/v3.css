@@ -1,0 +1,619 @@
+/* ─────────────────────────────────────────────────────────────
+   SKINORDER · "Clear" system, after Overlay's language
+   White page, one round sans, centred statements, outlined label
+   pills, black pill actions, soft iridescent light on skin.
+   Type: Figtree (free, Google Fonts) · Instrument Serif only in the
+   wordmark.
+   ───────────────────────────────────────────────────────────── */
+:root.v3 {
+  --white: #ffffff;
+  --ink: #100f0d;
+  --ink-2: #737373;
+  --ink-3: #a3a3a3;
+  --line: #e3e3e3;
+  --line-2: #c9c9c9;
+  --soft: #f8f7fa;
+
+  /* legacy names, re-pointed so shared components (consult, cart, box) inherit the palette */
+  --milk: #ffffff;
+  --paper: #ffffff;
+  --mist: #f5f4f7;
+
+  /* steps: pale iridescent tints */
+  --cleanse: #dcf3ea;
+  --cleanse-d: #2f6b55;
+  --treat: #e7e0fb;
+  --treat-d: #5a4a9c;
+  --hydrate: #dde9fb;
+  --hydrate-d: #34598a;
+  --protect: #fbe9dc;
+  --protect-d: #8a5a2c;
+
+  --sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --r-panel: 24px;
+  --r-card: 18px;
+  --r-pill: 999px;
+  --shadow-soft: 0 1px 2px rgba(16, 15, 13, 0.04), 0 18px 40px -22px rgba(16, 15, 13, 0.18);
+
+  --m: clamp(16px, 2.8vw, 40px);
+  --nav-h: 104px;
+  --promo-h: 0px;
+
+  --l1: #cbbcff;
+  --l2: #ffbfdc;
+  --l3: #b9ecff;
+}
+@property --l1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #cbbcff;
+}
+@property --l2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffbfdc;
+}
+@property --l3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #b9ecff;
+}
+
+.v3 body {
+  background: var(--white);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  letter-spacing: 0.005em;
+}
+.v3 ::selection {
+  background: #e7e0fb;
+}
+.v3 :focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 4px;
+}
+.v3 .serif {
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.v3 .lockup .serif,
+.v3 .bx-brand .serif {
+  font-family: var(--serif);
+  letter-spacing: -0.01em;
+}
+.v3 .mono {
+  font-family: var(--sans);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 13px;
+}
+
+/* ── type ── */
+.o-h1 {
+  font-size: clamp(44px, 4.75vw, 68px);
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  font-weight: 400;
+  margin: 0;
+}
+.o-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.o-line > span {
+  display: block;
+}
+.o-h2 {
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  margin: 0 auto;
+  text-align: center;
+  max-width: 15em;
+  text-wrap: balance;
+}
+.o-sub {
+  color: var(--ink-2);
+  font-size: 16px;
+  text-align: center;
+  max-width: 34em;
+  margin: 0 auto;
+}
+.o-fine {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  text-align: center;
+  margin: 0;
+}
+.o-credit {
+  font-size: 11px;
+  color: var(--ink-3);
+  margin: 0;
+}
+
+/* ── controls ── */
+.o-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  font: 400 17px/1 var(--sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s var(--ease);
+}
+.o-pill:active {
+  transform: scale(0.98);
+}
+.o-pill-dark {
+  background: var(--ink);
+  color: #fff;
+}
+.o-pill-dark:hover {
+  background: #2b2925;
+}
+.o-pill-line {
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+  background: #fff;
+}
+.o-pill-line:hover {
+  border-color: var(--ink);
+}
+.o-pill-wide {
+  width: 100%;
+}
+.o-label {
+  display: table;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--ink);
+  background: #fff;
+}
+.o-mark {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 26px;
+}
+
+/* ── header ── */
+.o-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  padding: 0 var(--m);
+  transition:
+    height 0.4s var(--ease),
+    background 0.4s,
+    box-shadow 0.4s;
+}
+.o-nav.is-scrolled {
+  height: 76px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.o-logo {
+  color: var(--ink);
+}
+.o-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  font-size: 15px;
+}
+.o-links > a {
+  position: relative;
+}
+.o-links > a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease);
+}
+.o-links > a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.o-links .o-pill {
+  height: 56px;
+  margin-left: 12px;
+}
+.o-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.o-bag-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+}
+.o-nav-m {
+  display: none;
+  align-items: center;
+  gap: 22px;
+}
+.o-menu {
+  font-size: 16px;
+}
+.o-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 26px var(--m) 32px;
+}
+.o-sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.o-sheet nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: auto 0;
+}
+.o-sheet nav a {
+  font-size: 40px;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 960px) {
+  .o-links {
+    display: none;
+  }
+  .o-nav-m {
+    display: flex;
+  }
+  :root.v3 {
+    --nav-h: 84px;
+  }
+}
+
+/* ── sections ── */
+.o-sec {
+  padding: clamp(72px, 8vw, 120px) var(--m) 0;
+  position: relative;
+}
+
+/* ───────────── Hero ───────────── */
+.oh {
+  padding-top: calc(var(--nav-h) + clamp(40px, 7vh, 96px));
+  position: relative;
+  overflow: hidden;
+}
+.oh[data-c='breakouts'] {
+  --l1: #cdf3e2;
+  --l2: #e3d6ff;
+  --l3: #ffd3e8;
+}
+.oh[data-c='dullness'] {
+  --l1: #ffdcc0;
+  --l2: #ffcbe0;
+  --l3: #fff1c9;
+}
+.oh[data-c='dryness'] {
+  --l1: #cfdcff;
+  --l2: #ffd4e8;
+  --l3: #d6f3ff;
+}
+.oh[data-c='redness'] {
+  --l1: #d9f5e9;
+  --l2: #e4dcff;
+  --l3: #dcebff;
+}
+.oh-head {
+  text-align: center;
+  padding: 0 var(--m);
+  position: relative;
+  z-index: 6;
+}
+.oh-sub {
+  margin: 26px auto 0;
+  min-height: 3em;
+  max-width: 36em;
+  color: var(--ink-2);
+}
+.oh-sub p {
+  margin: 0;
+}
+.oh-cta {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+.oh-cta-shop {
+  min-width: 320px;
+  justify-content: flex-start;
+  padding-left: 22px;
+  color: var(--ink-2);
+}
+
+.oh-stage {
+  position: relative;
+  margin: clamp(24px, 4vh, 56px) var(--m) 0;
+  transition: --l1 1.2s, --l2 1.2s, --l3 1.2s;
+}
+.oh-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.oh-ring path {
+  fill: none;
+  stroke: #bdbdbd;
+  stroke-width: 1;
+}
+.oh-ring-back {
+  z-index: 1;
+}
+.oh-ring-back path {
+  stroke: #d4d4d4;
+}
+.oh-face {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.oh-face img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 94%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 94%);
+}
+/* iridescent light, cut to the silhouette so it only ever lands on skin */
+.oh-light {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  -webkit-mask: url('/img/f/face-front-1080.webp') 0 0 / 100% 100%;
+  mask: url('/img/f/face-front-1080.webp') 0 0 / 100% 100%;
+  overflow: hidden;
+}
+.oh-light-band {
+  position: absolute;
+  left: 36%;
+  width: 32%;
+  top: 43%;
+  height: 22%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 7%, rgba(255, 255, 255, 0.35) 7% 8%),
+    linear-gradient(90deg, transparent, var(--l1) 18%, var(--l2) 42%, var(--l3) 62%, var(--l1) 82%, transparent);
+  filter: blur(14px) saturate(1.6);
+  opacity: 1;
+  animation: oh-drift 9s ease-in-out infinite alternate;
+}
+.oh-light::after {
+  /* a second, screen-blended pass gives the pearly lift on the cheeks */
+  content: '';
+  position: absolute;
+  left: 40%;
+  width: 24%;
+  top: 47%;
+  height: 14%;
+  background: radial-gradient(closest-side, var(--l2), transparent);
+  filter: blur(16px);
+  opacity: 0.9;
+}
+.oh-light-sweep {
+  position: absolute;
+  inset: 20% 30%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  filter: blur(10px);
+}
+@keyframes oh-drift {
+  from {
+    transform: translate(-3%, -2%) skewY(-2deg);
+  }
+  to {
+    transform: translate(3%, 3%) skewY(2deg);
+  }
+}
+
+.oh-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.oh-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.oh-item-in {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform-origin: 0 100%;
+}
+.oh-prod {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  translate: -50% 0;
+}
+.oh-prod picture {
+  display: block;
+}
+.oh-prod img {
+  display: block;
+  max-width: none;
+  filter: drop-shadow(0 14px 12px rgba(30, 20, 40, 0.16));
+}
+.oh-shadow {
+  position: absolute;
+  left: -40px;
+  width: 80px;
+  bottom: -8px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 30, 50, 0.22), transparent);
+}
+.oh-step {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  translate: -50% 0;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* concern stops on the near arc */
+.oh-stops-d {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.oh-stops-d .oh-stop {
+  position: absolute;
+  translate: -50% -14px;
+  width: 220px;
+  pointer-events: auto;
+  border-radius: 14px;
+}
+.oh-stops-d .oh-stop:nth-child(1) { left: var(--x0); top: var(--y0); }
+.oh-stops-d .oh-stop:nth-child(2) { left: var(--x1); top: var(--y1); }
+.oh-stops-d .oh-stop:nth-child(3) { left: var(--x2); top: var(--y2); }
+.oh-stops-d .oh-stop:nth-child(4) { left: var(--x3); top: var(--y3); }
+.oh-stop-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+.oh-glyph {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+  transition:
+    transform 0.6s var(--ease),
+    color 0.5s;
+}
+.oh-stop-in:hover .oh-glyph {
+  transform: rotate(18deg) scale(1.12);
+}
+.oh-stop-name {
+  margin-top: 28px;
+  font-size: 19px;
+  letter-spacing: 0.005em;
+  transition: color 0.5s;
+}
+.oh-stop-note {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  max-width: 15em;
+  transition: color 0.5s;
+}
+.oh-stop-in.is-off .oh-glyph,
+.oh-stop-in.is-off .oh-stop-name {
+  color: var(--ink-3);
+}
+.oh-stop-in.is-off .oh-stop-note {
+  color: #c4c4c4;
+}
+.oh-stop-in.is-on .oh-glyph {
+  transform: scale(1.18);
+}
+.oh-stop-in.is-on .oh-stop-name {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.oh-stop:focus-visible {
+  outline-offset: 8px;
+}
+.oh-credit {
+  position: absolute;
+  right: var(--m);
+  bottom: 18px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+/* phones: the ring keeps the products; the four concerns sit in a grid below */
+.oh-stops-m {
+  position: relative;
+  z-index: 6;
+  padding: 0 var(--m);
+  margin-top: 8px;
+}
+.oh-stops-m .oh-stops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 16px;
+}
+.oh-stops-m .oh-stop {
+  display: block;
+  text-align: center;
+}
+
+.oh-stops-m .oh-stop-name {
+  margin-top: 12px;
+  font-size: 17px;
+}
+.oh-stops-m .oh-stop-note {
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+@media (max-width: 700px) {
+  .oh-cta {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .oh-cta-shop {
+    min-width: 0;
+    justify-content: center;
+    padding-left: 30px;
+  }
+  .oh-credit {
+    display: none;
+  }
+}

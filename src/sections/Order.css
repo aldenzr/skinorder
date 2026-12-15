@@ -1,0 +1,211 @@
+.od {
+  position: relative;
+  height: 320vh;
+  background: var(--mist);
+}
+.od-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.od-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+}
+.od .sh {
+  grid-template-columns: 1fr;
+  margin-bottom: 36px;
+}
+.od-rules {
+  display: grid;
+  gap: 4px;
+}
+.od-rules li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  opacity: 0.38;
+  transition: opacity var(--t-mid) var(--ease);
+}
+.od-rules li.is-done {
+  opacity: 0.6;
+}
+.od-rules li.is-on {
+  opacity: 1;
+}
+.od-n {
+  font-size: 11px;
+  padding-top: 5px;
+  color: var(--step-d);
+}
+.od-rules h3 {
+  font-size: 19px;
+  font-weight: 500;
+}
+.od-rules p {
+  color: var(--ink-2);
+  font-size: 15px;
+  margin-top: 4px;
+  max-width: 46ch;
+}
+.od-progress {
+  height: 2px;
+  margin-top: 18px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.od-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+/* the visual: an annotated circle, Baré-style */
+.od-visual {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.od-circle {
+  position: absolute;
+  left: 0;
+  top: 17%;
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  overflow: hidden;
+}
+.od-skin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  bottom: 0;
+  background: linear-gradient(#f1c9bb, #e7b1a2 60%, #d99a8b);
+}
+.od-skin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(176deg, transparent 0 18px, rgba(255, 255, 255, 0.16) 18px 19px);
+}
+.od-skin-k {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  translate: -50% 0;
+  font-size: 10px;
+  color: rgba(24, 23, 28, 0.45);
+}
+.od-residue {
+  position: absolute;
+  inset: 0;
+}
+.od-residue i {
+  position: absolute;
+  width: 14px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(120, 82, 54, 0.45);
+}
+.od-layer {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  border-radius: 999px 999px 8px 8px;
+  background: var(--step);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 14px -8px var(--step-d);
+  transform-origin: 50% 100%;
+}
+.od-treat {
+  bottom: 38%;
+  height: 3%;
+}
+.od-hydrate {
+  bottom: 41%;
+  height: 7%;
+}
+.od-protect {
+  bottom: 48%;
+  height: 10%;
+}
+.od-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.od-leaders polyline {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.od-leaders circle {
+  fill: var(--ink);
+}
+.od-note {
+  position: absolute;
+  left: 66%;
+  right: 0;
+  padding-left: 4%;
+  display: grid;
+  gap: 3px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.od-note .mono {
+  font-size: 10.5px;
+  color: var(--step-d);
+}
+
+@media (max-width: 900px) {
+  .od {
+    height: 300vh;
+  }
+  .od-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .od .sh {
+    margin-bottom: 12px;
+  }
+  .od .sh-title {
+    font-size: 40px;
+    margin-top: 12px;
+  }
+  .od-visual {
+    order: -1;
+    width: min(100%, 380px);
+  }
+  .od-rules li {
+    display: none;
+    opacity: 1;
+    border-top: 0;
+  }
+  .od-rules li.is-on {
+    display: grid;
+  }
+  .od-note {
+    font-size: 12px;
+  }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .od-rules li {
+    padding: 9px 0;
+  }
+  .od-rules p {
+    font-size: 14px;
+  }
+}
