@@ -16,8 +16,9 @@ interface Props extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src' | 
 export function Img({ k, sizes, alt, priority, ...rest }: Props) {
   const e = M[k]
   if (!e) throw new Error(`Missing image ${k}`)
-  const set = (ext: string) => e.widths.map((w) => `/img/${k}-${w}.${ext} ${w}w`).join(', ')
-  const fallback = `/img/${k}-${e.widths[Math.min(1, e.widths.length - 1)]}.webp`
+  const base = `${import.meta.env.BASE_URL}img/`
+  const set = (ext: string) => e.widths.map((w) => `${base}${k}-${w}.${ext} ${w}w`).join(', ')
+  const fallback = `${base}${k}-${e.widths[Math.min(1, e.widths.length - 1)]}.webp`
   return (
     <picture>
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
