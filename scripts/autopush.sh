@@ -10,10 +10,14 @@ LOCK="$REPO/.git/autopush.lock"
 mkdir "$LOCK" 2>/dev/null || exit 0   # another push is running; it will pick this change up
 (
   trap 'rmdir "$LOCK"' EXIT
-  sleep 3   # let quick consecutive edits land in one commit
-  git add -A
-  git diff --cached --quiet && exit 0
-  files=$(git diff --cached --name-only | head -3 | xargs -n1 basename | paste -sd, -)
-  git commit -qm "Update ${files}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin main
+  # Loop so edits made while a push is running are not left behind.
+  while :; do
+    sleep 3   # let quick consecutive edits land in one commit
+    git add -A
+    git diff --cached --quiet && exit 0
+    files=$(git diff --cached --name-only | head -3 | xargs -n1 basename | paste -sd, -)
+    git commit -qm "Update ${files}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || exit 1
+    git push -q origin main || exit 1
+  done
 ) >>"$REPO/.git/autopush.log" 2>&1 &
 exit 0
