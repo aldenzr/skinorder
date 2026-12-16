@@ -161,8 +161,8 @@ export function Morph({ keys, index }: { keys: string[]; index: number }) {
     let busy = false
     let next: number | null = null
     let disposed = false
-    let pos = new Float32Array(M * 2) // last target positions, clip space
-    let colr = new Float32Array(M * 3)
+    let pos: Float32Array = new Float32Array(M * 2) // last target positions, clip space
+    let colr: Float32Array = new Float32Array(M * 3)
 
     const fit = () => {
       const dpr = Math.min(1.5, devicePixelRatio || 1)
