@@ -1,11 +1,13 @@
 /**
  * The Skin Consult: four questions that lead to one routine.
- * Products always come from the same catalog logic as the rest of the site (concern → Treat,
- * time of day → which half of the routine). Skin feel and sensitivity personalise the
- * explanation and the "how to start" tips; they never swap in products we don't stock.
+ * Products always come from the same catalog logic as the rest of the site:
+ *   concern → the Treat product, time of day → which half of the routine,
+ *   skin feel → moisturiser texture (tight keeps the richer cream, shiny keeps the light gel).
+ * Sensitivity changes how to start (reason + tip), never which active you get: each active
+ * is matched to the concern you chose, so swapping it would no longer answer your question.
  * General guidance only, not medical advice.
  */
-import { type ConcernId, type Plan, type Product, type StepId } from './catalog'
+import { type ConcernId, type Daypart, type Fit, type Plan, type Product, type StepId } from './catalog'
 
 export type Feel = 'tight' | 'shiny' | 'tzone' | 'flushed' | 'comfortable' | 'changes'
 export type Reacts = 'rarely' | 'sometimes' | 'often'
@@ -114,18 +116,41 @@ export const isComplete = (a: Answers): a is Required<Answers> => !!(a.feel && a
 export const label = (q: QuestionId, v: string | undefined) =>
   QUESTIONS.find((x) => x.id === q)!.options.find((o) => o.value === v)?.label ?? ''
 
+/**
+ * Moisturiser texture from skin feel, only when it changes the routine you chose:
+ * tight skin keeps the richer cream in the morning too; shiny skin keeps the light gel at night too.
+ */
+export function fitFor(a: Required<Answers>): Fit | undefined {
+  if (a.feel === 'tight' && a.time !== 'pm') return 'rich'
+  if ((a.feel === 'shiny' || a.feel === 'tzone') && a.time !== 'am') return 'light'
+  return undefined
+}
+
+/** One line on what your answers changed, shown above the steps. */
+export function fitNote(a: Required<Answers>): string | null {
+  const fit = fitFor(a)
+  if (fit === 'rich') return 'Your skin feels tight by midday, so the richer cream replaces the light gel in the morning.'
+  if (fit === 'light') return 'Your skin gets shiny, so the light gel replaces the heavier night cream.'
+  return null
+}
+
 /** Why this product is in *your* routine. */
-export function whyFor(p: Product, a: Required<Answers>): string {
+export function whyFor(p: Product, a: Required<Answers>, part: Daypart): string {
   switch (p.step) {
     case 'cleanse':
       if (a.feel === 'tight') return 'Non-stripping, so washing never adds to the tightness.'
       if (a.feel === 'shiny' || a.feel === 'tzone') return "Lifts the day's oil without leaving skin squeaky."
-      if (a.reacts === 'often') return 'A gentle, low-fuss start for skin that reacts easily.'
+      if (a.reacts === 'often' || a.feel === 'flushed') return 'A gentle, low-fuss start for skin that reacts easily.'
       return 'A gentle start that leaves skin ready for the next step.'
     case 'treat':
-      return `Your focus is ${label('concern', a.concern).toLowerCase()}, so this is the step that changes for you.`
+      // the brand's own positioning, matched to the focus you picked (no new claims)
+      return `You picked ${label('concern', a.concern).toLowerCase()}. ${p.forLine}: ${p.quote.charAt(0).toLowerCase() + p.quote.slice(1)}.`
     case 'hydrate':
-      if (p.slot === 'am') return a.feel === 'shiny' ? 'A gel texture that stays light on oily skin.' : 'Light enough to sit under sunscreen.'
+      if (part === 'am') {
+        if (p.slot === 'pm') return 'Your skin feels tight, so the richer cream stays on in the morning too.'
+        return a.feel === 'shiny' || a.feel === 'tzone' ? 'A gel texture that stays light on oily skin.' : 'Light enough to sit under sunscreen.'
+      }
+      if (p.slot === 'am') return 'Your skin gets shiny, so the light gel stays on at night too.'
       return a.feel === 'tight' ? 'Richer, to keep tight skin comfortable overnight.' : 'Richer, to close the night routine.'
     case 'protect':
       return 'Every morning, last step, even when it’s cloudy.'

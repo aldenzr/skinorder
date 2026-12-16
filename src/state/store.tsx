@@ -1,10 +1,19 @@
 import { flyToBag } from '../lib/flyToBag'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { type BrandId, type ConcernId, type Plan, type StepId, productById, routineSummary, round2 } from '../data/catalog'
+import { type BrandId, type ConcernId, type Fit, type Plan, type StepId, productById, routineSummary, round2 } from '../data/catalog'
 
 export type CartLine =
   | { key: string; kind: 'product'; productId: string; qty: number }
-  | { key: string; kind: 'routine'; concern: ConcernId; plan?: Plan; qty: number }
+  | { key: string; kind: 'routine'; concern: ConcernId; plan?: Plan; fit?: Fit; weeks?: number; qty: number }
+
+/** Optional extras on a routine box: moisturiser texture from the consult, refill cadence from the box. */
+export interface RoutineOpts {
+  fit?: Fit
+  weeks?: number
+}
+
+export const routineKey = (c: ConcernId, plan: Plan = 'both', o: RoutineOpts = {}) =>
+  'r:' + c + (plan === 'both' ? '' : ':' + plan) + (o.fit ? ':' + o.fit : '') + (o.weeks ? ':w' + o.weeks : '')
 
 export interface ShopFilter {
   step: StepId | 'all'
@@ -26,7 +35,7 @@ interface Store {
   lines: CartLine[]
   /** both return the ms until the flying product lands in the Bag (0 if it doesn't fly) */
   addProduct: (id: string) => number
-  addRoutine: (c: ConcernId, plan?: Plan) => number
+  addRoutine: (c: ConcernId, plan?: Plan, o?: RoutineOpts) => number
   setQty: (key: string, qty: number) => void
   remove: (key: string) => void
   count: number
@@ -53,7 +62,7 @@ const Ctx = createContext<Store | null>(null)
 const KEY = 'skinorder.cart.v1'
 
 export function linePrice(l: CartLine) {
-  return l.kind === 'product' ? productById(l.productId).price : routineSummary(l.concern, l.plan).box
+  return l.kind === 'product' ? productById(l.productId).price : routineSummary(l.concern, l.plan, l.fit).box
 }
 
 function load(): CartLine[] {
@@ -119,14 +128,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return flyToBag([productById(id).img])
   }, [])
 
-  const addRoutine = useCallback((c: ConcernId, plan: Plan = 'both') => {
+  const addRoutine = useCallback((c: ConcernId, plan: Plan = 'both', o: RoutineOpts = {}) => {
     setLines((ls) => {
-      const key = 'r:' + c + (plan === 'both' ? '' : ':' + plan)
+      const key = routineKey(c, plan, o)
       const hit = ls.find((l) => l.key === key)
-      return hit ? ls.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { key, kind: 'routine', concern: c, plan, qty: 1 }]
+      return hit ? ls.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { key, kind: 'routine', concern: c, plan, ...o, qty: 1 }]
     })
     setPulse((p) => p + 1)
-    return flyToBag(routineSummary(c, plan).products.map((p) => p.img))
+    return flyToBag(routineSummary(c, plan, o.fit).products.map((p) => p.img))
   }, [])
 
   const setQty = useCallback((key: string, qty: number) => {
@@ -135,7 +144,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const remove = useCallback((key: string) => setLines((ls) => ls.filter((l) => l.key !== key)), [])
 
   const value = useMemo<Store>(() => {
-    const count = lines.reduce((s, l) => s + (l.kind === 'routine' ? routineSummary(l.concern, l.plan).count : 1) * l.qty, 0)
+    const count = lines.reduce((s, l) => s + (l.kind === 'routine' ? routineSummary(l.concern, l.plan, l.fit).count : 1) * l.qty, 0)
     const subtotal = round2(lines.reduce((s, l) => s + linePrice(l) * l.qty, 0))
     return { picked, setPicked, shop, setShop, concern, setConcern, hour, setHour, lines, addProduct, addRoutine, setQty, remove, count, subtotal, cartOpen, setCartOpen, pulse, consult, openConsult, closeConsult }
   }, [picked, shop, concern, hour, lines, addProduct, addRoutine, setQty, remove, cartOpen, pulse, consult, openConsult, closeConsult])

@@ -15,7 +15,7 @@ export function CartDrawer() {
   // what goes in the box: every product image in the order, routines unpacked
   const packed = useRef<string[]>([])
   const checkout = () => {
-    packed.current = lines.flatMap((l) => (l.kind === 'product' ? [productById(l.productId).img] : routineSummary(l.concern, l.plan).products.map((p) => p.img)))
+    packed.current = lines.flatMap((l) => (l.kind === 'product' ? [productById(l.productId).img] : routineSummary(l.concern, l.plan, l.fit).products.map((p) => p.img)))
     packed.current = [...new Set(packed.current)]
     setDone(true)
   }
@@ -163,7 +163,7 @@ function Line({ l, setQty, remove }: { l: CartLine; setQty: (k: string, q: numbe
       </div>
     )
   }
-  const s = routineSummary(l.concern, l.plan)
+  const s = routineSummary(l.concern, l.plan, l.fit)
   const name = CONCERNS.find((c) => c.id === l.concern)!.name
   return (
     <div className="line line-routine">
@@ -182,6 +182,11 @@ function Line({ l, setQty, remove }: { l: CartLine; setQty: (k: string, q: numbe
         <p className="muted line-meta">
           {s.count} products · {s.brands} brands · <s>{money(s.total)}</s>
         </p>
+        {(l.fit || l.weeks) && (
+          <p className="muted line-meta">
+            {[l.fit && (l.fit === 'rich' ? 'Richer cream for tight skin' : 'Light gel for shiny skin'), l.weeks && `Refills every ${l.weeks} weeks`].filter(Boolean).join(' · ')}
+          </p>
+        )}
         <Qty l={l} setQty={setQty} remove={remove} />
       </div>
       <p className="line-price">{money(Math.round(price * l.qty * 100) / 100)}</p>

@@ -368,6 +368,10 @@
   text-transform: uppercase;
   color: #a39b95;
 }
+.ry-total-n {
+  font-size: 13px;
+  color: var(--ink-2);
+}
 .ry-total-v {
   font-size: clamp(24px, 2.2vw, 32px);
   line-height: 1;
@@ -490,9 +494,34 @@
   list-style: none;
   padding: 0;
   margin: 16px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+.ob-line {
+  margin: 10px 0 0;
+  padding-right: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+@media (max-width: 800px) {
+  .ob-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ob-list li {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .ob-list .os-brand {
+    justify-content: center;
+  }
+  .ob-line {
+    margin: 0;
+  }
 }
 
 /* ───────────── 06 · Thin to thick, inside How it works ───────────── */
@@ -516,6 +545,12 @@
 }
 
 /* ───────────── 07 · From the counter, heading the oval section ───────────── */
+.op .op-label {
+  margin-top: 4px;
+}
+.op .op-label + .o-h2 {
+  margin-top: 14px;
+}
 .op .op-q {
   max-width: 21em;
 }
@@ -525,7 +560,7 @@
 
 /* ───────────── 01 · Promo bar ───────────── */
 :root.v3 {
-  --pb: 0px; /* promo bar removed 2026-12-16 */
+  --pb: 32px; /* one quiet line above the header; slides away on scroll */
 }
 .o-promo {
   position: fixed;
@@ -536,14 +571,14 @@
   align-items: center;
   justify-content: center;
   padding: 0 var(--m);
-  background: var(--ink);
-  color: #fff;
-  font-size: 13px;
+  background: #fbf1ec;
+  color: var(--ink);
+  font-size: 12.5px;
   letter-spacing: 0.01em;
   transition: translate 0.4s var(--ease);
 }
 .o-promo span {
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-left: 6px;
 }
 .o-promo.is-hidden {
@@ -599,6 +634,25 @@
 }
 
 /* ───────────── Footer additions ───────────── */
+.of-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 56px 0 0;
+  font-size: 15px;
+}
+.of-help p {
+  margin: 0;
+}
+.of-help-soon {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.of-help-soon span {
+  color: var(--ink);
+}
 .of-links {
   display: flex;
   flex-wrap: wrap;
@@ -615,7 +669,7 @@
 
 @media (max-width: 800px) {
   :root.v3 {
-    --pb: 0px;
+    --pb: 28px;
   }
   .o-promo {
     font-size: 12px;
@@ -1095,7 +1149,7 @@
   align-items: flex-end;
   /* full screen; the nav floats over it with no bar of its own */
   height: max(680px, 100svh);
-  padding: var(--nav-h) var(--m) clamp(44px, 7vh, 84px);
+  padding: calc(var(--pb) + var(--nav-h)) var(--m) clamp(44px, 7vh, 84px);
   overflow: hidden;
   /* clean white, with a faint warm bloom behind her */
   background:
@@ -1179,6 +1233,38 @@
 }
 .hx-go:hover .hx-go-i {
   transform: translateX(3px);
+}
+/* concern picker: four quiet pills under the main button */
+.hx-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 30px;
+}
+.hx-pick button {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: #5d5753;
+  box-shadow: inset 0 0 0 1px rgba(24, 23, 28, 0.12);
+  transition: color 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.hx-pick button:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(24, 23, 28, 0.3);
+}
+.hx-pick button.is-on {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.hx-pick button[aria-checked='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.hx-pick button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 /* countdown: a plain line under the main button that draws across over one cycle */
 .hx-go-wrap {
@@ -1550,7 +1636,7 @@
     background:
       radial-gradient(75% 20% at 60% 66%, rgba(252, 226, 211, 0.5) 0%, rgba(252, 226, 211, 0) 100%),
       #fff;
-    padding: calc(var(--nav-h) + 12px) var(--m) 0;
+    padding: calc(var(--pb) + var(--nav-h) + 12px) var(--m) 0;
   }
   .hx-text {
     width: auto;
@@ -1615,7 +1701,7 @@
   margin: 0;
 }
 .of-links {
-  padding: 56px 0 0;
+  padding: 24px 0 0;
 }
 .of-base {
   display: flex;

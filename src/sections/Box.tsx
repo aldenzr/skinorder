@@ -39,7 +39,7 @@ export function Box({ n = "09" }: { n?: string }) {
   const name = CONCERNS.find((c) => c.id === concern)!.name
 
   const add = () => {
-    const ms = addRoutine(concern, plan)
+    const ms = addRoutine(concern, plan, { weeks: cadence || undefined })
     setAdded(true)
     window.setTimeout(() => setCartOpen(true), ms ? ms + 150 : 350)
     window.setTimeout(() => setAdded(false), 2400)
@@ -103,6 +103,11 @@ export function Box({ n = "09" }: { n?: string }) {
                   </button>
                 ))}
               </div>
+              {lean && (
+                <p className="bx-note">
+                  {cadence ? <>Next box around {shipDate(cadence)}. Swap a brand or skip a step anytime.</> : <>One box, no refills. Add them later anytime.</>}
+                </p>
+              )}
               {!lean && <p className="bx-note">
                 {cadence ? (
                   <>

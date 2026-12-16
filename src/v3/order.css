@@ -20,6 +20,17 @@
   text-align: left;
   text-wrap: balance;
 }
+.ow-sub {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.ow-rows li.ow-what {
+  display: block;
+  padding: 2px 0 6px;
+  border: 0;
+  color: var(--ink-2);
+}
 .ow-steps {
   list-style: none;
   padding: 0;
@@ -245,6 +256,10 @@
   .ow-title {
     text-align: center;
     margin: 0 auto;
+  }
+  .ow-sub {
+    text-align: center;
+    margin: -24px auto 0;
   }
   .ow-steps {
     order: 2;

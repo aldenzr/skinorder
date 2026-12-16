@@ -16,8 +16,6 @@ const CYCLE = 5200
 const IN = { delay: 0.22, duration: 1 }
 const OUT = 0.4
 const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
-// the word the headline promises, per concern
-const WORD: Record<ConcernId, string> = { breakouts: 'clear', dullness: 'glow', dryness: 'comfort', redness: 'calm' }
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
 
 // her hand answers the product's weight: bigger bottles press the palm down further and settle more slowly
@@ -33,7 +31,7 @@ const Arrow = () => (
 )
 
 export function HeroCard() {
-  const { picked, openConsult } = useStore()
+  const { picked, setPicked, setConcern, openConsult } = useStore()
   const reduce = useReducedMotion()
   const [auto, setAuto] = useState(0)
   const [hold, setHold] = useState(false)
@@ -89,20 +87,7 @@ export function HeroCard() {
           {[
             <>Pick your skin.</>,
             <>
-              Get your{' '}
-              <span className="hx-word">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.em
-                    key={WORD[show]}
-                    className="hx-em"
-                    initial={reduce ? { opacity: 0 } : { y: '0.18em', opacity: 0 }}
-                    animate={{ y: 0, opacity: 1, transition: { duration: 0.55, ease: EASE } }}
-                    exit={reduce ? { opacity: 0 } : { y: '-0.14em', opacity: 0, transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
-                  >
-                    {WORD[show]}.
-                  </motion.em>
-                </AnimatePresence>
-              </span>
+              Get your <em className="hx-em">steps.</em>
             </>,
           ].map((l, i) => (
             <span className="o-line" key={i}>
@@ -146,6 +131,24 @@ export function HeroCard() {
           </span>
         </motion.div>
 
+        {/* the concern picker: choosing one holds the hero on it and carries through the page */}
+        <motion.div className="hx-pick" role="radiogroup" aria-label="Pick your skin concern" {...rise(0.7)}>
+          {CONCERNS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              role="radio"
+              aria-checked={picked === c.id}
+              className={show === c.id ? 'is-on' : undefined}
+              onClick={() => {
+                setPicked(c.id)
+                setConcern(c.id)
+              }}
+            >
+              {c.name}
+            </button>
+          ))}
+        </motion.div>
       </motion.div>
 
       <motion.div className="hx-stage" style={{ y: stageY }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>

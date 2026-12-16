@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Lockup } from '../components/Logo'
 import { useStore } from '../state/store'
+import { FREE_SHIPPING } from '../data/catalog'
 import { EASE } from '../lib/Reveal'
 
 const NAV = [
@@ -41,6 +42,10 @@ export function Header3() {
 
   return (
     <>
+      <p className={'o-promo' + (scrolled ? ' is-hidden' : '')}>
+        Free shipping on routines over ${FREE_SHIPPING}
+        <span>(demo)</span>
+      </p>
       <header className={'o-nav' + (scrolled ? ' is-scrolled' : '')}>
         <a href="#top" className="o-logo" aria-label="Skinorder home">
           <Lockup size={26} />
@@ -84,6 +89,19 @@ export function Header3() {
               </button>
             </div>
             <nav aria-label="Menu">
+              <motion.button
+                type="button"
+                className="o-sheet-consult"
+                onClick={() => {
+                  setOpen(false)
+                  openConsult()
+                }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: EASE }}
+              >
+                Skin Consult
+              </motion.button>
               {NAV.map((n, i) => (
                 <motion.a
                   key={n.href}
@@ -91,7 +109,7 @@ export function Header3() {
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 * i, duration: 0.5, ease: EASE }}
+                  transition={{ delay: 0.06 * (i + 1), duration: 0.5, ease: EASE }}
                 >
                   {n.label}
                 </motion.a>

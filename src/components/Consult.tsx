@@ -1,8 +1,9 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from 'motion/react'
 import { CONCERNS, PLAN_LABEL, PRODUCTS, brandById, buildRoutine, money, routineSummary, type Daypart, type Product } from '../data/catalog'
-import { QUESTIONS, SUGGEST, isComplete, label, loadAnswers, saveAnswers, tipFor, whyFor, type Answers, type QuestionId } from '../data/consult'
-import { useStore, type ConsultOpen } from '../state/store'
+import { QUESTIONS, SUGGEST, fitFor, fitNote, isComplete, label, loadAnswers, saveAnswers, tipFor, whyFor, type Answers, type QuestionId } from '../data/consult'
+import { routineKey, useStore, type ConsultOpen } from '../state/store'
+import { goTo } from '../lib/goTo'
 import { Img } from '../lib/Img'
 import { Lockup } from './Logo'
 import { Arrow, Back, Close, Moon, Sun } from './icons'
@@ -350,7 +351,7 @@ function AnswerRail({ answers, current, onJump }: { answers: Answers; current: n
 
 function Building({ answers }: { answers: Required<Answers> }) {
   const part: Daypart = answers.time === 'pm' ? 'pm' : 'am'
-  const steps = buildRoutine(answers.concern, part)
+  const steps = buildRoutine(answers.concern, part, fitFor(answers))
   return (
     <motion.div className="cs-build" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -24, transition: { duration: 0.4 } }} role="status">
       <p className="mono">Putting it in order</p>
@@ -384,9 +385,11 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
   const { addRoutine, addProduct, setCartOpen, closeConsult, lines, setConcern, setHour } = useStore()
   const parts: Daypart[] = answers.time === 'both' ? ['am', 'pm'] : [answers.time]
   const [part, setPart] = useState<Daypart>(parts[0])
-  const steps = buildRoutine(answers.concern, part)
-  const sum = routineSummary(answers.concern, answers.time)
-  const key = 'r:' + answers.concern + (answers.time === 'both' ? '' : ':' + answers.time)
+  const fit = fitFor(answers)
+  const note = fitNote(answers)
+  const steps = buildRoutine(answers.concern, part, fit)
+  const sum = routineSummary(answers.concern, answers.time, fit)
+  const key = routineKey(answers.concern, answers.time, { fit })
   const inCart = lines.some((l) => l.key === key)
   const concernName = CONCERNS.find((c) => c.id === answers.concern)!.name
 
@@ -398,7 +401,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
     setConcern(answers.concern)
     setHour(part === 'pm' ? 21.5 : 8)
     closeConsult()
-    window.setTimeout(() => document.getElementById('routine')?.scrollIntoView({ behavior: 'smooth' }), 420)
+    goTo('routine')
   }
 
   return (
@@ -429,6 +432,11 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
               </li>
             ))}
           </motion.ul>
+          {note && (
+            <motion.p className="cs-fit" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }}>
+              {note}
+            </motion.p>
+          )}
         </div>
 
         {parts.length > 1 && (
@@ -463,7 +471,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
               </p>
               <AnimatePresence mode="popLayout" initial={false}>
                 {s.product ? (
-                  <StepProduct key={s.product.id + part} p={s.product} answers={answers} delay={0.55 + i * 0.16} onAdd={() => addProduct(s.product!.id)} />
+                  <StepProduct key={s.product.id + part} p={s.product} part={part} answers={answers} delay={0.55 + i * 0.16} onAdd={() => addProduct(s.product!.id)} />
                 ) : (
                   <motion.div key={'rest' + part} className="cs-rest" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                     <Moon size={22} />
@@ -501,7 +509,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
               </span>
             </button>
           ) : (
-            <button className="btn cs-add" onClick={() => addRoutine(answers.concern, answers.time)}>
+            <button className="btn cs-add" onClick={() => addRoutine(answers.concern, answers.time, { fit })}>
               Add my routine
               <span className="btn-dot">
                 <Arrow />
@@ -511,17 +519,33 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
         </div>
       </motion.div>
 
+      <div className="cs-sum-more">
+        <button className="btn-ghost" onClick={onRetake}>
+          Start over
+        </button>
+        <button className="btn-ghost" onClick={seeDay}>
+          See it through the day
+        </button>
+      </div>
+
       <p className="cs-note muted">
         General guidance for a demo store, not a diagnosis. If your skin often reacts, check with a dermatologist before starting a new active.{' '}
-        <a href="#about" onClick={closeConsult}>
-          Still unsure? Ask Noor, our (fictional) esthetician.
+        <a
+          href="#help"
+          onClick={(e) => {
+            e.preventDefault()
+            closeConsult()
+            goTo('help')
+          }}
+        >
+          Still unsure? Ask Noor's team.
         </a>
       </p>
     </motion.div>
   )
 }
 
-function StepProduct({ p, answers, delay, onAdd }: { p: Product; answers: Required<Answers>; delay: number; onAdd: () => void }) {
+function StepProduct({ p, part, answers, delay, onAdd }: { p: Product; part: Daypart; answers: Required<Answers>; delay: number; onAdd: () => void }) {
   const [added, setAdded] = useState(false)
   const reduce = useReducedMotion()
   const tip = tipFor(p, answers)
@@ -556,7 +580,7 @@ function StepProduct({ p, answers, delay, onAdd }: { p: Product; answers: Requir
       <p className="cs-prod-meta">
         {p.size} · {money(p.price)}
       </p>
-      <p className="cs-prod-why">{whyFor(p, answers)}</p>
+      <p className="cs-prod-why">{whyFor(p, answers, part)}</p>
       {tip && <p className="cs-prod-tip">{tip}</p>}
       <button
         className="cs-prod-add"

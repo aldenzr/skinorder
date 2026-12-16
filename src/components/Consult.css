@@ -432,6 +432,15 @@
   flex-wrap: wrap;
   gap: 6px;
 }
+.cs-fit {
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+.cs-sum-more {
+  display: none;
+}
 .cs-day {
   display: inline-flex;
   padding: 4px;
@@ -703,22 +712,43 @@
   .cs-prod-img img {
     max-height: 160px;
   }
+  /* one slim sticky line: box price + Add; the secondary actions sit below the steps */
   .cs-sum {
     bottom: 8px;
-    padding: 12px;
+    padding: 8px 8px 8px 16px;
+    flex-wrap: nowrap;
+    gap: 10px;
+    border-radius: var(--r-pill);
   }
-  .cs-sum-actions {
-    width: 100%;
+  .cs-sum-text {
+    font-size: 13px;
+  }
+  .cs-sum-text p:first-child {
+    display: none;
+  }
+  .cs-sum-text b {
+    font-size: 15px;
+  }
+  .cs-sum-text .muted {
+    display: none;
   }
   .cs-sum-actions .btn-ghost {
+    display: none;
+  }
+  .cs-add {
+    white-space: nowrap;
+    padding-block: 0;
+  }
+  .cs-sum-more {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .cs-sum-more .btn-ghost {
     flex: 1;
     justify-content: center;
     padding-inline: 10px;
     font-size: 13px;
-  }
-  .cs-add {
-    width: 100%;
-    justify-content: space-between;
   }
   .cs-day {
     width: 100%;

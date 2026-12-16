@@ -206,10 +206,17 @@ export interface RoutineStep {
   product: Product | null
 }
 
+/**
+ * Moisturiser texture from the Skin Consult. Default: light gel in the morning, richer cream at night.
+ * 'rich' (skin feels tight) keeps the cream morning and night; 'light' (skin gets shiny) keeps the gel both times.
+ */
+export type Fit = 'rich' | 'light'
+
 /** AM: cleanse → treat → hydrate (light) → protect. PM: cleanse → treat → hydrate (rich). */
-export function buildRoutine(concern: ConcernId, part: Daypart): RoutineStep[] {
+export function buildRoutine(concern: ConcernId, part: Daypart, fit?: Fit): RoutineStep[] {
   const treat = PRODUCTS.find((p) => p.step === 'treat' && p.concern === concern)!
-  const hydrate = PRODUCTS.find((p) => p.step === 'hydrate' && p.slot === part)!
+  const slot: Daypart = fit === 'rich' ? 'pm' : fit === 'light' ? 'am' : part
+  const hydrate = PRODUCTS.find((p) => p.step === 'hydrate' && p.slot === slot)!
   return [
     { step: stepById('cleanse'), product: productById('krave-matcha') },
     { step: stepById('treat'), product: treat },
@@ -224,17 +231,17 @@ export const PLAN_LABEL: Record<Plan, string> = { both: 'AM + PM', am: 'Morning'
 const planParts = (plan: Plan): Daypart[] => (plan === 'both' ? ['am', 'pm'] : [plan])
 
 /** Every unique product needed for the routine, in step order. */
-export function routineProducts(concern: ConcernId, plan: Plan = 'both'): Product[] {
+export function routineProducts(concern: ConcernId, plan: Plan = 'both', fit?: Fit): Product[] {
   const ids = new Set<string>()
-  for (const part of planParts(plan)) for (const s of buildRoutine(concern, part)) if (s.product) ids.add(s.product.id)
+  for (const part of planParts(plan)) for (const s of buildRoutine(concern, part, fit)) if (s.product) ids.add(s.product.id)
   const order = STEPS.map((x) => x.id)
   return [...ids].map(productById).sort((a, b) => order.indexOf(a.step) - order.indexOf(b.step))
 }
 
 /** Routine box: demo concept, 10% off the real total. */
 export const BOX_DISCOUNT = 0.1
-export function routineSummary(concern: ConcernId, plan: Plan = 'both') {
-  const products = routineProducts(concern, plan)
+export function routineSummary(concern: ConcernId, plan: Plan = 'both', fit?: Fit) {
+  const products = routineProducts(concern, plan, fit)
   const total = round2(products.reduce((s, p) => s + p.price, 0))
   const box = round2(total * (1 - BOX_DISCOUNT))
   const brands = new Set(products.map((p) => p.brand)).size

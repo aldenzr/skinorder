@@ -6,6 +6,7 @@ import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
 import { createPortal } from 'react-dom'
+import { HELP_HREF } from '../data/help'
 
 /* ── shared bits ─────────────────────────────────────────── */
 export function Label({ children }: { children: React.ReactNode }) {
@@ -93,6 +94,15 @@ export function Order() {
           >
             We choose the products. You apply them in order.
           </motion.h2>
+          <motion.p
+            className="ow-sub"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.9, delay: 0.08, ease: EASE }}
+          >
+            Why the order matters: thin to thick. Sunscreen last.
+          </motion.p>
 
           <ol className="ow-steps">
             {STEPS.map((x, n) => {
@@ -130,6 +140,7 @@ export function Order() {
                         animate={{ height: 'auto', opacity: 1, transition: { height: { duration: 0.6, ease: EASE }, opacity: { duration: 0.5, delay: 0.15 } } }}
                         exit={{ height: 0, opacity: 0, transition: { height: { duration: 0.5, ease: EASE }, opacity: { duration: 0.2 } } }}
                       >
+                        <li className="ow-what">{x.line}</li>
                         {ROWS[x.id].map((r, k) => (
                           <motion.li
                             key={r.p.id}
@@ -650,7 +661,20 @@ export function Footer3() {
           </div>
         </div>
       </div>
+      <div className="of-help" id="help">
+        <p>Not sure which routine is yours? Ask Noor's team.</p>
+        {HELP_HREF ? (
+          <a className="o-pill" href={HELP_HREF}>
+            Ask a question
+          </a>
+        ) : (
+          <p className="of-help-soon">
+            <span>Ask a question</span> · contact details coming soon
+          </p>
+        )}
+      </div>
       <nav className="of-links" aria-label="Footer">
+        <a href="#counter">About</a>
         <a href="#routine">Routines</a>
         <a href="#shelf">Shop by step</a>
         <a href="#brands">Brands</a>

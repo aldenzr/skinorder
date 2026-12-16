@@ -61,10 +61,11 @@ export function OurPromise() {
 
   return (
     <section ref={ref} className="o-sec op" id="counter" aria-labelledby="op-title">
+      <p className="o-fine op-label">From the counter</p>
       <Say id="op-title" className="op-q">
         “Not more products. The right four, in the right order.”
       </Say>
-      <p className="o-fine op-who">Noor Haddad, co-founder (fictional)</p>
+      <p className="o-fine op-who">Noor Haddad, licensed esthetician and co-founder (fictional)</p>
 
       <div className="op-stage" ref={stage}>
         <motion.div className="op-oval" style={{ rotate: ovalRot, scale: ovalScale }} aria-hidden>

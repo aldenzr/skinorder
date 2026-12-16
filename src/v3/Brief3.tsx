@@ -268,6 +268,9 @@ export function YourRoutine() {
             <span className="ry-total-v">
               <Money v={sum.total} />
             </span>
+            <span className="ry-total-n">
+              {sum.count} products · {money(sum.box)} as a box (10% off)
+            </span>
           </p>
           <button
             className="ry-add"
@@ -312,6 +315,7 @@ export function BrandRows() {
             <button className="o-pill o-pill-line os-brand" onClick={() => shopBrand(b.id)}>
               {b.name}
             </button>
+            <p className="ob-line">{b.line}</p>
           </motion.li>
         ))}
       </ul>
