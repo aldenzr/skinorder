@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react'
-import { BRANDS, CONCERNS, PRODUCTS, brandById, buildRoutine, money, routineSummary, type ConcernId, type Daypart } from '../data/catalog'
+import { BRANDS, CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernId, type Daypart } from '../data/catalog'
 import { ConcernPicker } from '../components/ConcernPicker'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
@@ -183,7 +183,6 @@ export function YourRoutine() {
   const c = CONCERNS.find((x) => x.id === concern)!
   const name = c.name
   const sum = routineSummary(concern, 'both')
-  const ci = CONCERNS.indexOf(c)
   // remember the concern we came from, so its photo stays underneath while the new one wipes in
   const last = useRef(concern)
   const prevRef = useRef<ConcernId | null>(null)
@@ -212,15 +211,6 @@ export function YourRoutine() {
               <Word text={name} />
             </span>
           </motion.h2>
-          <motion.p
-            className="ry-intro"
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.8 }}
-            transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-          >
-            One plan {c.forLine}: thin to thick in the morning, repair at night. Every step from a brand we trust.
-          </motion.p>
         </header>
 
         <ConcernPicker
@@ -232,7 +222,6 @@ export function YourRoutine() {
           renderChip={(x, sel) => (
             <>
               {sel && <motion.span layoutId="ry-tab-bar" className="ry-tab-bar" transition={{ duration: 0.6, ease: EASE }} aria-hidden />}
-              <span className="ry-tab-n">0{CONCERNS.indexOf(x) + 1}</span>
               {x.name}
             </>
           )}
@@ -263,25 +252,6 @@ export function YourRoutine() {
                 )
               })}
             </div>
-            <motion.figcaption
-              className="ry-cap"
-              variants={{ off: { opacity: 0, y: 10 }, on: { opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.6, ease: EASE } } }}
-            >
-              <span className="ry-cap-n">0{ci + 1} / 0{CONCERNS.length}</span>
-              <span className="ry-swap">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={concern}
-                    className="ry-swap-in"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.3, ease: EASE } }}
-                    exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
-                  >
-                    {name} — {c.forLine}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            </motion.figcaption>
           </motion.figure>
 
           <div className="ry-plan">
@@ -293,9 +263,6 @@ export function YourRoutine() {
         </div>
 
         <footer className="ry-foot">
-          <p className="ry-sum" aria-live="polite">
-            {sum.count} products from {sum.brands} brands · {money(sum.total)} · in a Skinorder routine box {money(sum.box)}
-          </p>
           <p className="ry-total">
             <span className="ry-total-k">Routine total</span>
             <span className="ry-total-v">
@@ -322,7 +289,7 @@ export function YourRoutine() {
   )
 }
 
-/* ── 05 · Five brands, picked by hand ───── */
+/* ── 05 · Shop by brand ───── */
 export function BrandRows() {
   const { setShop } = useStore()
   const shopBrand = (id: (typeof BRANDS)[number]['id']) => {
@@ -331,30 +298,21 @@ export function BrandRows() {
   }
   return (
     <div className="ob" id="brands">
-      <h3 className="o-fine ob-k">Five brands, picked by hand</h3>
+      <h3 className="o-fine ob-k">Shop by brand</h3>
       <ul className="ob-list">
-        {BRANDS.map((b, n) => {
-          const items = PRODUCTS.filter((p) => p.brand === b.id).length
-          return (
-            <motion.li
-              key={b.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.8, delay: n * 0.06, ease: EASE }}
-            >
-              <a href={b.site} target="_blank" rel="noreferrer" className="o-pill o-pill-line os-brand">
-                {b.name} <span aria-hidden>↗</span>
-                <span className="sr-only">(official site, opens in a new tab)</span>
-              </a>
-              <p className="ob-line">{b.line}</p>
-              <span className="ob-n">{items} on our shelf</span>
-              <button className="o-mini" onClick={() => shopBrand(b.id)} aria-label={`Shop by brand: ${b.name}`}>
-                Shop by brand
-              </button>
-            </motion.li>
-          )
-        })}
+        {BRANDS.map((b, n) => (
+          <motion.li
+            key={b.id}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.8, delay: n * 0.06, ease: EASE }}
+          >
+            <button className="o-pill o-pill-line os-brand" onClick={() => shopBrand(b.id)}>
+              {b.name}
+            </button>
+          </motion.li>
+        ))}
       </ul>
     </div>
   )

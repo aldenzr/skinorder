@@ -106,8 +106,7 @@ export function Order() {
   return (
     <section className="o-sec oo" id="order" aria-labelledby="oo-title">
       <div className="oo-how" ref={box}>
-        <Label>How it works</Label>
-        <Say id="oo-title">Skinorder is a routine store. We choose the products, you apply them in order</Say>
+        <Say id="oo-title">We choose the products. You apply them in order.</Say>
 
         <div className="oo-steps" role="tablist" aria-label="The four steps">
           {STEPS.map((x, n) => (
@@ -138,7 +137,6 @@ export function Order() {
                   0{x.n}
                 </span>
                 <span className="oo-name">{x.name}</span>
-                <span className="oo-line">{x.line}</span>
               </button>
               {n < STEPS.length - 1 && (
                 <span className="oo-bar" aria-hidden>
@@ -189,7 +187,6 @@ export function Order() {
                 transition={{ duration: 0.5, ease: EASE }}
               >
                 <h3 className="oo-card-t">{s.name}</h3>
-                <p className="oo-card-s">{s.when}</p>
                 <div className="oo-fan" aria-hidden>
                   <motion.div className="oo-fan-c oo-fan-l" initial={{ rotate: 0, x: 60 }} animate={{ rotate: -7, x: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}>
                     <Img k={SIDE[s.id][0]} sizes="200px" alt="" />
@@ -227,17 +224,6 @@ export function Order() {
               </motion.div>
             </AnimatePresence>
           </motion.div>
-          <p className="o-fine oo-hint" aria-hidden>
-            <span className="oo-hint-mouse">Hover the card to pause</span>
-            <span className="oo-hint-touch">Tap a step</span>, or swipe to skip
-          </p>
-          <div className="oo-why" id="why">
-            <h3 className="oo-why-t">Thin to thick. Sunscreen last.</h3>
-            <p className="o-sub">
-              Watery products go on first so they can sink in; creams go on top to hold everything in. In the morning, sunscreen is always the final
-              step, whichever brand it comes from.
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -427,7 +413,7 @@ function imageBox(card: HTMLElement): FlyFrom | undefined {
   return { left: r.left + pl + (w - fw) / 2, top: r.top + pt + (h - fh) / 2, width: fw, height: fh }
 }
 
-const SHELF_TITLE = 'Eight products from five brands. Real prices, real packaging, nothing extra'
+const SHELF_TITLE = 'Shop by step'
 
 export function Shelf3({ children }: { children?: React.ReactNode }) {
   const [qv, setQv] = useState<Product | null>(null)
@@ -520,7 +506,6 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
   }, [reduce, rowIn])
   return (
     <section className="o-sec os" id="shelf" ref={sec} aria-labelledby="os-title">
-      <Label>Shop by step</Label>
       {reduce ? (
         <Say id="os-title">{SHELF_TITLE}</Say>
       ) : (
@@ -600,7 +585,6 @@ export function Reviews3() {
   const go = (d: number) => setI((n) => (n + d + REVIEWS.length) % REVIEWS.length)
   return (
     <section className="o-sec orv" aria-labelledby="orv-title">
-      <Label>Routines in real life · demo</Label>
       <h2 id="orv-title" className="sr-only">
         Routines in real life: reviews
       </h2>
@@ -618,14 +602,10 @@ export function Reviews3() {
         <button className="o-round" onClick={() => go(-1)} aria-label="Previous review">
           ←
         </button>
-        <span className="o-fine">
-          {i + 1} / {REVIEWS.length}
-        </span>
         <button className="o-round" onClick={() => go(1)} aria-label="Next review">
           →
         </button>
       </div>
-      <p className="o-fine orv-note">Written for this concept to show how the section works. Not from real customers.</p>
     </section>
   )
 }
@@ -645,19 +625,12 @@ const CREDITS = [
   ['Sunscreen on skin', 'Anna Shvets'],
 ]
 export function Footer3() {
-  const { openConsult } = useStore()
   const [email, setEmail] = useState('')
   const [state, setState] = useState<'idle' | 'error' | 'done'>('idle')
   return (
     <footer className="of">
       <div className="of-panels">
         <div className="of-panel">
-          <p className="of-k">
-            <i />
-            Want skincare
-            <br />
-            without the noise?
-          </p>
           <div className="of-bottom">
             <h2 className="of-big">Letters, now and then</h2>
             {state === 'done' ? (
@@ -692,23 +665,10 @@ export function Footer3() {
                   Join the list
                 </button>
                 <p id="of-email-note" className={'o-fine of-note' + (state === 'error' ? ' is-err' : '')}>
-                  {state === 'error' ? 'Please enter an email address like name@example.com.' : 'One letter a month. Unsubscribe anytime.'}
+                  {state === 'error' ? 'Please enter an email address like name@example.com.' : ''}
                 </p>
               </form>
             )}
-          </div>
-        </div>
-        <div className="of-panel">
-          <p className="of-k">
-            <i />
-            Not sure which routine is yours?
-            <br />
-            Ask Noor's team.
-          </p>
-          <div className="of-bottom">
-            <button className="of-big of-link" onClick={() => openConsult()}>
-              Ask a question →
-            </button>
           </div>
         </div>
       </div>
@@ -717,10 +677,9 @@ export function Footer3() {
         <a href="#shelf">Shop by step</a>
         <a href="#brands">Brands</a>
         <a href="#refills">Refills</a>
-        <a href="#about">About</a>
       </nav>
       <details className="of-credits">
-        <summary className="o-fine">Photography credits · Pexels &amp; Unsplash licences</summary>
+        <summary className="o-fine">Photo credits</summary>
         <ul>
           {CREDITS.map(([w, who]) => (
             <li key={w}>
@@ -730,9 +689,7 @@ export function Footer3() {
         </ul>
       </details>
       <div className="of-base">
-        <span>© Skinorder 2026 · a concept store</span>
-        <span>Prices checked on the brands' US sites, 15 Dec 2026</span>
-        <span>Nothing here is for sale</span>
+        <span>© Skinorder 2026 · A concept store. Nothing is for sale; reviews are illustrative.</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

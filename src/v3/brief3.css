@@ -489,29 +489,10 @@
 .ob-list {
   list-style: none;
   padding: 0;
-  margin: 20px 0 0;
-}
-.ob-list li {
-  display: grid;
-  grid-template-columns: 13em 1fr auto auto;
-  align-items: center;
-  gap: 20px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-.ob-list li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.ob-list .os-brand {
-  justify-self: start;
-}
-.ob-line {
-  margin: 0;
-  font-size: 15px;
-}
-.ob-n {
-  font-size: 13px;
-  color: var(--ink-2);
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* ───────────── 06 · Thin to thick, inside How it works ───────────── */
@@ -633,16 +614,6 @@
 }
 
 @media (max-width: 800px) {
-  .ob-list li {
-    grid-template-columns: 1fr auto;
-    gap: 8px 12px;
-  }
-  .ob-line {
-    grid-column: 1 / -1;
-  }
-  .ob-n {
-    grid-column: 1;
-  }
   :root.v3 {
     --pb: 0px;
   }
@@ -1619,5 +1590,40 @@
 @media (prefers-reduced-motion: reduce) {
   .ry-thumb-in img {
     transition: none;
+  }
+}
+
+/* ───────────── Footer, pared back: one quiet row, then links ───────────── */
+.of-panels {
+  display: block;
+}
+.of-panel {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  min-height: 0;
+  padding: clamp(40px, 5vw, 72px) 0 0;
+}
+.of-bottom {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 460px);
+  align-items: end;
+  gap: 24px 48px;
+}
+.of-big {
+  font-size: clamp(28px, 3vw, 44px);
+  margin: 0;
+}
+.of-links {
+  padding: 56px 0 0;
+}
+.of-base {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+@media (max-width: 800px) {
+  .of-bottom {
+    grid-template-columns: 1fr;
   }
 }

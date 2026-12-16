@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'motion/react'
-import { PRODUCTS, brandById, money, stepById, type Product, type StepId } from '../data/catalog'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
+import { PRODUCTS, brandById, money, type Product, type StepId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
@@ -25,36 +25,6 @@ const TEXTURE: Record<Product['texture'], string> = {
 const TEXTURE_NAME: Record<Product['texture'], string> = { gel: 'Gel', serum: 'Serum', liquid: 'Liquid', cream: 'Cream', lotion: 'Lotion' }
 /* the one touch of colour: a faint bloom behind the ring, in the step's hue */
 const GLOW: Record<StepId, string> = { cleanse: '#d9f1e5', treat: '#e8dffb', hydrate: '#dce8fa', protect: '#fbe3d2' }
-
-const FACTS = [
-  { n: 5, k: 'brands we trust', line: "KraveBeauty, Paula's Choice, BYOMA, Dr.Jart+ and Supergoop!" },
-  { n: 8, k: 'products, no doubles', line: 'Original packaging and the brands’ own prices.' },
-  { n: 4, k: 'steps, thin to thick', line: 'Cleanse, treat, hydrate, protect. Packed in the order you use them.' },
-]
-
-const ArrowUR = () => (
-  <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden>
-    <path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
-
-/* counts up once when it scrolls into view */
-function Count({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const seen = useInView(ref, { once: true, amount: 0.8 })
-  const reduce = useReducedMotion()
-  useEffect(() => {
-    const el = ref.current
-    if (!el || !seen) return
-    if (reduce) {
-      el.textContent = String(to).padStart(2, '0')
-      return
-    }
-    const c = animate(0, to, { duration: 1.4, ease: EASE, onUpdate: (v) => (el.textContent = String(Math.round(v)).padStart(2, '0')) })
-    return () => c.stop()
-  }, [seen, to, reduce])
-  return <span ref={ref}>00</span>
-}
 
 /* a value that slides out and the next one in when the product changes */
 function Swap({ k, d, children }: { k: string; d: number; children: React.ReactNode }) {
@@ -87,7 +57,6 @@ export function Quality() {
   const [added, setAdded] = useState<string | null>(null)
   const p = PRODUCTS[i]
   const brand = brandById(p.brand)
-  const step = stepById(p.step)
   const running = inView && !hold && !reduce
 
   const go = (n: number) => setI((n + PRODUCTS.length) % PRODUCTS.length)
@@ -112,22 +81,15 @@ export function Quality() {
     { pos: 'tl', k: 'What it does', v: `“${p.quote}”` },
     { pos: 'tr', k: 'Best for', v: p.forLine },
     { pos: 'bl', k: 'Texture · Size', v: `${TEXTURE_NAME[p.texture]} · ${p.size}` },
-    { pos: 'br', k: `Step 0${step.n}`, v: `${step.name}. ${step.line}` },
   ]
 
   return (
     <section ref={sec} className="qy" id="about" aria-labelledby="qy-title">
       <div className="qy-in">
         <header className="qy-head">
-          <motion.p className="qy-label" {...rise(0)}>
-            What’s inside
-          </motion.p>
           <motion.h2 id="qy-title" className="qy-title" {...rise(0.06)}>
             Eight products, each with one clear job.
           </motion.h2>
-          <motion.p className="qy-sub" {...rise(0.12)}>
-            Full-size, in their original packaging, at the brands’ own prices. Here is what each one does.
-          </motion.p>
         </header>
 
         <div
@@ -212,10 +174,6 @@ export function Quality() {
               ))}
             </ol>
           </nav>
-          <p className="qy-idx" aria-hidden>
-            <b>{String(i + 1).padStart(2, '0')}</b> / 0{PRODUCTS.length}
-          </p>
-
           {/* bottom corners: the product, and what to do with it */}
           <div className="qy-name" aria-live="polite">
             <p className="qy-brand">
@@ -242,24 +200,9 @@ export function Quality() {
                 </motion.span>
               </AnimatePresence>
             </button>
-            <a className="qy-link" href={p.url} target="_blank" rel="noreferrer">
-              On {brand.name} <ArrowUR />
-            </a>
           </div>
         </div>
 
-        {/* the old story, kept as three quiet facts */}
-        <ul className="qy-facts">
-          {FACTS.map((f, n) => (
-            <motion.li key={f.k} {...rise(n * 0.1)} viewport={{ once: true, amount: 0.6 }}>
-              <span className="qy-fact-n">
-                <Count to={f.n} />
-              </span>
-              <span className="qy-fact-k">{f.k}</span>
-              <span className="qy-fact-l">{f.line}</span>
-            </motion.li>
-          ))}
-        </ul>
       </div>
     </section>
   )

@@ -24,6 +24,8 @@ const shipDate = (weeks: number) => {
 
 /** 09 · Routine box & refills. */
 export function Box({ n = "09" }: { n?: string }) {
+  // the v3 page passes an empty number and gets the pared-back version
+  const lean = n === ''
   const { picked, addRoutine, setCartOpen, openConsult } = useStore()
   const [concern, setConcern] = useState<ConcernId>(picked ?? 'breakouts')
   const [plan, setPlan] = useState<Plan>('both')
@@ -48,14 +50,14 @@ export function Box({ n = "09" }: { n?: string }) {
       <div className="wrap">
         <SectionHead
           n={n}
-          label="Routine box & refills"
+          label={lean ? '' : 'Routine box & refills'}
           id="bx-title"
           title={['One box.', <em key="e">Your whole routine.</em>]}
-          aside={<p>Everything for your routine, packed in step order, with a card that tells you what goes first. Refill it when it runs out.</p>}
+          aside={lean ? undefined : <p>Everything for your routine, packed in step order, with a card that tells you what goes first. Refill it when it runs out.</p>}
         />
 
         <div className="bx-grid">
-          <BoxStage concern={concern} plan={plan} name={name} products={sum.products.map((p) => ({ id: p.id, img: p.img, step: p.step }))} />
+          <BoxStage lean={lean} concern={concern} plan={plan} name={name} products={sum.products.map((p) => ({ id: p.id, img: p.img, step: p.step }))} />
 
           <div className="bx-panel">
             <div className="bx-field">
@@ -88,7 +90,7 @@ export function Box({ n = "09" }: { n?: string }) {
                     {money(sum.box)}
                   </motion.span>
                 </AnimatePresence>
-                <span className="mono">Demo · 10% off</span>
+                <span className="mono">{lean ? '10% off' : 'Demo · 10% off'}</span>
               </p>
             </div>
 
@@ -101,7 +103,7 @@ export function Box({ n = "09" }: { n?: string }) {
                   </button>
                 ))}
               </div>
-              <p className="bx-note">
+              {!lean && <p className="bx-note">
                 {cadence ? (
                   <>
                     Next box ships around <b>{shipDate(cadence)}</b>. 10% off every refill. Swap a brand or skip a step anytime (demo).
@@ -109,7 +111,7 @@ export function Box({ n = "09" }: { n?: string }) {
                 ) : (
                   <>One box, no refills. You can always add them later (demo).</>
                 )}
-              </p>
+              </p>}
             </div>
 
             <div className="bx-actions">
@@ -119,14 +121,16 @@ export function Box({ n = "09" }: { n?: string }) {
                   <Arrow />
                 </span>
               </button>
-              <button className="btn-ghost" onClick={() => openConsult()}>
-                Not sure? Find your routine
-              </button>
+              {!lean && (
+                <button className="btn-ghost" onClick={() => openConsult()}>
+                  Not sure? Find your routine
+                </button>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="bx-extras">
+        {!lean && <div className="bx-extras">
           <Reveal className="bx-extra">
             <div className="bx-mailer" aria-hidden>
               <div className="bx-mailer-top" />
@@ -155,14 +159,14 @@ export function Box({ n = "09" }: { n?: string }) {
               <p>Four small sachets, one per step, to try before the full sizes. A concept for now, not for sale.</p>
             </div>
           </Reveal>
-        </div>
+        </div>}
       </div>
     </section>
   )
 }
 
 /** The CSS 3D routine box. Drag or move over it to turn it. */
-function BoxStage({ concern, plan, name, products }: { concern: ConcernId; plan: Plan; name: string; products: { id: string; img: string; step: string }[] }) {
+function BoxStage({ lean, concern, plan, name, products }: { lean?: boolean; concern: ConcernId; plan: Plan; name: string; products: { id: string; img: string; step: string }[] }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.4 })
   const ry = useSpring(-24, { stiffness: 90, damping: 18 })
@@ -260,7 +264,7 @@ function BoxStage({ concern, plan, name, products }: { concern: ConcernId; plan:
           </motion.div>
         </motion.div>
       </div>
-      <p className="mono bx-hint">Drag to turn · CSS 3D, no renders</p>
+      {!lean && <p className="mono bx-hint">Drag to turn · CSS 3D, no renders</p>}
     </div>
   )
 }

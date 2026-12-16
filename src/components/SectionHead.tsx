@@ -14,12 +14,14 @@ export function SectionHead({ n, label, title, id, aside, className = '' }: Prop
   return (
     <header className={'sh ' + className}>
       <div>
-        <Reveal y={10}>
-          <p className="mono sh-k">
-            <span>{n}</span>
-            {label}
-          </p>
-        </Reveal>
+        {label && (
+          <Reveal y={10}>
+            <p className="mono sh-k">
+              <span>{n}</span>
+              {label}
+            </p>
+          </Reveal>
+        )}
         <h2 id={id} className="serif sh-title">
           <Lines lines={title} />
         </h2>

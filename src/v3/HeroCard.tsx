@@ -26,30 +26,6 @@ const heft = (size: string) => {
   return { dip: 0.7 + (ml / 120) * 1.5, settle: 1.5 + (ml / 120) * 0.4 }
 }
 
-// a ring of words that slowly revolves round the backdrop disc and passes behind her
-const RING = 'M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0'
-const RING_LEN = 2 * Math.PI * 46
-const WORDS = 'PICK YOUR SKIN · GET YOUR STEPS · CLEAR · GLOW · COMFORT · CALM · '
-function Orbit() {
-  return (
-    <svg className="hx-orbit" viewBox="0 0 100 100" aria-hidden>
-      <defs>
-        <path id="hx-ring" d={RING} />
-      </defs>
-      <text className="hx-orbit-l">
-        <textPath href="#hx-ring" textLength={RING_LEN} lengthAdjust="spacing">
-          {WORDS.repeat(2)}
-        </textPath>
-      </text>
-      <text className="hx-orbit-s">
-        <textPath href="#hx-ring" textLength={RING_LEN} lengthAdjust="spacing">
-          {WORDS + 'SKINORDER · '}
-        </textPath>
-      </text>
-    </svg>
-  )
-}
-
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
     <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -174,10 +150,6 @@ export function HeroCard() {
 
       <motion.div className="hx-stage" style={{ y: stageY }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
         <motion.div className="hx-woman" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: EASE }}>
-          {/* the ring fades out low down, where the photo fades, so words never show through her */}
-          <span className="hx-orbit-wrap">
-            <Orbit />
-          </span>
           {/* her body and face stay still */}
           <div className="hx-body">
             <Img k="f/hero-palm-body" sizes="(max-width: 800px) 100vw, 60vw" alt="A woman holding out an open hand, a Skinorder product standing on her palm" priority />

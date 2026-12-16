@@ -2,48 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
-import { LIQUID, Label, Say } from './Sections3'
+import { LIQUID, Say } from './Sections3'
 
 /* ── Our promise ─────────────────────────────────────────────
    A portrait inside a tilted oval, with four promise cards floating
    around it at different depths. Everything moves on transform and
    opacity only, so it stays on the compositor. */
 
-const ic = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
-const ICONS = {
-  price: (
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden {...ic}>
-      <path d="M18.5 5.5h9v9L15 27a2.1 2.1 0 0 1-3 0l-6-6a2.1 2.1 0 0 1 0-3L18.5 5.5Z" />
-      <circle cx="23" cy="10" r="1.6" />
-    </svg>
-  ),
-  single: (
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden {...ic}>
-      <path d="M17 4.5c4.5 5.7 8.3 10.6 8.3 15.3a8.3 8.3 0 0 1-16.6 0c0-4.7 3.8-9.6 8.3-15.3Z" />
-      <path d="m13.2 19.6 2.7 2.7 5-5.2" />
-    </svg>
-  ),
-  order: (
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden {...ic}>
-      <circle cx="8" cy="9" r="2.4" />
-      <circle cx="8" cy="17" r="2.4" />
-      <circle cx="8" cy="25" r="2.4" />
-      <path d="M14 9h13M14 17h10M14 25h7" />
-    </svg>
-  ),
-  advice: (
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden {...ic}>
-      <path d="M6 8.5A3.5 3.5 0 0 1 9.5 5h15A3.5 3.5 0 0 1 28 8.5v10a3.5 3.5 0 0 1-3.5 3.5H15l-6 5v-5H9.5A3.5 3.5 0 0 1 6 18.5v-10Z" />
-      <path d="M12 12.5h10M12 16h6" />
-    </svg>
-  ),
-}
-
-const CARDS: { icon: keyof typeof ICONS; title: string; text: string; depth: number }[] = [
-  { icon: 'price', title: "The brands' own prices", text: 'Every product is listed at its brand’s US price, checked on 15 December 2026. Nothing marked up.', depth: 1 },
-  { icon: 'single', title: 'One job per step', text: 'No two products in your routine do the same thing. Nothing doubled up, nothing extra.', depth: 1.7 },
-  { icon: 'order', title: 'Sent in the order you use it', text: 'Numbered in the box and on the card inside, so you always know what comes next.', depth: 1.3 },
-  { icon: 'advice', title: 'Advice, not diagnosis', text: 'The Skin Consult follows the brands’ own guidance. For anything that persists, see a dermatologist.', depth: 2 },
+const CARDS: { title: string; depth: number }[] = [
+  { title: "The brands' own prices", depth: 1 },
+  { title: 'One job per step', depth: 1.7 },
+  { title: 'Sent in the order you use it', depth: 1.3 },
+  { title: 'Advice, not diagnosis', depth: 2 },
 ]
 
 function Card({ c, i, p, still }: { c: (typeof CARDS)[number]; i: number; p: MotionValue<number>; still: boolean }) {
@@ -57,9 +27,7 @@ function Card({ c, i, p, still }: { c: (typeof CARDS)[number]; i: number; p: Mot
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 1, delay: i * 0.08, ease: EASE }}
       >
-        <span className="op-icon">{ICONS[c.icon]}</span>
         <h3>{c.title}</h3>
-        <p>{c.text}</p>
       </motion.div>
     </motion.div>
   )
@@ -79,7 +47,6 @@ export function OurPromise() {
   const f1r = useTransform(p, [0, 1], still ? [24, 24] : [6, 40])
   const f2y = useTransform(p, [0, 1], still ? [0, 0] : [160, -200])
   const f2r = useTransform(p, [0, 1], still ? [-20, -20] : [-38, -6])
-  const line = useTransform(p, [0.1, 0.55], [0, 1])
 
   // drops poured from a held bottle, in stage coordinates
   const stage = useRef<HTMLDivElement>(null)
@@ -94,12 +61,10 @@ export function OurPromise() {
 
   return (
     <section ref={ref} className="o-sec op" id="counter" aria-labelledby="op-title">
-      <Label>From the counter</Label>
       <Say id="op-title" className="op-q">
-        “Most of my clients didn't need more products. They needed the right four, in the right order, and it didn't matter that they came from four
-        different brands. That's how we built this shop.”
+        “Not more products. The right four, in the right order.”
       </Say>
-      <p className="o-fine op-who">Noor Haddad · Licensed esthetician and Skinorder co-founder (fictional)</p>
+      <p className="o-fine op-who">Noor Haddad, co-founder (fictional)</p>
 
       <div className="op-stage" ref={stage}>
         <motion.div className="op-oval" style={{ rotate: ovalRot, scale: ovalScale }} aria-hidden>
@@ -109,10 +74,6 @@ export function OurPromise() {
             </motion.div>
           </motion.div>
         </motion.div>
-
-        <svg className="op-line" viewBox="0 0 400 600" aria-hidden>
-          <motion.path d="M372 -10 C 340 120, 250 170, 262 300 S 380 470, 330 610" style={{ pathLength: line }} />
-        </svg>
 
         <motion.div className="op-float op-float-1" style={{ y: f1y, rotate: f1r }} aria-hidden>
           <span className="op-bob">
