@@ -114,6 +114,11 @@ html.intro-on.intro-land .hx-glow {
 html.intro-on .hx-bob {
   opacity: 0;
 }
+/* once the product is at rest on her palm, the page's own product (with its shadow) fades in under it */
+html.intro-on.intro-set .hx-bob {
+  opacity: 1;
+  transition: opacity 0.3s var(--ease);
+}
 html.intro-on .hx-contact {
   opacity: 0 !important;
   transition: opacity 0.8s var(--ease) 0.35s;

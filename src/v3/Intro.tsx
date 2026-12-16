@@ -39,19 +39,22 @@ const TURNS: [number, number][] = [
   [1.3, 0.8],
   [2.1, 0.82],
   [2.92, 0.84],
-  [3.76, 1.16],
+  [3.76, 0.9], // the last turn finishes above her palm, so nothing is still twisting as it lands
 ]
 const APPEAR: [number, number] = [0.05, 0.6]
 const FLOOD: [number, number] = [0.4, 1.3]
-const LAND: [number, number] = [3.62, 1.32]
+const LAND: [number, number] = [3.62, 1.5]
 const HAND_AT = 4.0
-const END = 4.98
+const SET = LAND[0] + LAND[1] // at rest on her palm: the page's own product fades in underneath
+const END = SET + 0.3
 const DELAY = 0.2 // how far the top row leads the bottom one
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const prog = (t: number, [s, d]: [number, number]) => clamp((t - s) / d)
 const inOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2)
 const out3 = (x: number) => 1 - (1 - x) ** 3
+// in-out with a longer, softer arrival than departure
+const land = (x: number) => inOut(x ** 0.75)
 const smooth = (a: number, b: number, x: number): number => {
   const t = clamp((x - a) / (b - a))
   return t * t * (3 - 2 * t)
@@ -424,7 +427,7 @@ export function Intro() {
         const cy0 = H * (mobile ? 0.46 : 0.5)
         const T = tgt ?? { x: W * 0.6, y: H * 0.62, h: stageH * 0.6 }
         const drift = smooth(0.5, LAND[0], t) * 0.18
-        const l = inOut(prog(t, LAND))
+        const l = land(prog(t, LAND))
         const cx = mix(mix(cx0, T.x, drift), T.x, l)
         const cy = mix(mix(cy0, T.y, drift), T.y, l) + Math.sin(t * 1.6) * 5 * (1 - l)
         const boxH = mix(stageH * mix(0.94, 1, out3(prog(t, APPEAR))), T.h, l)
@@ -491,6 +494,7 @@ export function Intro() {
           tgt = target() ?? tgt
           document.documentElement.classList.add('intro-land')
         }
+        if (t >= SET) document.documentElement.classList.add('intro-set')
         if (t >= END) return finish(false)
         raf = requestAnimationFrame(frame)
       }

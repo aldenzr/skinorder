@@ -39,7 +39,7 @@ export function endIntro() {
   playing = false
   const h = document.documentElement
   h.classList.add('intro-out')
-  h.classList.remove('intro-on', 'intro-land', 'intro-pre')
+  h.classList.remove('intro-on', 'intro-land', 'intro-set', 'intro-pre')
   window.setTimeout(() => h.classList.remove('intro-out'), 1600)
   subs.forEach((f) => f())
 }
