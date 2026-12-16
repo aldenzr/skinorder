@@ -7,11 +7,10 @@ import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
 
 /* ── Hero: product showcase ────────────────────────────────
-   White stage. Headline, line and two actions on the left; on the
+   Peach stage. Headline, line and two actions on the left; on the
    right the model, cut out, holds the Treat product for the chosen
-   concern on her palm. Three small cards float around her: a product
-   close-up, the texture, and the product card. Until someone picks a
-   concern, it cycles. */
+   concern on her palm, with the product card beside her. Until
+   someone picks a concern, it cycles. */
 
 const CYCLE = 3600
 
