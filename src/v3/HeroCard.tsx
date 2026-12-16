@@ -31,7 +31,7 @@ const Arrow = () => (
 )
 
 export function HeroCard() {
-  const { picked, setPicked, setConcern, openConsult } = useStore()
+  const { picked, openConsult } = useStore()
   const reduce = useReducedMotion()
   const [auto, setAuto] = useState(0)
   const [hold, setHold] = useState(false)
@@ -131,24 +131,6 @@ export function HeroCard() {
           </span>
         </motion.div>
 
-        {/* the concern picker: choosing one holds the hero on it and carries through the page */}
-        <motion.div className="hx-pick" role="radiogroup" aria-label="Pick your skin concern" {...rise(0.7)}>
-          {CONCERNS.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              role="radio"
-              aria-checked={picked === c.id}
-              className={show === c.id ? 'is-on' : undefined}
-              onClick={() => {
-                setPicked(c.id)
-                setConcern(c.id)
-              }}
-            >
-              {c.name}
-            </button>
-          ))}
-        </motion.div>
       </motion.div>
 
       <motion.div className="hx-stage" style={{ y: stageY }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
