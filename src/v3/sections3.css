@@ -568,10 +568,10 @@
   }
 }
 
-/* ───────────── Why: pinned card formations (premotio-style motion) ───────────── */
+/* ───────────── Why: pinned scroll, one still photo per step ───────────── */
 .of3 {
   position: relative;
-  height: 560vh;
+  height: 440vh;
 }
 .of3-pin {
   position: sticky;
@@ -580,59 +580,12 @@
   height: 100svh;
   overflow: hidden;
 }
-.of3-view {
-  position: absolute;
-  perspective: 1400px;
-  perspective-origin: 50% 50%;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.of3-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-.of3-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--cw);
-  aspect-ratio: 4 / 5;
-  margin: calc(var(--cw) * -0.625) 0 0 calc(var(--cw) * -0.5);
-  will-change: transform;
-  backface-visibility: hidden;
-}
-/* no overflow clipping, filters or blurred shadows on moving 3D layers: the corner radius sits on the image itself */
-.of3-face {
-  width: 100%;
-  height: 100%;
-  border-radius: 4px;
-  background: #eee;
-  outline: 1px solid rgba(16, 15, 13, 0.06);
-  outline-offset: -1px;
-}
-.of3-face picture,
-.of3-face img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 4px;
-}
-.of3-card.is-prod img {
-  object-fit: contain;
-  padding: 12% 18%;
-}
 
-/* ───────────── Why Skinorder: editorial frame round the 3D cards ─────────────
-   --R is the circle's radius; the card system is sized from it, so the carousel and
-   rings sit on the circle at every screen size. */
+/* ───────────── Why Skinorder: editorial frame round the circle ─────────────
+   --R is the circle's radius; the photo disc is sized from it. */
 .wy {
   --R: min(27svh, 19vw);
   --cy: 50%;
-  --cw: clamp(58px, calc(var(--R) * 0.42), 150px);
   --edge: clamp(24px, 5svh, 48px);
   background: #f3f0ec;
   color: var(--ink);
@@ -648,14 +601,39 @@
   border-radius: 50%;
   pointer-events: none;
 }
-/* the 3D view: centred on the circle, about 2.9 radii wide (the engine scales its
-   formations from this width) */
-.wy .of3-view {
+/* the photographs, cropped to a disc just inside the ring line */
+.wy-pics {
+  position: absolute;
   left: 50%;
-  top: calc(var(--cy) - 50%);
-  width: calc(var(--R) * 2.9);
+  top: var(--cy);
+  width: calc(var(--R) * 2 - 28px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e8e2db;
+  pointer-events: none;
+}
+.wy-pic {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+}
+.wy-pic.is-on {
+  opacity: 1;
+}
+.wy-pic picture,
+.wy-pic img {
+  display: block;
+  width: 100%;
   height: 100%;
-  translate: -50% 0;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wy-pic {
+    transition: none;
+  }
 }
 .wy-head,
 .wy-title,
@@ -668,8 +646,8 @@
 }
 .wy-head {
   left: var(--m);
-  top: calc(var(--nav-h) + 22px);
-  width: min(17em, 22vw);
+  top: calc(var(--nav-h) + 40px);
+  width: min(16em, 16vw);
   font-size: 13px;
 }
 .wy-label {
@@ -689,24 +667,20 @@
 .wy-intro.is-on {
   color: var(--ink-2);
 }
-/* bottom corners: the title left, the current word right */
-.wy-title {
-  left: var(--m);
-  bottom: var(--edge);
-  margin: 0;
-  font-size: clamp(26px, min(3.1vw, 5.2svh), 50px);
+/* the title sits in the top-left block, under the label */
+.wy .wy-title {
+  position: static;
+  margin: 0 0 14px;
+  font-size: clamp(22px, 1.9vw, 30px);
   font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-}
-.wy-title span {
-  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .wy-word {
+  display: none;
   right: var(--m);
   bottom: var(--edge);
-  text-align: right;
 }
 .wy-word > p:first-child {
   margin: 0;
@@ -721,7 +695,7 @@
 }
 .wy-count {
   right: var(--m);
-  top: calc(var(--nav-h) + 14px);
+  bottom: var(--edge);
   margin: 0;
   font-size: 13px;
   letter-spacing: 0.06em;
@@ -729,9 +703,9 @@
   font-variant-numeric: tabular-nums;
 }
 .wy-count b {
-  font-size: clamp(30px, 3.2vw, 52px);
-  font-weight: 400;
-  letter-spacing: -0.04em;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ink);
 }
 /* notes on leader lines: a hairline under (or over) the text, then a short diagonal to a dot on the circle */
@@ -886,6 +860,12 @@
   .wy-intro {
     display: none;
   }
+  /* the top-left corner is taken by a note here, so the title moves to the empty bottom-left */
+  .wy-head {
+    top: auto;
+    bottom: var(--edge);
+    width: min(16em, 30vw);
+  }
 }
 /* phones and narrow tablets: title on top, circle in the middle, word and line below */
 @media (max-width: 800px) {
@@ -893,31 +873,29 @@
     --R: min(34vw, 20svh);
     --cy: 47%;
   }
-  .wy-head,
   .wy-note,
-  .wy-nav {
+  .wy-nav,
+  .wy-intro {
     display: none;
   }
-  .wy-title {
-    top: calc(var(--nav-h) + 18px);
+  .wy-head {
     bottom: auto;
+    top: calc(var(--nav-h) + 12px);
     right: var(--m);
-    font-size: clamp(28px, 8.4vw, 40px);
+    width: auto;
   }
-  .wy-count {
-    top: auto;
-    bottom: var(--edge);
-  }
-  .wy-count b {
-    font-size: 26px;
+  .wy .wy-title {
+    font-size: clamp(22px, 6.4vw, 28px);
   }
   .wy-word {
+    display: block;
     left: var(--m);
-    right: calc(var(--m) + 70px);
-    text-align: left;
+    right: calc(var(--m) + 64px);
   }
   .wy-word > p:first-child {
-    font-size: clamp(32px, 10vw, 44px);
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    text-transform: none;
   }
   .wy-line-m {
     display: block;

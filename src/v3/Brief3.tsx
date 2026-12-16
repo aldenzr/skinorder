@@ -37,7 +37,6 @@ function Day({ part, concern }: { part: Daypart; concern: ConcernId }) {
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: 0.8, delay: n * 0.08, ease: EASE }}
             >
-              <span className="ry-n">0{s.step.n}</span>
               <span className="ry-thumb" style={{ background: TINT[s.step.id] }}>
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
@@ -73,7 +72,6 @@ export function YourRoutine() {
   const c = CONCERNS.find((x) => x.id === concern)!
   const name = c.name
   const sum = routineSummary(concern, 'both')
-  const treat = buildRoutine(concern, 'am').find((s) => s.step.id === 'treat')!
   const swap = { initial: { opacity: 0, y: '0.3em' }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: '-0.2em' }, transition: { duration: 0.5, ease: EASE } }
   return (
     <section className="ry" id="routine" aria-labelledby="ry-title">
@@ -125,23 +123,6 @@ export function YourRoutine() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <div className="ry-plate" style={{ background: TINT.treat }}>
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={treat.product!.id}
-                  className="ry-plate-in"
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16, transition: { duration: 0.3 } }}
-                  transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
-                >
-                  <Img k={treat.product!.img} sizes="(max-width: 800px) 36vw, 16vw" alt={`${brandById(treat.product!.brand).name} ${treat.product!.name}`} />
-                </motion.span>
-              </AnimatePresence>
-            </div>
-            <figcaption className="ry-cap">
-              0{treat.step.n} {treat.step.name} — {treat.step.line}
-            </figcaption>
           </figure>
 
           <div className="ry-plan">
