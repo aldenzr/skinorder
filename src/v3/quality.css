@@ -1,0 +1,465 @@
+/* ───────────── What's inside: product spotlight ─────────────
+   Index left, a texture disc with the product rising out of it in the middle,
+   the brand's benefit line and real specs on the right. The ring round the disc
+   is the auto-advance timer. Transform and opacity only. */
+.qy {
+  padding: clamp(96px, 11vw, 168px) var(--m) clamp(80px, 9vw, 140px);
+  background: #f4f1ed;
+  color: var(--ink);
+}
+.qy-in {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.qy-head {
+  max-width: 34em;
+}
+.qy-label {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f8781;
+}
+.qy-title {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.qy-sub {
+  margin: 16px 0 0;
+  max-width: 30em;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #8f8781;
+}
+
+.qy-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(260px, 340px);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  margin-top: clamp(56px, 6vw, 96px);
+}
+
+/* index */
+.qy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(16, 15, 13, 0.1);
+}
+.qy-list li {
+  border-bottom: 1px solid rgba(16, 15, 13, 0.1);
+}
+.qy-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  color: #a39b95;
+  transition: color 0.4s var(--ease);
+}
+.qy-item-thumb {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  opacity: 0.55;
+  transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
+}
+.qy-item-thumb picture,
+.qy-item-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12%;
+}
+.qy-item-t {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.qy-item-b {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.qy-item-n {
+  overflow: hidden;
+  font-size: 13.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.qy-item:hover,
+.qy-item.is-on {
+  color: var(--ink);
+}
+.qy-item:hover .qy-item-thumb,
+.qy-item.is-on .qy-item-thumb {
+  opacity: 1;
+}
+.qy-item.is-on .qy-item-thumb {
+  transform: scale(1.06);
+}
+.qy-item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+/* the timer line under the active row */
+.qy-item-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: rgba(16, 15, 13, 0.14);
+  overflow: hidden;
+}
+.qy-item-fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  animation: qy-fill linear forwards;
+}
+@keyframes qy-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* stage */
+.qy-stage {
+  --D: min(440px, 32vw);
+  position: relative;
+  justify-self: center;
+  width: var(--D);
+  aspect-ratio: 1;
+}
+.qy-disc {
+  position: absolute;
+  inset: 14px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #ebe5de;
+  /* keeps the clip round in Safari while children scale */
+  isolation: isolate;
+}
+.qy-tex {
+  position: absolute;
+  inset: 0;
+}
+.qy-tex picture,
+.qy-tex img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qy-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+}
+.qy-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+.qy-ring circle {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.qy-ring-bg {
+  stroke: rgba(16, 15, 13, 0.16);
+  stroke-width: 1;
+}
+.qy-ring-fill {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: qy-ring linear forwards;
+}
+@keyframes qy-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.qy-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  width: 34%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 30, 20, 0.28), rgba(40, 30, 20, 0));
+  animation: qy-shadow 5s ease-in-out infinite;
+}
+.qy-prod {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 8%;
+  bottom: 15%;
+}
+.qy-bob {
+  width: 100%;
+  height: 100%;
+  animation: qy-bob 5s ease-in-out infinite;
+}
+.qy-bob picture,
+.qy-bob img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@keyframes qy-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3.5%) rotate(-1.2deg);
+  }
+}
+@keyframes qy-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.7;
+  }
+}
+.qy-idx {
+  position: absolute;
+  right: -6px;
+  bottom: 4%;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #a39b95;
+  font-variant-numeric: tabular-nums;
+}
+.qy-idx b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* info */
+.qy-info {
+  min-height: 330px;
+}
+.qy-step {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f8781;
+}
+.qy-quote {
+  margin: 14px 0 0;
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.qy-name {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #8f8781;
+}
+.qy-name b {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.qy-spec {
+  display: grid;
+  margin: 26px 0 0;
+  border-top: 1px solid rgba(16, 15, 13, 0.1);
+}
+.qy-spec div {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(16, 15, 13, 0.1);
+  font-size: 13.5px;
+}
+.qy-spec dt {
+  color: #a39b95;
+}
+.qy-spec dd {
+  margin: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.qy-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+.qy-add {
+  display: inline-grid;
+  place-items: center;
+  min-width: 132px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+  transition: transform 0.4s var(--ease), background-color 0.3s var(--ease);
+}
+.qy-add:hover {
+  background: #2b2925;
+  transform: translateY(-1px);
+}
+.qy-add:active {
+  transform: scale(0.97);
+}
+.qy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+.qy-link:hover {
+  background-size: 100% 1px;
+}
+.qy-add:focus-visible,
+.qy-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* the three facts */
+.qy-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  list-style: none;
+  margin: clamp(72px, 8vw, 128px) 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid rgba(16, 15, 13, 0.12);
+}
+.qy-facts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.qy-fact-n {
+  grid-row: span 2;
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.qy-fact-k {
+  font-size: 14px;
+  color: var(--ink);
+}
+.qy-fact-l {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #8f8781;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qy-bob,
+  .qy-shadow {
+    animation: none;
+  }
+}
+
+/* laptop / tablet: index moves under, as a row of thumbnails */
+@media (max-width: 1100px) {
+  .qy-body {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  }
+  .qy-stage {
+    --D: min(400px, 44vw);
+  }
+  .qy-list {
+    grid-column: 1 / -1;
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+    border: 0;
+  }
+  .qy-list li {
+    border: 0;
+  }
+  .qy-item {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0 0 12px;
+  }
+  .qy-item-thumb {
+    width: 100%;
+    max-width: 64px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .qy-item-t {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .qy-body {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .qy-stage {
+    --D: min(340px, 82vw);
+  }
+  .qy-idx {
+    right: 0;
+  }
+  .qy-info {
+    min-height: 360px;
+  }
+  .qy-list {
+    order: 0;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .qy-facts {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

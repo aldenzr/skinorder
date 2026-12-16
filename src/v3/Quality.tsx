@@ -144,9 +144,9 @@ export function Quality() {
                   exit={{ opacity: 0, transition: { duration: 0.8, ease: EASE } }}
                 >
                   <Img k={TEXTURE[p.texture]} sizes="(max-width: 800px) 80vw, 520px" alt="" />
+                  <span className="qy-tint" style={{ background: TINT[p.step] }} />
                 </motion.div>
               </AnimatePresence>
-              <motion.div className="qy-tint" animate={{ background: TINT[p.step] }} transition={{ duration: 1, ease: EASE }} />
             </div>
             <svg className="qy-ring" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="49.6" className="qy-ring-bg" />
@@ -182,7 +182,7 @@ export function Quality() {
           {/* the facts for the current product */}
           <div className="qy-info" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={p.id} className="qy-info-in" initial="initial" animate="animate" exit="exit">
+              <motion.div key={p.id} className="qy-info-in">
                 <motion.p className="qy-step" {...line(0)}>
                   0{step.n} · {step.name}
                 </motion.p>
