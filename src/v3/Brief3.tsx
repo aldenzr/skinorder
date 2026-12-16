@@ -1,4 +1,5 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useRef } from 'react'
+import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react'
 import { BRANDS, CONCERNS, PRODUCTS, brandById, buildRoutine, money, routineSummary, type ConcernId, type Daypart } from '../data/catalog'
 import { ConcernPicker } from '../components/ConcernPicker'
 import { Img } from '../lib/Img'
@@ -11,6 +12,48 @@ import { TINT } from './Sections3'
    concern with its Treat product on a tinted plate, beside the morning and night
    steps set as numbered indexes; the total and a round "Add my routine" close it. */
 const PHOTO: Record<ConcernId, string> = { breakouts: 's/d-skin', dullness: 's/d-glow', dryness: 's/d-profile', redness: 's/d-neck' }
+
+/* faint per-concern colour behind the photograph */
+const BLOOM: Record<ConcernId, string> = { breakouts: '#e9e1fb', dullness: '#fbe6d6', dryness: '#dde9fa', redness: '#d9f1e5' }
+
+/* a price that rolls to its new value instead of jumping */
+function Money({ v }: { v: number }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const last = useRef(v)
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const from = last.current
+    last.current = v
+    if (reduce || from === v) {
+      el.textContent = money(v)
+      return
+    }
+    const c = animate(from, v, { duration: 0.9, ease: EASE, onUpdate: (x) => (el.textContent = money(Math.round(x * 100) / 100)) })
+    return () => c.stop()
+  }, [v, reduce])
+  return <span ref={ref}>{money(v)}</span>
+}
+
+/* text that slides out and the new text in */
+function Swap({ k, children, d = 0 }: { k: string; children: React.ReactNode; d?: number }) {
+  return (
+    <span className="ry-swap">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={k}
+          className="ry-swap-in"
+          initial={{ opacity: 0, y: '0.7em' }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.08 + d, ease: EASE } }}
+          exit={{ opacity: 0, y: '-0.5em', transition: { duration: 0.25, ease: EASE } }}
+        >
+          {children}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  )
+}
 
 const ArrowUR = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
@@ -54,10 +97,16 @@ function Day({ part, concern }: { part: Daypart; concern: ConcernId }) {
               <span className="ry-what">
                 <span className="ry-step">{s.step.name}</span>
                 <span className="ry-prod">
-                  {brandById(p.brand).name} <b>{p.short}</b>
+                  <Swap k={p.id} d={n * 0.04}>
+                    {brandById(p.brand).name} <b>{p.short}</b>
+                  </Swap>
                 </span>
               </span>
-              <span className="ry-price">{money(p.price)}</span>
+              <span className="ry-price">
+                <Swap k={p.id} d={n * 0.04 + 0.04}>
+                  {money(p.price)}
+                </Swap>
+              </span>
             </motion.li>
           )
         })}
@@ -77,7 +126,14 @@ export function YourRoutine() {
     <section className="ry" id="routine" aria-labelledby="ry-title">
       <div className="ry-in">
         <header className="ry-head">
-          <h2 id="ry-title" className="ry-title">
+          <motion.h2
+            id="ry-title"
+            className="ry-title"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.9, ease: EASE }}
+          >
             <span className="ry-title-a">Your routine</span>{' '}
             <span className="ry-title-b">
               <span aria-hidden>· </span>
@@ -87,10 +143,16 @@ export function YourRoutine() {
                 </motion.span>
               </AnimatePresence>
             </span>
-          </h2>
-          <p className="ry-intro">
+          </motion.h2>
+          <motion.p
+            className="ry-intro"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
+          >
             One plan {c.forLine}: thin to thick in the morning, repair at night. Every step from a brand we trust.
-          </p>
+          </motion.p>
         </header>
 
         <ConcernPicker
@@ -108,7 +170,24 @@ export function YourRoutine() {
         />
 
         <div className="ry-body">
-          <figure className="ry-fig">
+          <motion.figure
+            className="ry-fig"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 1.1, ease: EASE }}
+          >
+            <AnimatePresence initial={false}>
+              <motion.span
+                key={concern}
+                className="ry-bloom"
+                style={{ background: `radial-gradient(closest-side, ${BLOOM[concern]}, rgba(255,255,255,0))` }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: { duration: 1.2, ease: EASE } }}
+                exit={{ opacity: 0, transition: { duration: 1.2, ease: EASE } }}
+                aria-hidden
+              />
+            </AnimatePresence>
             <div className="ry-photo">
               <AnimatePresence initial={false}>
                 <motion.div
@@ -123,7 +202,7 @@ export function YourRoutine() {
                 </motion.div>
               </AnimatePresence>
             </div>
-          </figure>
+          </motion.figure>
 
           <div className="ry-plan">
             <div className="ry-days">
@@ -139,7 +218,9 @@ export function YourRoutine() {
           </p>
           <p className="ry-total">
             <span className="ry-total-k">Routine total</span>
-            <span className="ry-total-v">{money(sum.total)}</span>
+            <span className="ry-total-v">
+              <Money v={sum.total} />
+            </span>
           </p>
           <button
             className="ry-add"

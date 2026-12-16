@@ -481,6 +481,10 @@
   .qy-note-v.is-quote {
     font-size: 15.5px;
   }
+  /* no room for the names beside the dots here; the counter says where you are */
+  .qy-nav-t {
+    display: none;
+  }
 }
 /* phones and narrow tablets: the ring on top, the notes as a plain list */
 @media (max-width: 860px) {
@@ -550,6 +554,21 @@
   .qy-price {
     min-width: 0;
     text-align: left;
+  }
+  .qy-stage {
+    order: 0;
+  }
+  .qy-nav {
+    order: 1;
+  }
+  .qy-name {
+    order: 2;
+  }
+  .qy-note {
+    order: 3;
+  }
+  .qy-cta {
+    order: 4;
   }
   .qy-facts {
     grid-template-columns: 1fr;

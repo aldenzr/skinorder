@@ -7,6 +7,7 @@
 .ry {
   padding: clamp(88px, 10vw, 160px) var(--m) clamp(72px, 8vw, 130px);
   background: #fff;
+  overflow-x: clip;
 }
 .ry-in {
   max-width: 1360px;
@@ -106,8 +107,24 @@
   top: calc(var(--nav-h) + 24px);
   margin: 0 0 0 0;
 }
+.ry-bloom {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: -20%;
+  bottom: -20%;
+  z-index: 0;
+  pointer-events: none;
+}
+.ry-swap {
+  display: inline-grid;
+}
+.ry-swap-in {
+  grid-area: 1 / 1;
+}
 .ry-photo {
   position: relative;
+  z-index: 1;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 6px;
