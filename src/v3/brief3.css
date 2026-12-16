@@ -918,27 +918,48 @@
   translate: -50% -50%;
   pointer-events: none;
 }
-/* the big disc turns: soft bands of light and shade sweep round it so the rotation reads */
+/* the big disc: a calm, still peach backdrop */
 .hx-woman::before {
   height: 78%;
-  background: conic-gradient(
-    from 0deg,
-    #fbe3d5 0deg,
-    #fff7f2 50deg,
-    #fbe3d5 110deg,
-    #efb99c 180deg,
-    #fadccb 235deg,
-    #fff5ef 290deg,
-    #fbe3d5 360deg
-  );
-  animation: hx-turn 20s linear infinite;
+  background: linear-gradient(160deg, #fdeee5 0%, #fadccb 55%, #f6cfba 100%);
+}
+.hx-woman::after {
+  content: none;
+}
+/* a ring of words revolving slowly round the disc; it runs behind her, so the
+   words disappear behind her head and come back round the other side */
+.hx-orbit {
+  position: absolute;
+  left: 60%;
+  top: 47%;
+  height: 92%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  overflow: visible;
+  pointer-events: none;
+  animation: hx-turn 60s linear infinite;
   will-change: transform;
 }
-/* the fine ring around it stays still */
-.hx-woman::after {
-  z-index: -1;
-  height: 90%;
-  border: 1px solid rgba(227, 166, 135, 0.32);
+.hx-orbit text {
+  fill: #c98b6d;
+  font-family: var(--sans);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.hx-orbit-l {
+  font-size: 2.3px;
+}
+.hx-orbit-s {
+  display: none;
+  font-size: 3.6px;
+}
+@media (max-width: 800px) {
+  .hx-orbit-l {
+    display: none;
+  }
+  .hx-orbit-s {
+    display: inline;
+  }
 }
 @keyframes hx-turn {
   from {
@@ -1135,7 +1156,7 @@
   object-fit: contain;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hx-woman::before,
+  .hx-orbit,
   .hx-bob,
   .hx-contact,
   .hx-breathe,
