@@ -126,11 +126,14 @@ const FULL_VS = `#version 300 es
 in vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`
 
-// ink that gives way to the page: a blot with a wild, ragged edge that calms as it fills
+// ink that gives way to a living haze: a blot with a wild, ragged edge that calms as it fills.
+// Behind it a slow, cloudy field (after Grail's backdrop) carries the colour of the brand in turn,
+// with a soft glow behind the product and a fine grain; it fades out as the product lands.
 const FLOOD_FS = `#version 300 es
 precision highp float;
 uniform vec2 uRes, uOrigin;
-uniform float uP, uT;
+uniform float uP, uT, uHaze;
+uniform vec3 uTint;
 out vec4 o;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p) {
