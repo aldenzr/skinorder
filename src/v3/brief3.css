@@ -789,17 +789,16 @@
   inset: -20% -30%;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(112deg, transparent 36%, rgba(255, 251, 246, 0.5) 46%, rgba(255, 251, 246, 0.16) 53%, transparent 62%);
-  filter: blur(28px);
-  mix-blend-mode: soft-light;
+  background: linear-gradient(112deg, transparent 30%, rgba(255, 250, 245, 0.07) 40%, rgba(255, 250, 245, 0.2) 47%, rgba(255, 250, 245, 0.07) 55%, transparent 65%);
   animation: hx-sweep 16s ease-in-out infinite alternate;
+  will-change: transform;
 }
 @keyframes hx-sweep {
   from {
-    transform: translateX(-10%);
+    transform: translate3d(-10%, 0, 0);
   }
   to {
-    transform: translateX(10%);
+    transform: translate3d(10%, 0, 0);
   }
 }
 /* a warm falloff at the edges for depth */
@@ -931,25 +930,25 @@
   height: 100%;
   aspect-ratio: 2544 / 2472;
   /* soften the photo's own crop at her shoulder and chest */
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent), linear-gradient(270deg, transparent 0, #000 9%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(180deg, #000 80%, transparent), linear-gradient(270deg, transparent 0, #000 9%);
-  mask-composite: intersect;
 }
 /* breathing: a near-invisible sway pivoting at her shoulder; the palm product rides along */
 .hx-breathe {
   position: absolute;
   inset: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent), linear-gradient(270deg, transparent 0, #000 9%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 80%, transparent), linear-gradient(270deg, transparent 0, #000 9%);
+  mask-composite: intersect;
   transform-origin: 86% 96%;
   animation: hx-breathe 6.5s ease-in-out infinite alternate;
   will-change: transform;
 }
 @keyframes hx-breathe {
   from {
-    transform: rotate(0deg) translateY(0);
+    transform: rotate(0deg) translate3d(0, 0, 0);
   }
   to {
-    transform: rotate(-0.45deg) translateY(-2px);
+    transform: rotate(-0.4deg) translate3d(0, -2px, 0);
   }
 }
 .hx-breathe > picture,
@@ -1012,56 +1011,31 @@
 .hx-glint {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   -webkit-mask: var(--src) 50% 100% / contain no-repeat;
   mask: var(--src) 50% 100% / contain no-repeat;
-  background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.7) 47%, rgba(255, 255, 255, 0.15) 52%, transparent 58%) 100% 0 / 300% 100% no-repeat;
-  opacity: 0.75;
-  animation: hx-glint 5.6s ease-in-out 1.6s infinite;
+}
+.hx-glint > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(100deg, transparent 0, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0.12) 60%, transparent 100%);
+  transform: translate3d(-120%, 0, 0);
+  animation: hx-glint 5.6s cubic-bezier(0.45, 0, 0.25, 1) 1.6s infinite;
+  will-change: transform;
 }
 @keyframes hx-glint {
   0% {
-    background-position: 100% 0;
+    transform: translate3d(-120%, 0, 0);
   }
-  32%,
+  34%,
   100% {
-    background-position: 0% 0;
+    transform: translate3d(220%, 0, 0);
   }
 }
-/* the serum drop and its ripple, landing on her palm beside the product */
-.hx-drop-at {
-  position: absolute;
-  left: -14%;
-  bottom: 5%;
-  width: 0;
-  height: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.hx-drop {
-  position: absolute;
-  left: -7px;
-  bottom: 0;
-  width: 14px;
-  height: 18px;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: radial-gradient(circle at 36% 30%, #fff 0 16%, var(--liq) 48%, color-mix(in srgb, var(--liq) 72%, #b98a72) 100%);
-  box-shadow:
-    0 3px 5px rgba(120, 60, 40, 0.22),
-    inset 0 -2px 3px rgba(255, 255, 255, 0.55);
-  transform-origin: 50% 100%;
-}
-.hx-ripple {
-  position: absolute;
-  left: -20px;
-  bottom: -5px;
-  width: 40px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--liq) 60%, transparent);
-}
-
 /* product card */
 .hx-card {
   position: absolute;
@@ -1120,7 +1094,7 @@
   .hx-bob,
   .hx-light,
   .hx-breathe,
-  .hx-glint {
+  .hx-glint > i {
     animation: none;
   }
 }

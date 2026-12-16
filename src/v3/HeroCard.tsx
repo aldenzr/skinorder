@@ -5,7 +5,6 @@ import { ConcernPicker } from '../components/ConcernPicker'
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
-import { LIQUID } from './Sections3'
 
 /* ── Hero: product showcase ────────────────────────────────
    Peach stage. Headline, line and two actions on the left; on the
@@ -17,26 +16,6 @@ const CYCLE = 3600
 // the word the headline promises, per concern
 const WORD: Record<ConcernId, string> = { breakouts: 'clear', dullness: 'glow', dryness: 'comfort', redness: 'calm' }
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
-
-/** One serum drop falls onto her palm beside the product, then a ripple spreads. */
-function PalmDrop({ color }: { color: string }) {
-  return (
-    <span className="hx-drop-at" style={{ ['--liq' as string]: color }} aria-hidden>
-      <motion.i
-        className="hx-drop"
-        initial={{ y: '-800%', opacity: 0, scaleY: 1 }}
-        animate={{ y: ['-800%', '-800%', '0%', '0%'], opacity: [0, 1, 1, 0], scaleY: [1, 1.12, 0.55, 0.4], scaleX: [1, 0.92, 1.35, 1.5] }}
-        transition={{ duration: 1.5, delay: 0.85, times: [0, 0.25, 0.62, 1], ease: ['easeOut', 'easeIn', 'easeOut'] }}
-      />
-      <motion.i
-        className="hx-ripple"
-        initial={{ scale: 0.2, opacity: 0 }}
-        animate={{ scale: [0.2, 1.6], opacity: [0.85, 0] }}
-        transition={{ duration: 1.1, delay: 0.85 + 1.5 * 0.62, ease: [0.22, 1, 0.36, 1] }}
-      />
-    </span>
-  )
-}
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
@@ -81,20 +60,20 @@ export function HeroCard() {
             <>Pick your skin.</>,
             <>
               Get your{' '}
-              <motion.span className="hx-word" layout transition={{ layout: { duration: 0.6, ease: EASE } }}>
+              <span className="hx-word">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.em
                     key={WORD[show]}
                     className="hx-em"
-                    initial={reduce ? { opacity: 0 } : { y: '70%', opacity: 0, filter: 'blur(6px)' }}
-                    animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                    exit={reduce ? { opacity: 0 } : { y: '-70%', opacity: 0, filter: 'blur(6px)' }}
-                    transition={{ duration: 0.7, ease: EASE }}
+                    initial={reduce ? { opacity: 0 } : { y: '60%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    exit={reduce ? { opacity: 0 } : { y: '-60%', opacity: 0 }}
+                    transition={{ duration: 0.6, ease: EASE }}
                   >
                     {WORD[show]}.
                   </motion.em>
                 </AnimatePresence>
-              </motion.span>
+              </span>
             </>,
           ].map((l, i) => (
             <span className="o-line" key={i}>
@@ -163,11 +142,12 @@ export function HeroCard() {
                 <span className="hx-bob">
                   <Img k={treat.img} sizes="220px" alt={`${brandById(treat.brand).name} ${treat.name}`} />
                   {/* light glides across the bottle, masked to its shape */}
-                  <span className="hx-glint" style={{ ['--src' as string]: `url(${src(treat.img)})` }} aria-hidden />
+                  <span className="hx-glint" style={{ ['--src' as string]: `url(${src(treat.img)})` }} aria-hidden>
+                    <i />
+                  </span>
                 </span>
               </motion.div>
             </AnimatePresence>
-            {!reduce && <PalmDrop key={treat.id} color={LIQUID[treat.id] ?? '#f3f8ff'} />}
           </div>
           </div>
         </motion.div>
