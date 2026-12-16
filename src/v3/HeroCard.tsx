@@ -88,12 +88,6 @@ export function HeroCard() {
               <Arrow />
             </span>
           </button>
-          <a href="#shelf" className="o-pill o-pill-line">
-            Browse products
-            <svg width="11" height="12" viewBox="0 0 11 12" aria-hidden>
-              <path d="M1 1.2v9.6c0 .5.5.8.9.5l7.6-4.8c.4-.3.4-.8 0-1L1.9.7C1.5.4 1 .7 1 1.2z" fill="currentColor" />
-            </svg>
-          </a>
         </motion.div>
 
         <motion.div className="hx-ask" {...rise(0.7)}>
@@ -141,9 +135,9 @@ export function HeroCard() {
               <div className="hx-card-t">
                 <span className="hx-card-k">Treat · for {name.toLowerCase()}</span>
                 <span className="hx-card-n">{treat.name}</span>
-                <button className="hx-card-go" onClick={() => openConsult({ concern: show })} aria-label={`${treat.name}, ${money(treat.price)}. Build a ${name.toLowerCase()} routine`}>
-                  Build routine
-                </button>
+                <span className="hx-card-p">
+                  {brandById(treat.brand).name} · {money(treat.price)}
+                </span>
               </div>
               <div className="hx-card-img">
                 <Img k={treat.img} sizes="120px" alt="" />
