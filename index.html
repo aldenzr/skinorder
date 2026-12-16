@@ -10,6 +10,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..700;1,300..500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,200..600;1,300..400&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // opening sequence: paint the first frame dark before any script loads, so there is no white flash
+      try {
+        var q = new URLSearchParams(location.search)
+        if (!q.has('nointro') && !q.has('orbit') && (!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches && (q.has('intro') || !sessionStorage.getItem('skinorder.intro.v1')))
+          document.documentElement.classList.add('intro-pre')
+      } catch (e) {}
+    </script>
+    <style>
+      html.intro-pre,
+      html.intro-pre body {
+        background: #111013;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

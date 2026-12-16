@@ -4,6 +4,7 @@ import { CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernI
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
+import { INTRO, useIntroPlaying } from './introState'
 
 /* ── Hero: product showcase ────────────────────────────────
    White stage with a faint warm bloom. Headline, line and two actions on the left; on the
@@ -33,6 +34,8 @@ const Arrow = () => (
 export function HeroCard() {
   const { picked, openConsult } = useStore()
   const reduce = useReducedMotion()
+  // after the opening sequence, the headline and actions wait for the hand-over, then come in
+  const intro = useIntroPlaying()
   const [auto, setAuto] = useState(0)
   const [hold, setHold] = useState(false)
   const show: ConcernId = picked ?? CONCERNS[auto].id
@@ -66,7 +69,8 @@ export function HeroCard() {
   const stageY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['0%', '6%'])
   const textY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['0%', '-14%'])
 
-  const rise = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.9, ease: EASE } })
+  const rise = (d: number) =>
+    reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: intro ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.9, ease: EASE } }
   // product card: the image rises on the bottle's beat, the words settle 100ms after it
   const cardImg = {
     out: reduce ? { opacity: 0 } : { opacity: 0, y: 14 },
@@ -91,7 +95,11 @@ export function HeroCard() {
             </>,
           ].map((l, i) => (
             <span className="o-line" key={i}>
-              <motion.span initial={reduce ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ delay: 0.2 + i * 0.1, duration: 1.1, ease: EASE }}>
+              <motion.span
+                initial={reduce ? false : INTRO ? { y: '105%', opacity: 0, filter: 'blur(10px)' } : { y: '105%' }}
+                animate={intro ? { y: '105%', opacity: 0, filter: 'blur(10px)' } : INTRO ? { y: 0, opacity: 1, filter: 'blur(0px)' } : { y: 0 }}
+                transition={{ delay: (INTRO ? 0.1 : 0.2) + i * 0.12, duration: 1.1, ease: EASE }}
+              >
                 {l}
               </motion.span>
             </span>
@@ -122,6 +130,7 @@ export function HeroCard() {
             </button>
             {/* countdown: a plain line under the button that draws across over one cycle */}
             {!reduce &&
+              !intro &&
               (picked ? (
                 // a manual pick holds: the line draws once and stays
                 <i key={`set-${picked}`} className="hx-tick is-set" aria-hidden />
