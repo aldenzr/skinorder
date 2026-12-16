@@ -772,16 +772,52 @@
   --acc: #fde0cf;
   position: relative;
   display: flex;
-  align-items: center;
-  height: clamp(640px, calc(100svh - var(--pb) - var(--nav-h)), 920px);
-  margin-top: calc(var(--pb) + var(--nav-h));
-  padding: 0 var(--m);
+  align-items: flex-end;
+  /* full screen; the nav floats over it with no bar of its own */
+  height: max(680px, 100svh);
+  padding: var(--nav-h) var(--m) clamp(44px, 7vh, 84px);
   overflow: hidden;
   background: radial-gradient(60% 80% at 62% 40%, #fde0cf 0%, #fad7c2 55%, #f8d3bd 100%);
   isolation: isolate;
 }
 .hx .o-pill-line {
   background: rgba(255, 255, 255, 0.45);
+}
+/* window light: a soft band that drifts slowly across the scene */
+.hx-light {
+  position: absolute;
+  inset: -20% -30%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 36%, rgba(255, 251, 246, 0.5) 46%, rgba(255, 251, 246, 0.16) 53%, transparent 62%);
+  filter: blur(28px);
+  mix-blend-mode: soft-light;
+  animation: hx-sweep 16s ease-in-out infinite alternate;
+}
+@keyframes hx-sweep {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+/* a warm falloff at the edges for depth */
+.hx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 60% 35%, transparent 55%, rgba(170, 100, 70, 0.14) 100%);
+}
+.hx-em {
+  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
 }
 .hx-text {
   position: relative;
@@ -802,8 +838,8 @@
 }
 .hx-sub p {
   margin: 0;
-  max-width: 430px;
-  font-size: 16px;
+  max-width: 30em;
+  font-size: clamp(16px, 1.05vw, 19px);
   line-height: 1.55;
   color: #5b4a42;
 }
@@ -874,7 +910,8 @@
 /* the stage */
 .hx-stage {
   position: absolute;
-  top: 0;
+  top: var(--nav-h);
+  z-index: 1;
   bottom: 0;
   left: 44%;
   right: var(--m);
@@ -883,7 +920,7 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  height: 94%;
+  height: 100%;
   aspect-ratio: 2544 / 2472;
   /* soften the photo's own crop at her shoulder and chest */
   -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent), linear-gradient(270deg, transparent 0, #000 9%);
@@ -949,7 +986,7 @@
   position: absolute;
   z-index: 3;
   right: 0;
-  bottom: 7%;
+  bottom: clamp(44px, 7vh, 84px);
   width: 306px;
   min-height: 130px;
   padding: 18px 18px 18px 22px;
@@ -1011,7 +1048,8 @@
   object-fit: contain;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hx-bob {
+  .hx-bob,
+  .hx-light {
     animation: none;
   }
 }
@@ -1024,8 +1062,7 @@
     left: 46%;
   }
   .hx-woman {
-    height: 78%;
-    bottom: 10%;
+    height: 86%;
   }
   .hx-card {
     width: 270px;
@@ -1037,7 +1074,7 @@
   .hx {
     display: block;
     height: auto;
-    padding: 28px var(--m) 0;
+    padding: calc(var(--nav-h) + 12px) var(--m) 0;
   }
   .hx-text {
     width: auto;
@@ -1048,6 +1085,7 @@
   .hx-stage {
     position: relative;
     inset: auto;
+    z-index: 0;
     margin: 20px calc(var(--m) * -1) 0;
     padding-bottom: 96px;
   }
