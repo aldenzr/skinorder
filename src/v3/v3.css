@@ -624,3 +624,27 @@
     display: none;
   }
 }
+
+/* products flying into the Bag (src/lib/flyToBag.ts) */
+.fly-x {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2000;
+  pointer-events: none;
+}
+.fly-y {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.fly-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 92px;
+  width: auto;
+  max-width: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(40, 30, 20, 0.18));
+}

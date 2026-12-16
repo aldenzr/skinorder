@@ -272,8 +272,9 @@ export function YourRoutine() {
           <button
             className="ry-add"
             onClick={() => {
-              addRoutine(concern, 'both')
-              setCartOpen(true)
+              // let the products land in the Bag before it opens
+              const ms = addRoutine(concern, 'both')
+              window.setTimeout(() => setCartOpen(true), ms ? ms + 150 : 0)
             }}
           >
             <span>

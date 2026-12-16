@@ -39,9 +39,9 @@ export function Box({ n = "09" }: { n?: string }) {
   const name = CONCERNS.find((c) => c.id === concern)!.name
 
   const add = () => {
-    addRoutine(concern, plan)
+    const ms = addRoutine(concern, plan)
     setAdded(true)
-    window.setTimeout(() => setCartOpen(true), 350)
+    window.setTimeout(() => setCartOpen(true), ms ? ms + 150 : 350)
     window.setTimeout(() => setAdded(false), 2400)
   }
 

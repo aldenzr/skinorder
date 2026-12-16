@@ -1,3 +1,4 @@
+import { flyToBag } from '../lib/flyToBag'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { type BrandId, type ConcernId, type Plan, type StepId, productById, routineSummary, round2 } from '../data/catalog'
 
@@ -23,8 +24,9 @@ interface Store {
   hour: number
   setHour: (h: number) => void
   lines: CartLine[]
-  addProduct: (id: string) => void
-  addRoutine: (c: ConcernId, plan?: Plan) => void
+  /** both return the ms until the flying product lands in the Bag (0 if it doesn't fly) */
+  addProduct: (id: string) => number
+  addRoutine: (c: ConcernId, plan?: Plan) => number
   setQty: (key: string, qty: number) => void
   remove: (key: string) => void
   count: number
@@ -114,6 +116,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return hit ? ls.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { key, kind: 'product', productId: id, qty: 1 }]
     })
     setPulse((p) => p + 1)
+    return flyToBag([productById(id).img])
   }, [])
 
   const addRoutine = useCallback((c: ConcernId, plan: Plan = 'both') => {
@@ -123,6 +126,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return hit ? ls.map((l) => (l.key === key ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { key, kind: 'routine', concern: c, plan, qty: 1 }]
     })
     setPulse((p) => p + 1)
+    return flyToBag(routineSummary(c, plan).products.map((p) => p.img))
   }, [])
 
   const setQty = useCallback((key: string, qty: number) => {
