@@ -176,7 +176,7 @@
 
 /* ───────────── 01 · Promo bar ───────────── */
 :root.v3 {
-  --pb: 34px;
+  --pb: 0px; /* promo bar removed 2026-12-16 */
 }
 .o-promo {
   position: fixed;
@@ -295,7 +295,7 @@
     grid-column: 1;
   }
   :root.v3 {
-    --pb: 30px;
+    --pb: 0px;
   }
   .o-promo {
     font-size: 12px;
@@ -769,7 +769,7 @@
    Layout after the product-showcase reference: text column left,
    the cut-out model right, three small cards floating around her. */
 .hx {
-  --acc: #d8f26a;
+  --acc: #fde0cf;
   position: relative;
   display: flex;
   align-items: center;
@@ -777,8 +777,11 @@
   margin-top: calc(var(--pb) + var(--nav-h));
   padding: 0 var(--m);
   overflow: hidden;
-  background: #fff;
+  background: radial-gradient(60% 80% at 62% 40%, #fde0cf 0%, #fad7c2 55%, #f8d3bd 100%);
   isolation: isolate;
+}
+.hx .o-pill-line {
+  background: rgba(255, 255, 255, 0.45);
 }
 .hx-text {
   position: relative;
@@ -802,7 +805,7 @@
   max-width: 430px;
   font-size: 16px;
   line-height: 1.55;
-  color: #4a4a4a;
+  color: #5b4a42;
 }
 .hx-cta {
   display: flex;
@@ -833,7 +836,7 @@
 .hx-ask > p {
   margin: 0 0 10px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: #7a655b;
 }
 .hx-tags {
   display: flex;
@@ -852,14 +855,15 @@
   border-radius: 99px;
   font-size: 13.5px;
   white-space: nowrap;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   color: var(--ink);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.5);
   transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 .hx-tag:hover > span:not(.is-on),
 .hx-tag > span.is-show {
-  border-color: var(--ink);
+  background: #fff;
+  border-color: #fff;
 }
 .hx-tag > span.is-on {
   background: var(--ink);
@@ -940,77 +944,7 @@
   filter: drop-shadow(0 16px 14px rgba(110, 70, 50, 0.2));
 }
 
-/* floating cards */
-.hx-tile {
-  position: absolute;
-  z-index: 3;
-  margin: 0;
-}
-.hx-tile-img {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #f2f2f2;
-}
-.hx-zoom {
-  position: absolute;
-  inset: 0;
-}
-.hx-tile figcaption {
-  font-size: 15px;
-  line-height: 1.35;
-  color: var(--ink);
-}
-.hx-tile figcaption span {
-  display: block;
-  color: var(--ink-3);
-}
-.hx-tile-a {
-  top: 9%;
-  left: 4%;
-  width: 140px;
-  text-align: center;
-  animation: hx-float 6s ease-in-out infinite alternate;
-}
-.hx-tile-a .hx-tile-img {
-  height: 100px;
-}
-.hx-tile-a .hx-zoom picture,
-.hx-tile-a .hx-zoom img {
-  display: block;
-  width: 64%;
-  margin: 8% auto 0;
-  height: auto;
-}
-.hx-tile-a figcaption {
-  margin-top: 12px;
-}
-.hx-tile-b {
-  bottom: 7%;
-  left: 0;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  animation: hx-float 7s ease-in-out -2s infinite alternate;
-}
-.hx-tile-b .hx-tile-img {
-  flex: none;
-  width: 100px;
-  height: 100px;
-  background: var(--acc);
-}
-.hx-tile-b .hx-zoom {
-  bottom: 22%;
-  border-radius: 18px 18px 14px 14px;
-  overflow: hidden;
-}
-.hx-tile-b .hx-zoom picture,
-.hx-tile-b .hx-zoom img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* product card */
 .hx-card {
   position: absolute;
   z-index: 3;
@@ -1020,9 +954,10 @@
   min-height: 130px;
   padding: 18px 18px 18px 22px;
   border-radius: 20px;
-  border: 1px solid #ececec;
-  background: #fff;
-  box-shadow: 0 24px 48px -28px rgba(16, 15, 13, 0.22);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 36px -22px rgba(120, 60, 40, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 .hx-card-in {
   display: grid;
@@ -1037,7 +972,7 @@
 }
 .hx-card-k {
   font-size: 12px;
-  color: var(--ink-3);
+  color: #8a7468;
 }
 .hx-card-n {
   display: -webkit-box;
@@ -1075,18 +1010,8 @@
   height: 100%;
   object-fit: contain;
 }
-@keyframes hx-float {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-8px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .hx-bob,
-  .hx-tile-a,
-  .hx-tile-b {
+  .hx-bob {
     animation: none;
   }
 }
@@ -1101,9 +1026,6 @@
   .hx-woman {
     height: 78%;
     bottom: 10%;
-  }
-  .hx-tile {
-    display: none;
   }
   .hx-card {
     width: 270px;
@@ -1133,9 +1055,6 @@
     position: relative;
     height: auto;
     width: 100%;
-  }
-  .hx-tile {
-    display: none;
   }
   .hx-card {
     right: var(--m);
