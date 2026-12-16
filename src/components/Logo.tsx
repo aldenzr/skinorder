@@ -25,7 +25,8 @@ export function Lockup({ size = 34 }: { size?: number }) {
   return (
     <span className="lockup" style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.28 }}>
       <Symbol size={size} />
-      <span className="serif" style={{ fontSize: size * 0.88, lineHeight: 1, letterSpacing: '-0.01em' }}>
+      {/* plain wordmark in the page's own sans */}
+      <span style={{ fontFamily: 'var(--sans)', fontSize: size * 0.74, fontWeight: 600, lineHeight: 1, letterSpacing: '-0.025em' }}>
         Skinorder
       </span>
     </span>
