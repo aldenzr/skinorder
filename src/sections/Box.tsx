@@ -138,7 +138,7 @@ export function Box({ n = "09" }: { n?: string }) {
             </div>
             <div>
               <h3>The shipping box</h3>
-              <p>A plain kraft mailer with the routine box inside. Free shipping over $80 (demo).</p>
+              <p>A plain kraft mailer with the routine box inside.</p>
             </div>
           </Reveal>
           <Reveal className="bx-extra" delay={0.1}>

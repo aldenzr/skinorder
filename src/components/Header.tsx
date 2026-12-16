@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Lockup } from './Logo'
 import { Arrow, Bag, Close, Menu } from './icons'
 import { useStore } from '../state/store'
-import { FREE_SHIPPING } from '../data/catalog'
 import './Header.css'
 
 export const NAV = [
@@ -35,11 +34,6 @@ export function Header() {
 
   return (
     <>
-      <div className="promo">
-        <p>
-          Free shipping on routines over ${FREE_SHIPPING} <span className="promo-demo">(demo)</span>
-        </p>
-      </div>
       <header className={'nav' + (scrolled ? ' is-scrolled' : '')}>
         <div className="nav-in wrap">
           <a href="#top" className="nav-logo" aria-label="Skinorder home">
