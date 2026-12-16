@@ -14,8 +14,6 @@ import { EASE } from '../lib/Reveal'
    concern, it cycles. */
 
 const CYCLE = 3600
-const TEX: Record<string, string> = { gel: 's/tex-gel', serum: 's/tex-serum', cream: 's/tex-cream', lotion: 's/tex-lotion', liquid: 's/tex-serum' }
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
@@ -130,42 +128,8 @@ export function HeroCard() {
           </div>
         </motion.div>
 
-        {/* close-up tile, like a detail shot */}
-        <motion.figure className="hx-tile hx-tile-a" {...rise(0.9)}>
-          <div className="hx-tile-img">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div key={treat.id} className="hx-zoom" initial={{ opacity: 0, scale: 1.15 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-                <Img k={treat.img} sizes="280px" alt="" />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.figcaption key={treat.id} {...swap}>
-              {treat.size} {cap(treat.texture)}
-              <span>Size</span>
-            </motion.figcaption>
-          </AnimatePresence>
-        </motion.figure>
-
-        {/* texture tile with the accent band */}
-        <motion.figure className="hx-tile hx-tile-b" {...rise(1.0)}>
-          <div className="hx-tile-img">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div key={treat.texture} className="hx-zoom" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-                <Img k={TEX[treat.texture]} sizes="200px" alt="" />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.figcaption key={show} {...swap}>
-              {cap(treat.texture)} texture,
-              <span>picked for {name.toLowerCase()}.</span>
-            </motion.figcaption>
-          </AnimatePresence>
-        </motion.figure>
-
         {/* product card */}
-        <motion.div className="hx-card" {...rise(1.1)}>
+        <motion.div className="hx-card" {...rise(0.9)}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={treat.id} className="hx-card-in" {...swap}>
               <div className="hx-card-t">

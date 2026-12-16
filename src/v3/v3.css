@@ -164,11 +164,12 @@
   background: #2b2925;
 }
 .o-pill-line {
+  border: 1px solid var(--line-2);
   color: var(--ink);
-  background: #f1f1f1;
+  background: #fff;
 }
 .o-pill-line:hover {
-  background: #e6e6e6;
+  border-color: var(--ink);
 }
 .o-pill-wide {
   width: 100%;
@@ -217,29 +218,13 @@
 .o-links {
   display: flex;
   align-items: center;
-  gap: 28px;
-  font-size: 14px;
+  gap: 34px;
+  font-size: 15px;
 }
-/* the text links sit in one outlined pill, centred in the bar */
-.o-links-pill {
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  height: 52px;
-  padding: 0 34px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-.o-links-pill > a {
+.o-links > a {
   position: relative;
 }
-.o-links-pill > a::after {
+.o-links > a::after {
   content: '';
   position: absolute;
   left: 0;
@@ -251,13 +236,19 @@
   transform-origin: right;
   transition: transform 0.4s var(--ease);
 }
-.o-links-pill > a:hover::after {
+.o-links > a:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
+/* the nav keeps its own pill, as designed */
 .o-links .o-pill {
-  height: 52px;
-  font-size: 14px;
+  height: 56px;
+  margin-left: 12px;
+  padding: 0 30px;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 .o-bag {
   display: inline-flex;
