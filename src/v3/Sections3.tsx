@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { CONCERNS, PRODUCTS, STEPS, brandById, money, stepById, type Product, type StepId } from '../data/catalog'
 import { QuickView, type FlyFrom } from '../sections/Shop'
 import { Img } from '../lib/Img'
@@ -49,181 +49,131 @@ const ROWS: Record<StepId, { tag: string; p: Product }[]> = {
   ],
   protect: [{ tag: 'Every morning', p: PRODUCTS.find((p) => p.id === 'sg-unseen')! }],
 }
-const SIDE: Record<StepId, [string, string, string]> = {
-  cleanse: ['s/tex-gel', 's/d-arm', 'Gel cleanser texture'],
-  treat: ['s/tex-serum', 's/d-skin', 'Serum drop'],
-  hydrate: ['s/tex-cream', 's/d-neck', 'Cream texture'],
-  protect: ['s/tex-lotion', 's/d-glow', 'Sunscreen lotion'],
-}
 
 export function Order() {
   const [i, setI] = useState(0)
-  const reduce = useReducedMotion()
+  const reduce = !!useReducedMotion()
   const { addProduct, picked } = useStore()
   const [added, setAdded] = useState<string | null>(null)
-  const s = STEPS[i]
-  const hover = useRef(0)
-  useEffect(() => () => window.clearTimeout(hover.current), [])
-
-  // plays by itself while on screen; pauses while the cursor rests on the card
-  const box = useRef<HTMLDivElement>(null)
-  const inView = useInView(box, { amount: 0.35 })
+  const sec = useRef<HTMLElement>(null)
+  const inView = useInView(sec, { amount: 0.4 })
+  const seen = useInView(sec, { once: true, amount: 0.25 })
   const [hold, setHold] = useState(false)
-  const auto = inView && !hold && !reduce
-  const DUR = 4500
-  useEffect(() => {
-    if (!auto) return
-    const t = window.setTimeout(() => setI((n) => (n + 1) % STEPS.length), DUR)
-    return () => window.clearTimeout(t)
-  }, [auto, i])
+  // the step we came from stays under the wipe
+  const [prev, setPrev] = useState<number | null>(null)
   const go = (n: number) => {
     const m = (n + STEPS.length) % STEPS.length
+    if (m === i) return
+    setPrev(i)
     setI(m)
   }
-
-  // the card leans toward the pointer; the fanned images sit at different depths
-  const card = useRef<HTMLDivElement>(null)
-  const px = useMotionValue(0)
-  const py = useMotionValue(0)
-  const spring = { stiffness: 160, damping: 18, mass: 0.6 }
-  const rx = useSpring(useTransform(py, [-0.5, 0.5], [7, -7]), spring)
-  const ry = useSpring(useTransform(px, [-0.5, 0.5], [-9, 9]), spring)
-  const tilt = !reduce
-  const onMove = (e: React.PointerEvent) => {
-    if (!tilt || e.pointerType !== 'mouse') return
-    const r = card.current!.getBoundingClientRect()
-    px.set((e.clientX - r.left) / r.width - 0.5)
-    py.set((e.clientY - r.top) / r.height - 0.5)
-  }
-  const onLeave = () => {
-    px.set(0)
-    py.set(0)
-  }
-
-  const rows = ROWS[s.id]
-  const hero = s.id === 'treat' ? (rows.find((r) => r.p.concern === picked) ?? rows[0]).p : rows[0].p
+  const running = inView && !hold && !reduce
+  const heroOf = (id: StepId) => (id === 'treat' ? (ROWS.treat.find((r) => r.p.concern === picked) ?? ROWS.treat[0]).p : ROWS[id][0].p)
 
   return (
-    <section className="o-sec oo" id="order" aria-labelledby="oo-title">
-      <div className="oo-how" ref={box}>
-        <Say id="oo-title">We choose the products. You apply them in order.</Say>
+    <section
+      ref={sec}
+      className={'o-sec ow' + (seen ? ' is-seen' : '')}
+      id="order"
+      aria-labelledby="ow-title"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)}
+      onPointerLeave={() => setHold(false)}
+      onFocus={() => setHold(true)}
+      onBlur={() => setHold(false)}
+    >
+      <div className="ow-in">
+        <div className="ow-text">
+          <motion.h2
+            id="ow-title"
+            className="ow-title"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.9, ease: EASE }}
+          >
+            We choose the products. You apply them in order.
+          </motion.h2>
 
-        <div className="oo-steps" role="tablist" aria-label="The four steps">
-          {STEPS.map((x, n) => (
-            <div key={x.id} className={'oo-step' + (n === i ? ' is-on' : '') + (n < i ? ' is-done' : '')}>
-              <button
-                role="tab"
-                id={'oo-tab-' + x.id}
-                aria-selected={n === i}
-                aria-controls="oo-card"
-                tabIndex={n === i ? 0 : -1}
-                onClick={() => go(n)}
-                onPointerEnter={(e) => {
-                  if (e.pointerType !== 'mouse') return
-                  window.clearTimeout(hover.current)
-                  hover.current = window.setTimeout(() => go(n), 140)
-                }}
-                onPointerLeave={() => window.clearTimeout(hover.current)}
-                onKeyDown={(e) => {
-                  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-                  if (!d) return
-                  const m = (i + d + STEPS.length) % STEPS.length
-                  go(m)
-                  ;(e.currentTarget.parentElement?.parentElement?.children[m]?.querySelector('button') as HTMLButtonElement | null)?.focus()
-                }}
-              >
-                <span className="oo-n">
-                  {n === i && <motion.span layoutId="oo-n-ring" className="oo-n-ring" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
-                  0{x.n}
-                </span>
-                <span className="oo-name">{x.name}</span>
-              </button>
-              {n < STEPS.length - 1 && (
-                <span className="oo-bar" aria-hidden>
-                  <motion.i
-                    key={n === i ? 'run' + i + String(auto) : 'idle'}
-                    initial={{ scaleX: n < i ? 1 : 0 }}
-                    animate={{ scaleX: n < i || (n === i && auto) ? 1 : 0 }}
-                    transition={n === i && auto ? { duration: DUR / 1000, ease: 'linear' } : { type: 'spring', stiffness: 120, damping: 20 }}
-                  />
-                </span>
-              )}
-            </div>
-          ))}
+          <ol className="ow-steps">
+            {STEPS.map((x, n) => {
+              const on = n === i
+              return (
+                <motion.li
+                  key={x.id}
+                  className={'ow-step' + (on ? ' is-on' : '')}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.8 }}
+                  transition={{ duration: 0.8, delay: 0.1 + n * 0.07, ease: EASE }}
+                >
+                  <button className="ow-head" onClick={() => go(n)} aria-expanded={on} aria-controls={'ow-rows-' + x.id}>
+                    <span className="ow-n">0{x.n}</span>
+                    <span className="ow-name">{x.name}</span>
+                  </button>
+                  {/* the step's timer: a hairline that fills, then hands over to the next step */}
+                  <span className="ow-line" aria-hidden>
+                    {on && (
+                      <i
+                        key={i}
+                        className={reduce ? 'is-full' : ''}
+                        style={{ animationPlayState: running ? 'running' : 'paused' }}
+                        onAnimationEnd={() => go(i + 1)}
+                      />
+                    )}
+                  </span>
+                  <AnimatePresence initial={false}>
+                    {on && (
+                      <motion.ul
+                        id={'ow-rows-' + x.id}
+                        className="ow-rows"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1, transition: { height: { duration: 0.6, ease: EASE }, opacity: { duration: 0.5, delay: 0.15 } } }}
+                        exit={{ height: 0, opacity: 0, transition: { height: { duration: 0.5, ease: EASE }, opacity: { duration: 0.2 } } }}
+                      >
+                        {ROWS[x.id].map((r, k) => (
+                          <motion.li
+                            key={r.p.id}
+                            initial={{ opacity: 0, x: -8 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.5, delay: 0.2 + k * 0.06, ease: EASE }}
+                          >
+                            <span className="ow-tag">{r.tag}</span>
+                            <span className="ow-prod">
+                              {brandById(r.p.brand).name} {r.p.short}
+                            </span>
+                            <span className="ow-price">{money(r.p.price)}</span>
+                            <button
+                              className="ow-add"
+                              onClick={() => {
+                                addProduct(r.p.id)
+                                setAdded(r.p.id)
+                                window.setTimeout(() => setAdded(null), 1600)
+                              }}
+                              aria-label={`Add ${brandById(r.p.brand).name} ${r.p.name} to bag`}
+                            >
+                              {added === r.p.id ? 'Added' : 'Add'}
+                            </button>
+                          </motion.li>
+                        ))}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
+                </motion.li>
+              )
+            })}
+          </ol>
         </div>
 
-        <div className="oo-stack">
-          <span className="oo-ghost oo-ghost-2" aria-hidden />
-          <span className="oo-ghost oo-ghost-1" aria-hidden />
-          <motion.div
-            ref={card}
-            className="oo-card"
-            id="oo-card"
-            role="tabpanel"
-            aria-labelledby={'oo-tab-' + s.id}
-            style={{ rotateX: tilt ? rx : 0, rotateY: tilt ? ry : 0, transformPerspective: 1100 }}
-            onPointerMove={onMove}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)}
-            onPointerLeave={() => {
-              onLeave()
-              setHold(false)
-            }}
-            onFocus={() => setHold(true)}
-            onBlur={() => setHold(false)}
-            drag={reduce ? false : 'x'}
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.18}
-            dragSnapToOrigin
-            onDragEnd={(_, info) => {
-              if (Math.abs(info.offset.x) > 70 || Math.abs(info.velocity.x) > 500) go(i + (info.offset.x < 0 ? 1 : -1))
-            }}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={s.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5, ease: EASE }}
-              >
-                <h3 className="oo-card-t">{s.name}</h3>
-                <div className="oo-fan" aria-hidden>
-                  <motion.div className="oo-fan-c oo-fan-l" initial={{ rotate: 0, x: 60 }} animate={{ rotate: -7, x: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}>
-                    <Img k={SIDE[s.id][0]} sizes="200px" alt="" />
-                  </motion.div>
-                  <motion.div className="oo-fan-c oo-fan-r" initial={{ rotate: 0, x: -60 }} animate={{ rotate: 7, x: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}>
-                    <Img k={SIDE[s.id][1]} sizes="200px" alt="" />
-                  </motion.div>
-                  <div className="oo-fan-c oo-fan-m" style={{ background: TINT[s.id] }}>
-                    <Img k={hero.img} sizes="200px" alt="" />
-                  </div>
-                </div>
-                <ul className="oo-rows">
-                  {rows.map((r, n) => (
-                    <motion.li key={r.p.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.15 + n * 0.05, ease: EASE }}>
-                      <span className="oo-row-tag">{r.tag}</span>
-                      <span className="oo-row-name">
-                        {brandById(r.p.brand).name} <b>{r.p.short}</b>
-                      </span>
-                      <span className="oo-row-price">{money(r.p.price)}</span>
-                      <button
-                        className="o-mini"
-                        onPointerDownCapture={(e) => e.stopPropagation()}
-                        onClick={() => {
-                          addProduct(r.p.id)
-                          setAdded(r.p.id)
-                          window.setTimeout(() => setAdded(null), 1600)
-                        }}
-                        aria-label={`Add ${brandById(r.p.brand).name} ${r.p.name} to bag`}
-                      >
-                        {added === r.p.id ? 'Added' : 'Add'}
-                      </button>
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
+        {/* one quiet panel: each step wipes up over the last, its product floating in it */}
+        <div className="ow-visual" aria-hidden>
+          {STEPS.map((x, n) => (
+            <div key={x.id} className={'ow-layer' + (n === i ? ' is-on' : n === prev ? ' is-was' : '')} style={{ background: TINT[x.id] }}>
+              <div className="ow-float">
+                <Img k={heroOf(x.id).img} sizes="(max-width: 860px) 70vw, 400px" alt="" />
+              </div>
+            </div>
+          ))}
+          <span className="ow-shadow" />
         </div>
       </div>
     </section>

@@ -20,6 +20,7 @@ import './overlays3.css'
 import './promise.css'
 import './brief3.css'
 import './quality.css'
+import './order.css'
 
 /** Skinorder homepage, "Clear" direction (after Overlay's design language). */
 export default function AppV3() {
