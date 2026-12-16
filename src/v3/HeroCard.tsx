@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useAnimate, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
@@ -19,6 +19,12 @@ const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
 // the word the headline promises, per concern
 const WORD: Record<ConcernId, string> = { breakouts: 'clear', dullness: 'glow', dryness: 'comfort', redness: 'calm' }
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
+
+// her hand answers the product's weight: bigger bottles press the palm down further and settle more slowly
+const heft = (size: string) => {
+  const ml = Math.min(parseFloat(size) || 30, 120)
+  return { dip: 0.7 + (ml / 120) * 1.5, settle: 1.5 + (ml / 120) * 0.4 }
+}
 
 // a ring of words that slowly revolves round the backdrop disc and passes behind her
 const RING = 'M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0'
@@ -65,6 +71,21 @@ export function HeroCard() {
   // no pick yet: her hand shows each concern's answer in turn. The countdown line under the
   // main button is the clock: when it finishes, the next concern comes up (one timer, never out of step).
   const next = () => setAuto((n) => (n + 1) % CONCERNS.length)
+
+  // the catch: as the old bottle lifts off the hand rises a touch, then dips as the new one lands
+  // (the bottle lands ~0.7s in) and settles back; how far and how slowly depends on the bottle
+  const [arm, animateArm] = useAnimate<HTMLDivElement>()
+  const firstTreat = useRef(true)
+  const { dip, settle } = heft(treat.size)
+  useEffect(() => {
+    if (firstTreat.current) {
+      firstTreat.current = false
+      return
+    }
+    if (reduce || !arm.current) return
+    animateArm(arm.current, { rotate: [0, 0.5, -dip, 0] }, { duration: settle, times: [0, 0.22, 0.56, 1], ease: ['easeInOut', 'easeInOut', 'easeInOut'] })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [treat.id])
 
   const sec = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end start'] })
@@ -153,35 +174,47 @@ export function HeroCard() {
 
       <motion.div className="hx-stage" style={{ y: stageY }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
         <motion.div className="hx-woman" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: EASE }}>
-          {/* she breathes: a tiny sway pivoting at her shoulder, the product rides along on her palm */}
-          <Orbit />
-          <div className="hx-breathe">
-          <Img k="f/hero-palm-cut" sizes="(max-width: 800px) 100vw, 60vw" alt="A woman holding out an open hand, a Skinorder product standing on her palm" priority />
-
-          {/* the product on her palm */}
-          <div className="hx-palm">
-            <span className="hx-glow" aria-hidden />
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={treat.id}
-                className="hx-prod"
-                style={{ transformPerspective: 800 }}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: -48, rotateY: -60, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1, transition: { duration: IN.duration, delay: reduce ? 0 : IN.delay, ease: EASE } }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -24, rotateY: 60, scale: 0.94, transition: { duration: OUT, ease: EASE_OUT } }}
-              >
-                {/* contact shadow on her palm, breathing with the bottle's float */}
-                <span className="hx-contact" aria-hidden />
-                <span className="hx-bob">
-                  <Img k={treat.img} sizes="220px" alt={`${brandById(treat.brand).name} ${treat.name}`} />
-                  {/* light glides across the bottle, masked to its shape */}
-                  <span className="hx-glint" style={{ ['--src' as string]: `url(${src(treat.img)})` }} aria-hidden>
-                    <i />
-                  </span>
-                </span>
-              </motion.div>
-            </AnimatePresence>
+          {/* the ring fades out low down, where the photo fades, so words never show through her */}
+          <span className="hx-orbit-wrap">
+            <Orbit />
+          </span>
+          {/* her body and face stay still */}
+          <div className="hx-body">
+            <Img k="f/hero-palm-body" sizes="(max-width: 800px) 100vw, 60vw" alt="A woman holding out an open hand, a Skinorder product standing on her palm" priority />
           </div>
+
+          {/* her hand, bending at the wrist, with the product riding on her palm */}
+          <div className="hx-arm" ref={arm}>
+            <div className="hx-arm-idle" style={{ ['--sway' as string]: `${-(0.3 + dip * 0.22).toFixed(2)}deg`, ['--sway-t' as string]: `${(4.2 + dip).toFixed(2)}s` }}>
+              <span className="hx-hand">
+                <Img k="f/hero-palm-hand" sizes="(max-width: 800px) 48vw, 28vw" alt="" priority />
+              </span>
+
+              {/* the product on her palm */}
+              <div className="hx-palm">
+                <span className="hx-glow" aria-hidden />
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={treat.id}
+                    className="hx-prod"
+                    style={{ transformPerspective: 800 }}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: -48, rotateY: -60, scale: 0.94 }}
+                    animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1, transition: { duration: IN.duration, delay: reduce ? 0 : IN.delay, ease: EASE } }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: -24, rotateY: 60, scale: 0.94, transition: { duration: OUT, ease: EASE_OUT } }}
+                  >
+                    {/* contact shadow on her palm, breathing with the bottle's float */}
+                    <span className="hx-contact" aria-hidden />
+                    <span className="hx-bob">
+                      <Img k={treat.img} sizes="220px" alt={`${brandById(treat.brand).name} ${treat.name}`} />
+                      {/* light glides across the bottle, masked to its shape */}
+                      <span className="hx-glint" style={{ ['--src' as string]: `url(${src(treat.img)})` }} aria-hidden>
+                        <i />
+                      </span>
+                    </span>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         </motion.div>
 
