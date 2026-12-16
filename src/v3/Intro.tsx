@@ -464,9 +464,16 @@ export function Intro() {
         fl.uniform2f(fu.origin, cx * dprF, (H - cy) * dprF)
         fl.uniform1f(fu.p, fp)
         fl.uniform1f(fu.t, t)
+        // the haze follows the turns, then settles to the hero's peach and clears as the product lands
+        const hk = smooth(0.15, 0.85, f)
+        const settle = smooth(LAND[0], HAND_AT + 0.2, t)
+        const tint = [0, 1, 2].map((i) => mix(mix(HAZE[A][i], HAZE[B][i], hk), PEACH[i], settle))
+        const haze = smooth(FLOOD[0] + 0.2, FLOOD[0] + FLOOD[1], t) * (1 - smooth(LAND[0] + 0.15, HAND_AT + 0.45, t))
+        fl.uniform1f(fu.haze, haze)
+        fl.uniform3f(fu.tint, tint[0], tint[1], tint[2])
         fl.clearColor(0, 0, 0, 0)
         fl.clear(fl.COLOR_BUFFER_BIT)
-        if (fp < 1) fl.drawArrays(fl.TRIANGLE_STRIP, 0, 4)
+        if (fp < 1 || haze > 0.002) fl.drawArrays(fl.TRIANGLE_STRIP, 0, 4)
         if (t > 0.05) el.classList.add('is-drawn')
         el.classList.toggle('is-light', fp > 0.55)
 
