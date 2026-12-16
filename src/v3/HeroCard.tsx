@@ -7,12 +7,12 @@ import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
 
 /* ── Hero: product showcase ────────────────────────────────
-   Peach stage. Headline, line and two actions on the left; on the
+   White stage with a faint warm bloom. Headline, line and two actions on the left; on the
    right the model, cut out, holds the Treat product for the chosen
    concern on her palm, with the product card beside her. Until
    someone picks a concern, it cycles. */
 
-const CYCLE = 3600
+const CYCLE = 5200
 // the word the headline promises, per concern
 const WORD: Record<ConcernId, string> = { breakouts: 'clear', dullness: 'glow', dryness: 'comfort', redness: 'calm' }
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
@@ -52,8 +52,6 @@ export function HeroCard() {
 
   return (
     <section ref={sec} className="hx" id="top" aria-labelledby="hx-title">
-      {/* a slow band of window light across the peach */}
-      <span className="hx-light" aria-hidden />
       <motion.div className="hx-text" style={{ y: textY }}>
         <h1 id="hx-title" className="hx-h1" aria-label="Pick your skin. Get your steps.">
           {[
@@ -61,14 +59,13 @@ export function HeroCard() {
             <>
               Get your{' '}
               <span className="hx-word">
-                <AnimatePresence mode="popLayout" initial={false}>
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.em
                     key={WORD[show]}
                     className="hx-em"
-                    initial={reduce ? { opacity: 0 } : { y: '60%', opacity: 0 }}
-                    animate={{ y: '0%', opacity: 1 }}
-                    exit={reduce ? { opacity: 0 } : { y: '-60%', opacity: 0 }}
-                    transition={{ duration: 0.6, ease: EASE }}
+                    initial={reduce ? { opacity: 0 } : { y: '0.18em', opacity: 0 }}
+                    animate={{ y: 0, opacity: 1, transition: { duration: 0.55, ease: EASE } }}
+                    exit={reduce ? { opacity: 0 } : { y: '-0.14em', opacity: 0, transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
                   >
                     {WORD[show]}.
                   </motion.em>
@@ -121,7 +118,7 @@ export function HeroCard() {
       </motion.div>
 
       <motion.div className="hx-stage" style={{ y: stageY }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
-        <motion.div className="hx-woman" initial={reduce ? false : { opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.5, ease: EASE }}>
+        <motion.div className="hx-woman" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: EASE }}>
           {/* she breathes: a tiny sway pivoting at her shoulder, the product rides along on her palm */}
           <div className="hx-breathe">
           <Img k="f/hero-palm-cut" sizes="(max-width: 800px) 100vw, 60vw" alt="A woman holding out an open hand, a Skinorder product standing on her palm" priority />
@@ -134,10 +131,9 @@ export function HeroCard() {
                 key={treat.id}
                 className="hx-prod"
                 style={{ transformPerspective: 800 }}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: -90, rotateY: -70, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -40, rotateY: 70, scale: 0.9, transition: { duration: 0.45, ease: EASE } }}
-                transition={{ duration: 0.9, ease: EASE }}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: -48, rotateY: -60, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1, transition: { duration: 1, delay: reduce ? 0 : 0.22, ease: EASE } }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -24, rotateY: 60, scale: 0.94, transition: { duration: 0.4, ease: [0.4, 0, 1, 1] } }}
               >
                 <span className="hx-bob">
                   <Img k={treat.img} sizes="220px" alt={`${brandById(treat.brand).name} ${treat.name}`} />
@@ -154,8 +150,14 @@ export function HeroCard() {
 
         {/* product card */}
         <motion.div className="hx-card" {...rise(0.9)}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={treat.id} className="hx-card-in" {...swap}>
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={treat.id}
+              className="hx-card-in"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.12, ease: EASE } }}
+              exit={{ opacity: 0, transition: { duration: 0.25, ease: 'linear' } }}
+            >
               <div className="hx-card-t">
                 <span className="hx-card-k">Treat · for {name.toLowerCase()}</span>
                 <span className="hx-card-n">{treat.name}</span>
