@@ -4,7 +4,7 @@ import { PRODUCTS, brandById, money, stepById, type Product, type StepId } from 
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
-import { Goo } from './Goo'
+import { Morph } from './Morph'
 
 /* ── What's inside: the eight products, one at a time ─────────
    Laid out like the reference's "circle" spread: a thin ring at the centre with
@@ -14,6 +14,7 @@ import { Goo } from './Goo'
    (brand wording only, no invented claims). */
 
 const CYCLE = 6 // seconds per product
+const KEYS = PRODUCTS.map((x) => x.img)
 const TEXTURE: Record<Product['texture'], string> = {
   gel: 's/tex-gel',
   serum: 's/tex-serum',
@@ -178,21 +179,8 @@ export function Quality() {
                 onAnimationEnd={() => go(i + 1)}
               />
             </svg>
-            <Goo texture={p.texture} pulse={i} />
             <span className="qy-shadow" />
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={p.id}
-                className="qy-prod"
-                initial={{ opacity: 0, y: 70, rotate: -7, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, rotate: 0, scale: 1, transition: { duration: 1.15, ease: EASE } }}
-                exit={{ opacity: 0, y: -36, rotate: 5, scale: 0.97, transition: { duration: 0.45, ease: [0.4, 0, 1, 1] } }}
-              >
-                <div className="qy-bob">
-                  <Img k={p.img} sizes="(max-width: 800px) 40vw, 260px" alt="" />
-                </div>
-              </motion.div>
-            </AnimatePresence>
+            <Morph keys={KEYS} index={i} />
           </div>
 
           {/* four notes on leader lines */}

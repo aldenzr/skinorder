@@ -576,13 +576,36 @@
   }
 }
 
-/* floating texture (WebGL) round the ring: above the disc, under the product */
-.qy-goo {
+/* particle morph (WebGL) over the product, the sharp photos underneath */
+.qy-morph {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 190%;
+  z-index: 3;
+  width: 170%;
   aspect-ratio: 1;
   translate: -50% -50%;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.qy-morph.is-live {
+  opacity: 1;
+  transition: none;
+}
+.qy-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.qy-shot.is-on {
+  opacity: 1;
+}
+.qy-shot picture,
+.qy-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
