@@ -157,11 +157,26 @@ void main() {
   float edge = clamp(d * 2.2, 0.0, 1.0);
   float cov = (reach - d) + ((lobe - 0.5) * 0.6 + (fine - 0.5) * 0.24) * max(reach, 0.0) * settle * edge;
   float inside = smoothstep(-0.006, 0.006, cov);
+  // the cloud: domain-warped noise that drifts slowly
+  vec2 q = p * 1.7;
+  vec2 w = vec2(fbm(q + vec2(0.0, uT * 0.07)), fbm(q + vec2(5.2, 1.3) - uT * 0.06));
+  float cl = fbm(q + w * 1.5 + vec2(uT * 0.035, -uT * 0.025));
+  float glow = exp(-d * d * 7.0);
+  float grain = (h(floor(gl_FragCoord.xy) + fract(uT * 6.0) * 91.0) - 0.5) * 0.022;
+  // the dark: ink, lit faintly from behind the product in its brand's colour
   vec3 ink = vec3(0.066, 0.062, 0.072) + (fbm(p * 3.0 + uT * 0.03) - 0.5) * 0.035;
+  ink += uTint * glow * (0.1 + cl * 0.16) + grain * 0.5;
+  // the light: the brand's colour as a soft cloud on warm white
+  vec3 paper = vec3(0.99, 0.975, 0.962);
+  float amt = clamp(0.3 + (cl - 0.5) * 1.5 + glow * 0.32, 0.0, 1.0);
+  vec3 haze = mix(paper, uTint, amt) + grain;
+  float ha = uHaze * mix(0.82, 0.96, glow);
   float band = (1.0 - smoothstep(0.0, 0.22, cov)) * (1.0 - smoothstep(0.55, 1.0, uP));
   vec3 warm = vec3(0.985, 0.85, 0.77);
-  float a = mix(1.0, band * 0.85, inside);
-  o = vec4(mix(ink, warm, inside) * a, a);
+  float ia = max(ha, band * 0.85);
+  vec3 ic = mix(haze, warm, band * (1.0 - ha * 0.7));
+  float a = mix(1.0, ia, inside);
+  o = vec4(mix(ink, ic * ia, inside), a);
 }`
 
 function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
