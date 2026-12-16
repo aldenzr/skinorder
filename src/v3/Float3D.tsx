@@ -78,11 +78,11 @@ export function Float3D({ keys, index, onPick }: { keys: string[]; index: number
         const bob = Math.sin(T * 0.8 + n * 1.7) * D * 0.014 * still
         const x = s * Rx
         const y = -D * (0.105 * f + 0.2 * (1 - f)) + bob + (1 - e) * D * 0.3
-        const sc = 0.22 + 0.78 * Math.pow(f, 2.4)
+        const sc = 0.18 + 0.82 * Math.pow(f, 8)
         const ry = -s * 38 + Math.sin(T * 0.45 + n) * 9 * still
         const rz = Math.sin(T * 0.6 + n * 2.1) * 1.6 * (1 - f * 0.5) * still
         el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(4)})`
-        el.style.opacity = ((0.22 + 0.78 * Math.pow(f, 1.2)) * e).toFixed(3)
+        el.style.opacity = ((0.12 + 0.88 * Math.pow(f, 3)) * e).toFixed(3)
         el.style.zIndex = String(c < -0.15 ? 1 : 3 + Math.round(f * 20))
         el.style.pointerEvents = f > 0.3 && n !== ((want.current % N) + N) % N ? 'auto' : 'none'
         const body = el.firstElementChild as HTMLElement

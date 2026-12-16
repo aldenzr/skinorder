@@ -576,36 +576,62 @@
   }
 }
 
-/* particle morph (WebGL) over the product, the sharp photos underneath */
-.qy-morph {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 3;
-  width: 170%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
+/* the 3D orbit: eight products round the disc, the active one at the front */
+.qy-disc,
+.qy-ring {
+  z-index: 2;
 }
-.qy-morph.is-live {
-  opacity: 1;
-  transition: none;
-}
-.qy-shot {
+.qy-orbit {
   position: absolute;
   inset: 0;
+}
+.qy-orbit .qy-shadow {
+  z-index: 2;
+  animation: none;
+  transition: none;
+}
+.qy-o {
+  position: absolute;
+  left: 23%;
+  top: 3.5%;
+  width: 54%;
+  height: 93%;
+  perspective: 900px;
   opacity: 0;
-  transition: opacity 0.35s var(--ease);
+  cursor: pointer;
+  will-change: transform, opacity;
 }
-.qy-shot.is-on {
-  opacity: 1;
+.qy-o-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
 }
-.qy-shot picture,
-.qy-shot img {
-  display: block;
+.qy-o-body img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.qy-o-depth {
+  filter: brightness(0.7) saturate(0.9);
+}
+.qy-o-face {
+  transform: translateZ(0);
+}
+/* a soft gloss, cut to the product's own outline, slides across as it turns */
+.qy-o-gloss {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(0.6px);
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 62%) 50% 0 / 320% 100% no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
 }

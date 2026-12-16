@@ -4,7 +4,7 @@ import { PRODUCTS, brandById, money, type Product, type StepId } from '../data/c
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
-import { Morph } from './Morph'
+import { Float3D } from './Float3D'
 
 /* ── What's inside: the eight products, one at a time ─────────
    Laid out like the reference's "circle" spread: a thin ring at the centre with
@@ -141,8 +141,7 @@ export function Quality() {
                 onAnimationEnd={() => go(i + 1)}
               />
             </svg>
-            <span className="qy-shadow" />
-            <Morph keys={KEYS} index={i} />
+            <Float3D keys={KEYS} index={i} onPick={go} />
           </div>
 
           {/* four notes on leader lines */}
