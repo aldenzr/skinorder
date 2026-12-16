@@ -811,6 +811,14 @@
   pointer-events: none;
   background: radial-gradient(120% 90% at 60% 35%, transparent 55%, rgba(170, 100, 70, 0.14) 100%);
 }
+.hx-word {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+.hx-word > .hx-em {
+  display: inline-block;
+}
 .hx-em {
   font-family: 'Instrument Serif', ui-serif, Georgia, serif;
   font-style: italic;
@@ -928,8 +936,24 @@
   mask-image: linear-gradient(180deg, #000 80%, transparent), linear-gradient(270deg, transparent 0, #000 9%);
   mask-composite: intersect;
 }
-.hx-woman > picture,
-.hx-woman > picture img {
+/* breathing: a near-invisible sway pivoting at her shoulder; the palm product rides along */
+.hx-breathe {
+  position: absolute;
+  inset: 0;
+  transform-origin: 86% 96%;
+  animation: hx-breathe 6.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hx-breathe {
+  from {
+    transform: rotate(0deg) translateY(0);
+  }
+  to {
+    transform: rotate(-0.45deg) translateY(-2px);
+  }
+}
+.hx-breathe > picture,
+.hx-breathe > picture img {
   display: block;
   width: 100%;
   height: 100%;
@@ -979,6 +1003,63 @@
   object-fit: contain;
   object-position: 50% 100%;
   filter: drop-shadow(0 16px 14px rgba(110, 70, 50, 0.2));
+}
+
+/* a soft reflection glides across the bottle every few seconds */
+.hx-bob {
+  position: relative;
+}
+.hx-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: var(--src) 50% 100% / contain no-repeat;
+  mask: var(--src) 50% 100% / contain no-repeat;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.7) 47%, rgba(255, 255, 255, 0.15) 52%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  opacity: 0.75;
+  animation: hx-glint 5.6s ease-in-out 1.6s infinite;
+}
+@keyframes hx-glint {
+  0% {
+    background-position: 100% 0;
+  }
+  32%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+/* the serum drop and its ripple, landing on her palm beside the product */
+.hx-drop-at {
+  position: absolute;
+  left: -14%;
+  bottom: 5%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.hx-drop {
+  position: absolute;
+  left: -7px;
+  bottom: 0;
+  width: 14px;
+  height: 18px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 36% 30%, #fff 0 16%, var(--liq) 48%, color-mix(in srgb, var(--liq) 72%, #b98a72) 100%);
+  box-shadow:
+    0 3px 5px rgba(120, 60, 40, 0.22),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.55);
+  transform-origin: 50% 100%;
+}
+.hx-ripple {
+  position: absolute;
+  left: -20px;
+  bottom: -5px;
+  width: 40px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--liq) 60%, transparent);
 }
 
 /* product card */
@@ -1037,7 +1118,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hx-bob,
-  .hx-light {
+  .hx-light,
+  .hx-breathe,
+  .hx-glint {
     animation: none;
   }
 }
