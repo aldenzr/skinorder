@@ -988,7 +988,6 @@
   right: 0;
   bottom: clamp(44px, 7vh, 84px);
   width: 306px;
-  min-height: 130px;
   padding: 18px 18px 18px 22px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.9);
@@ -1021,21 +1020,10 @@
   line-height: 1.3;
   color: var(--ink);
 }
-.hx-card-go {
-  margin-top: 10px;
-  height: 34px;
-  padding: 0 15px;
-  border-radius: 99px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  transition: background 0.25s;
-}
-.hx-card-go:hover {
-  background: #2b2925;
+.hx-card-p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #8a7468;
 }
 .hx-card-img {
   height: 96px;
