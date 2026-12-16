@@ -49,9 +49,16 @@ export function HeroCard() {
 
   return (
     <section ref={sec} className="hx" id="top" aria-labelledby="hx-title">
+      {/* a slow band of window light across the peach */}
+      <span className="hx-light" aria-hidden />
       <motion.div className="hx-text" style={{ y: textY }}>
         <h1 id="hx-title" className="hx-h1">
-          {['Pick your skin.', 'Get your steps.'].map((l, i) => (
+          {[
+            <>Pick your skin.</>,
+            <>
+              Get your <em className="hx-em">steps.</em>
+            </>,
+          ].map((l, i) => (
             <span className="o-line" key={i}>
               <motion.span initial={reduce ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ delay: 0.2 + i * 0.1, duration: 1.1, ease: EASE }}>
                 {l}
