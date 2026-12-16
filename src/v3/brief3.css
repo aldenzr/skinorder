@@ -897,6 +897,34 @@
   background: #fff;
   transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
+/* countdown: a plain line under the main button that draws across over one cycle */
+.hx-go-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.hx-tick {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: calc(100% + 10px);
+  height: 1.5px;
+  border-radius: 1px;
+  background: #e3a687;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: hx-tick var(--cycle, 5200ms) linear forwards;
+  pointer-events: none;
+}
+/* a manual pick: the line draws once, quickly, and holds */
+.hx-tick.is-set {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes hx-tick {
+  to {
+    transform: scaleX(1);
+  }
+}
 .hx-tag:hover > span:not(.is-on) {
   border-color: rgba(24, 23, 28, 0.32);
 }
@@ -983,6 +1011,31 @@
   height: 100%;
   animation: hc-bob 3.6s ease-in-out infinite alternate;
   will-change: transform;
+}
+/* contact shadow: same rhythm as the float (same duration, curve and start), so as the
+   bottle lifts the shadow draws in and fades, and as it settles it spreads and deepens */
+.hx-contact {
+  position: absolute;
+  left: 50%;
+  bottom: -3%;
+  width: 66%;
+  height: 7%;
+  margin-left: -33%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(84, 48, 34, 0.5), rgba(84, 48, 34, 0.22) 50%, rgba(84, 48, 34, 0));
+  animation: hx-contact 3.6s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+@keyframes hx-contact {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.8, 0.72);
+    opacity: 0.6;
+  }
 }
 @keyframes hc-bob {
   from {
@@ -1091,6 +1144,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hx-bob,
+  .hx-contact,
   .hx-breathe,
   .hx-glint > i {
     animation: none;

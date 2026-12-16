@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
 import { ConcernPicker } from '../components/ConcernPicker'
@@ -13,6 +13,10 @@ import { EASE } from '../lib/Reveal'
    someone picks a concern, it cycles. */
 
 const CYCLE = 5200
+// the bottle's turn-in on her palm; the product card's image lifts on the same beat
+const IN = { delay: 0.22, duration: 1 }
+const OUT = 0.4
+const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
 // the word the headline promises, per concern
 const WORD: Record<ConcernId, string> = { breakouts: 'clear', dullness: 'glow', dryness: 'comfort', redness: 'calm' }
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
@@ -35,12 +39,13 @@ export function HeroCard() {
   const sum = routineSummary(show, 'am')
   const pickedName = picked ? CONCERNS.find((c) => c.id === picked)!.name : null
 
-  // no pick yet: her hand shows each concern's answer in turn
-  useEffect(() => {
-    if (picked || reduce || hold) return
-    const t = window.setTimeout(() => setAuto((n) => (n + 1) % CONCERNS.length), CYCLE)
-    return () => window.clearTimeout(t)
-  }, [picked, reduce, hold, auto])
+  // no pick yet: her hand shows each concern's answer in turn. The countdown line under the
+  // main button is the clock: when it finishes, the next concern comes up (one timer, never out of step).
+  const next = () => setAuto((n) => (n + 1) % CONCERNS.length)
+  const pick = (c: ConcernId) => {
+    setPicked(c)
+    setAuto(CONCERNS.findIndex((x) => x.id === c))
+  }
 
   const sec = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end start'] })
@@ -48,10 +53,21 @@ export function HeroCard() {
   const textY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['0%', '-14%'])
 
   const rise = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.9, ease: EASE } })
+  // product card: the image rises on the bottle's beat, the words settle 100ms after it
+  const cardImg = {
+    out: reduce ? { opacity: 0 } : { opacity: 0, y: 14 },
+    in: { opacity: 1, y: 0, transition: { delay: reduce ? 0 : IN.delay, duration: reduce ? 0.3 : IN.duration, ease: EASE } },
+    gone: { opacity: 0, y: reduce ? 0 : -8, transition: { duration: OUT, ease: EASE_OUT } },
+  }
+  const cardText = {
+    out: reduce ? { opacity: 0 } : { opacity: 0, y: 6 },
+    in: { opacity: 1, y: 0, transition: { delay: reduce ? 0 : IN.delay + 0.1, duration: reduce ? 0.3 : 0.75, ease: EASE } },
+    gone: { opacity: 0, transition: { duration: OUT * 0.75, ease: EASE_OUT } },
+  }
   const swap = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 }, transition: { duration: 0.4, ease: EASE } }
 
   return (
-    <section ref={sec} className="hx" id="top" aria-labelledby="hx-title">
+    <section ref={sec} className="hx" id="top" aria-labelledby="hx-title" style={{ ['--cycle' as string]: `${CYCLE}ms` }}>
       <motion.div className="hx-text" style={{ y: textY }}>
         <h1 id="hx-title" className="hx-h1" aria-label="Pick your skin. Get your steps.">
           {[
@@ -96,23 +112,35 @@ export function HeroCard() {
         </motion.div>
 
         <motion.div className="hx-cta" {...rise(0.58)}>
-          <button className="o-pill o-pill-dark hx-go" onClick={() => openConsult(picked ? { concern: picked } : {})}>
-            {pickedName ? `Build my ${pickedName.toLowerCase()} routine` : 'Build my routine'}
-            <span className="hx-go-i">
-              <Arrow />
-            </span>
-          </button>
+          <span className="hx-go-wrap">
+            <button className="o-pill o-pill-dark hx-go" onClick={() => openConsult(picked ? { concern: picked } : {})}>
+              {pickedName ? `Build my ${pickedName.toLowerCase()} routine` : 'Build my routine'}
+              <span className="hx-go-i">
+                <Arrow />
+              </span>
+            </button>
+            {/* countdown: a plain line under the button that draws across over one cycle */}
+            {!reduce &&
+              (picked ? (
+                // a manual pick holds: the line draws once and stays
+                <i key={`set-${picked}`} className="hx-tick is-set" aria-hidden />
+              ) : (
+                <i key={`run-${show}`} className="hx-tick" style={{ animationPlayState: hold ? 'paused' : 'running' }} onAnimationEnd={next} aria-hidden />
+              ))}
+          </span>
         </motion.div>
 
         <motion.div className="hx-ask" {...rise(0.7)}>
           <p>What is your skin doing?</p>
           <ConcernPicker
             value={picked}
-            onChange={setPicked}
+            onChange={pick}
             label="What is your skin doing?"
             className="hx-tags"
             chipClass="hx-tag"
-            renderChip={(c, sel) => <span className={sel ? 'is-on' : !picked && c.id === show ? 'is-show' : ''}>{c.name}</span>}
+            renderChip={(c, sel) => (
+              <span className={sel ? 'is-on' : !picked && c.id === show ? 'is-show' : ''}>{c.name}</span>
+            )}
           />
         </motion.div>
       </motion.div>
@@ -132,9 +160,11 @@ export function HeroCard() {
                 className="hx-prod"
                 style={{ transformPerspective: 800 }}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: -48, rotateY: -60, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1, transition: { duration: 1, delay: reduce ? 0 : 0.22, ease: EASE } }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -24, rotateY: 60, scale: 0.94, transition: { duration: 0.4, ease: [0.4, 0, 1, 1] } }}
+                animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1, transition: { duration: IN.duration, delay: reduce ? 0 : IN.delay, ease: EASE } }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -24, rotateY: 60, scale: 0.94, transition: { duration: OUT, ease: EASE_OUT } }}
               >
+                {/* contact shadow on her palm, breathing with the bottle's float */}
+                <span className="hx-contact" aria-hidden />
                 <span className="hx-bob">
                   <Img k={treat.img} sizes="220px" alt={`${brandById(treat.brand).name} ${treat.name}`} />
                   {/* light glides across the bottle, masked to its shape */}
@@ -151,23 +181,17 @@ export function HeroCard() {
         {/* product card */}
         <motion.div className="hx-card" {...rise(0.9)}>
           <AnimatePresence initial={false}>
-            <motion.div
-              key={treat.id}
-              className="hx-card-in"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.12, ease: EASE } }}
-              exit={{ opacity: 0, transition: { duration: 0.25, ease: 'linear' } }}
-            >
-              <div className="hx-card-t">
+            <motion.div key={treat.id} className="hx-card-in" initial="out" animate="in" exit="gone">
+              <motion.div className="hx-card-t" variants={cardText}>
                 <span className="hx-card-k">Treat · for {name.toLowerCase()}</span>
                 <span className="hx-card-n">{treat.name}</span>
                 <span className="hx-card-p">
                   {brandById(treat.brand).name} · {money(treat.price)}
                 </span>
-              </div>
-              <div className="hx-card-img">
+              </motion.div>
+              <motion.div className="hx-card-img" variants={cardImg}>
                 <Img k={treat.img} sizes="120px" alt="" />
-              </div>
+              </motion.div>
             </motion.div>
           </AnimatePresence>
         </motion.div>
