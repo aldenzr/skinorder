@@ -69,13 +69,17 @@
   transition: color 0.4s var(--ease);
 }
 .qy-item-thumb {
-  display: grid;
-  place-items: center;
+  position: relative;
+  overflow: hidden;
   width: 36px;
   height: 36px;
   border-radius: 6px;
   opacity: 0.55;
   transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
+}
+.qy-item-thumb picture {
+  position: absolute;
+  inset: 0;
 }
 .qy-item-thumb picture,
 .qy-item-thumb img {
@@ -186,15 +190,15 @@
 }
 .qy-ring circle {
   fill: none;
-  vector-effect: non-scaling-stroke;
 }
+/* stroke widths are in viewBox units (100 = the ring's width) */
 .qy-ring-bg {
   stroke: rgba(16, 15, 13, 0.16);
-  stroke-width: 1;
+  stroke-width: 0.25;
 }
 .qy-ring-fill {
   stroke: var(--ink);
-  stroke-width: 1.5;
+  stroke-width: 0.4;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: qy-ring linear forwards;
