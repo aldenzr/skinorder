@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useVelocity } from 'motion/react'
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useVelocity } from 'motion/react'
 import { PRODUCTS, type StepId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 
 /* ── Why Skinorder: from too many to one box ──────────────────
+   Editorial frame: label and opening line top left, counter top right, a thin
+   circle at the centre with four annotated notes on leader lines, dot nav at the
+   left edge, the title bottom left and the current word set large bottom right. The 3D card system plays inside the circle.
    A pinned, scroll-driven 3D card system. Cards start as a loose cloud
    flying past the camera, then lock into a turning carousel, a ring,
    a tilted grid and finally a single stack. Every card is a real
@@ -189,32 +192,12 @@ export function Formations() {
     window.scrollTo({ top: top + (span * i) / (STAGES.length - 1), behavior: reduce ? 'auto' : 'smooth' })
   }
 
+  const NOTES = ['tl', 'tr', 'bl', 'br'] as const
+
   return (
-    <section ref={sec} className="of3" id="about" aria-labelledby="of3-title">
+    <section ref={sec} className="of3 wy" id="about" aria-labelledby="of3-title">
       <div className="of3-pin">
-        <div className="of3-text">
-          <p className="o-label of3-label">Why Skinorder</p>
-          <h2 id="of3-title" className="sr-only">
-            Why Skinorder: from too many products to one box
-          </h2>
-          <ol className="of3-list">
-            {STAGES.map((s, i) => (
-              <li key={s.word}>
-                <button className={i === active ? 'is-on' : i < active ? 'is-past' : ''} onClick={() => goTo(i)} aria-current={i === active ? 'step' : undefined}>
-                  <motion.span className="of3-arrow" aria-hidden animate={{ width: i === active ? '1.05em' : 0, opacity: i === active ? 1 : 0 }} transition={{ duration: 0.5, ease: EASE }}>
-                    →
-                  </motion.span>
-                  {s.word}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="of3-line">
-            <motion.p key={active} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-              {STAGES[active].line}
-            </motion.p>
-          </div>
-        </div>
+        <span className="wy-ring" aria-hidden />
         <div className="of3-view" aria-hidden>
           <div className="of3-stage" ref={stage}>
             {CARDS.map((c, i) => (
@@ -231,6 +214,53 @@ export function Formations() {
               </div>
             ))}
           </div>
+        </div>
+
+        <header className="wy-head">
+          <p className="wy-label">Why Skinorder</p>
+          <p className={'wy-intro' + (active === 0 ? ' is-on' : '')}>{STAGES[0].line}</p>
+        </header>
+
+        <h2 id="of3-title" className="wy-title">
+          <span>From too many</span> <span>to one box</span>
+        </h2>
+
+        {/* the other four steps, annotated round the circle; the current one lights up */}
+        {STAGES.slice(1).map((s, n) => (
+          <div key={s.word} className={`wy-note wy-${NOTES[n]}` + (active === n + 1 ? ' is-on' : active > n + 1 ? ' is-past' : '')}>
+            <span className="wy-lead" aria-hidden />
+            <b>
+              0{n + 2} {s.word}
+            </b>
+            <p>{s.line}</p>
+          </div>
+        ))}
+
+        <p className="wy-count" aria-hidden>
+          <b>0{active + 1}</b> / 0{STAGES.length}
+        </p>
+
+        <nav className="wy-nav" aria-label="Why Skinorder, step by step">
+          <ol>
+            {STAGES.map((s, i) => (
+              <li key={s.word}>
+                <button className={i === active ? 'is-on' : ''} onClick={() => goTo(i)} aria-current={i === active ? 'step' : undefined}>
+                  <span className="wy-nav-t">{s.word}</span>
+                  <span className="wy-nav-d" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="wy-word" aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p key={active} initial={{ opacity: 0, y: '0.35em' }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: '-0.25em' }} transition={{ duration: 0.45, ease: EASE }}>
+              {STAGES[active].word}
+            </motion.p>
+          </AnimatePresence>
+          {/* small screens: the notes are hidden, so the current line sits under the word */}
+          <p className="wy-line-m">{STAGES[active].line}</p>
         </div>
       </div>
     </section>

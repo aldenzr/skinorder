@@ -4,48 +4,61 @@ import { ConcernPicker } from '../components/ConcernPicker'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
-import { Label, TINT } from './Sections3'
+import { TINT } from './Sections3'
 
-/* ── 02 · Your routine: morning and night, follows the hero's concern pick ───── */
+/* ── 02 · Your routine: an editorial plan, follows the hero's concern pick ─────
+   Big uppercase title over a row of concern tabs; then a tall photograph for the
+   concern with its Treat product on a tinted plate, beside the morning and night
+   steps set as numbered indexes; the total and a round "Add my routine" close it. */
+const PHOTO: Record<ConcernId, string> = { breakouts: 's/d-skin', dullness: 's/d-glow', dryness: 's/d-profile', redness: 's/d-neck' }
+
+const ArrowUR = () => (
+  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+    <path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
 function Day({ part, concern }: { part: Daypart; concern: ConcernId }) {
   const steps = buildRoutine(concern, part).filter((s) => s.product)
   return (
-    <div className={'oy-day oy-' + part}>
-      <p className="oy-k">
+    <div className={'ry-day ry-' + part}>
+      <p className="ry-k">
+        <span className="ry-k-ic" aria-hidden />
         {part === 'am' ? 'Morning' : 'Night'} · {steps.length} steps
       </p>
-      <ol className="oy-list">
+      <ol className="ry-list">
         {steps.map((s, n) => {
           const p = s.product!
           return (
             <motion.li
               key={s.step.id}
-              initial={{ opacity: 0, x: part === 'am' ? -40 : 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.8, delay: n * 0.09, ease: EASE }}
+              transition={{ duration: 0.8, delay: n * 0.08, ease: EASE }}
             >
-              <span className="oy-thumb" style={{ background: TINT[s.step.id] }}>
+              <span className="ry-n">0{s.step.n}</span>
+              <span className="ry-thumb" style={{ background: TINT[s.step.id] }}>
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={p.id}
-                    className="oy-thumb-in"
-                    initial={{ y: -40, opacity: 0 }}
+                    className="ry-thumb-in"
+                    initial={{ y: -24, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 30, opacity: 0, transition: { duration: 0.25 } }}
-                    transition={{ type: 'spring', stiffness: 170, damping: 16 }}
+                    exit={{ y: 18, opacity: 0, transition: { duration: 0.25 } }}
+                    transition={{ duration: 0.6, ease: EASE }}
                   >
                     <Img k={p.img} sizes="64px" alt="" />
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="oy-step">
-                0{s.step.n} {s.step.name}
+              <span className="ry-what">
+                <span className="ry-step">{s.step.name}</span>
+                <span className="ry-prod">
+                  {brandById(p.brand).name} <b>{p.short}</b>
+                </span>
               </span>
-              <span className="oy-name">
-                {brandById(p.brand).name} <b>{p.short}</b>
-              </span>
-              <span className="oy-price">{money(p.price)}</span>
+              <span className="ry-price">{money(p.price)}</span>
             </motion.li>
           )
         })}
@@ -57,38 +70,111 @@ function Day({ part, concern }: { part: Daypart; concern: ConcernId }) {
 export function YourRoutine() {
   const { picked, setPicked, addRoutine, setCartOpen } = useStore()
   const concern: ConcernId = picked ?? 'breakouts'
-  const name = CONCERNS.find((c) => c.id === concern)!.name
+  const c = CONCERNS.find((x) => x.id === concern)!
+  const name = c.name
   const sum = routineSummary(concern, 'both')
+  const treat = buildRoutine(concern, 'am').find((s) => s.step.id === 'treat')!
+  const swap = { initial: { opacity: 0, y: '0.3em' }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: '-0.2em' }, transition: { duration: 0.5, ease: EASE } }
   return (
-    <section className="o-sec oy" id="routine" aria-labelledby="oy-title">
-      <Label>Your routine · {name}</Label>
-      <h2 id="oy-title" className="sr-only">
-        Your morning and night routine
-      </h2>
-      <ConcernPicker
-        value={concern}
-        onChange={setPicked}
-        label="Pick your skin concern"
-        className="oy-pick"
-        chipClass="o-mini oy-chip"
-      />
-      <div className="oy-days">
-        <Day part="am" concern={concern} />
-        <Day part="pm" concern={concern} />
-      </div>
-      <p className="o-sub oy-sum" aria-live="polite">
-        {sum.count} products from {sum.brands} brands · {money(sum.total)} · in a Skinorder routine box {money(sum.box)}
-      </p>
-      <div className="oy-cta">
-        <button
-          className="o-pill o-pill-dark"
-          onClick={() => {
-            addRoutine(concern, 'both')
-            setCartOpen(true)
-          }}
-        >
-          Add my routine
-        </button>
+    <section className="ry" id="routine" aria-labelledby="ry-title">
+      <div className="ry-in">
+        <header className="ry-head">
+          <h2 id="ry-title" className="ry-title">
+            <span className="ry-title-a">Your routine</span>{' '}
+            <span className="ry-title-b">
+              <span aria-hidden>· </span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span key={name} className="ry-title-c" {...swap}>
+                  {name}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </h2>
+          <p className="ry-intro">
+            One plan {c.forLine}: thin to thick in the morning, repair at night. Every step from a brand we trust.
+          </p>
+        </header>
+
+        <ConcernPicker
+          value={concern}
+          onChange={setPicked}
+          label="Pick your skin concern"
+          className="ry-tabs"
+          chipClass="ry-tab"
+          renderChip={(x) => (
+            <>
+              <span className="ry-tab-n">0{CONCERNS.indexOf(x) + 1}</span>
+              {x.name}
+            </>
+          )}
+        />
+
+        <div className="ry-body">
+          <figure className="ry-fig">
+            <div className="ry-photo">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={concern}
+                  className="ry-photo-in"
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, transition: { duration: 0.6 } }}
+                  transition={{ duration: 1.1, ease: EASE }}
+                >
+                  <Img k={PHOTO[concern]} sizes="(max-width: 800px) 92vw, 42vw" alt="" />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <div className="ry-plate" style={{ background: TINT.treat }}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={treat.product!.id}
+                  className="ry-plate-in"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16, transition: { duration: 0.3 } }}
+                  transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+                >
+                  <Img k={treat.product!.img} sizes="(max-width: 800px) 36vw, 16vw" alt={`${brandById(treat.product!.brand).name} ${treat.product!.name}`} />
+                </motion.span>
+              </AnimatePresence>
+            </div>
+            <figcaption className="ry-cap">
+              0{treat.step.n} {treat.step.name} — {treat.step.line}
+            </figcaption>
+          </figure>
+
+          <div className="ry-plan">
+            <div className="ry-days">
+              <Day part="am" concern={concern} />
+              <Day part="pm" concern={concern} />
+            </div>
+          </div>
+        </div>
+
+        <footer className="ry-foot">
+          <p className="ry-sum" aria-live="polite">
+            {sum.count} products from {sum.brands} brands · {money(sum.total)} · in a Skinorder routine box {money(sum.box)}
+          </p>
+          <p className="ry-total">
+            <span className="ry-total-k">Routine total</span>
+            <span className="ry-total-v">{money(sum.total)}</span>
+          </p>
+          <button
+            className="ry-add"
+            onClick={() => {
+              addRoutine(concern, 'both')
+              setCartOpen(true)
+            }}
+          >
+            <span>
+              Add my
+              <br />
+              routine
+            </span>
+            <ArrowUR />
+          </button>
+        </footer>
       </div>
     </section>
   )
