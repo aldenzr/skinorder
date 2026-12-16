@@ -23,6 +23,15 @@ const CHAIN = [
   { k: 'p/supergoop-unseen', c: [250, 214, 20] },
   { k: 'p/pc-bha', c: [58, 58, 63] },
 ] as const
+// the backdrop's tint for each brand: the same hue, softened so the product still reads against it
+const HAZE = [
+  [200, 224, 118],
+  [154, 186, 232],
+  [128, 186, 156],
+  [250, 226, 118],
+  [204, 200, 214],
+].map((c) => c.map((v) => v / 255))
+const PEACH = [246, 214, 196].map((v) => v / 255) // the hero's circle, where the haze settles
 
 // timeline in seconds, every span is [start, duration]. Each turn is a full 360°; the last one travels onto the palm.
 const TURNS: [number, number][] = [
