@@ -256,12 +256,20 @@ function usePour(still: boolean) {
   const timer = useRef(0)
   const poured = useRef(false)
   const seq = useRef(0)
+  const start = useRef({ x: 0, y: 0 })
 
   const stop = () => {
     window.clearTimeout(timer.current)
     setOn(false)
   }
   useEffect(() => () => window.clearTimeout(timer.current), [])
+  // the row tells its cards when a mouse drag starts
+  useEffect(() => {
+    const row = card.current?.closest('.os-row')
+    if (!row) return
+    row.addEventListener('os-drag', stop)
+    return () => row.removeEventListener('os-drag', stop)
+  }, [])
 
   // while tipped, a drop leaves the nozzle every so often
   useEffect(() => {
@@ -309,12 +317,17 @@ function usePour(still: boolean) {
     handlers: {
       onPointerDown: (e: React.PointerEvent) => {
         if (still || e.button > 0) return
+        start.current = { x: e.clientX, y: e.clientY }
         poured.current = false
         window.clearTimeout(timer.current)
         timer.current = window.setTimeout(() => {
           poured.current = true
           setOn(true)
         }, 260)
+      },
+      onPointerMove: (e: React.PointerEvent) => {
+        // moving means scrolling or dragging, not holding to pour
+        if (!on && Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 8) window.clearTimeout(timer.current)
       },
       onPointerUp: stop,
       onPointerLeave: stop,
@@ -327,7 +340,7 @@ function usePour(still: boolean) {
 /** One shelf card: deals in tipped back in 3D, drifts with scroll at its own depth, glides on filter. */
 function ShelfItem({ p, n, depth, still, added, flying, onOpen, onAdd }: { p: Product; n: number; depth: MotionValue<number>; still: boolean; added: boolean; flying: boolean; onOpen: (card: HTMLElement) => void; onAdd: () => void }) {
   // big cards drift up, small ones down: two depths across the row
-  const y = useTransform(depth, [0, 1], still ? [0, 0] : n % 2 ? [-28, 28] : [44, -44])
+  const y = useTransform(depth, [0, 1], still ? [0, 0] : n % 2 ? [-12, 12] : [18, -18])
   const pour = usePour(still)
   return (
     <motion.div
@@ -427,7 +440,7 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
   // one smoothed scroll value drives every card's depth drift
   const sec = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start end', 'end start'] })
-  const depth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 })
+  const depth = scrollYProgress
   const list = PRODUCTS.filter((p) => (shop.step === 'all' || p.step === shop.step) && (shop.brand === 'all' || p.brand === shop.brand))
   // a new filter starts the row from its first product
   useEffect(() => {
@@ -438,72 +451,87 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
     const r = row.current
     if (r) r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2
   }, [])
-  // the shelf glides on its own and bends into a gentle 3D arc around the centre;
-  // it eases to a stop while someone hovers, touches or tabs into it
-  const rowIn = useInView(row, { amount: 0.2 })
+  // the row bends into a gentle 3D arc around its centre. It only moves when
+  // someone scrolls it (no auto-scroll fighting the hand), and the arc is
+  // recomputed on scroll, not every frame.
   useEffect(() => {
     const r = row.current
-    if (!r || reduce || !rowIn) return
+    if (!r) return
     let raf = 0
-    let last = performance.now()
-    let pos = r.scrollLeft
-    let v = 0
-    let dir = 1
-    let held = false
-    let idle = 0
-    const SPEED = 34 // px per second
-    const hold = () => { held = true; window.clearTimeout(idle) }
-    const free = (ms = 0) => { window.clearTimeout(idle); idle = window.setTimeout(() => { held = false; pos = r.scrollLeft }, ms) }
-    const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hold() }
-    const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') free() }
-    const touch = () => { hold(); free(2500) }
-    const focusIn = () => hold()
-    const focusOut = () => free()
-    r.addEventListener('pointerenter', enter)
-    r.addEventListener('pointerleave', leave)
-    r.addEventListener('touchstart', touch, { passive: true })
-    r.addEventListener('wheel', touch, { passive: true })
-    r.addEventListener('focusin', focusIn)
-    r.addEventListener('focusout', focusOut)
-    r.classList.add('is-glide')
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000)
-      last = now
-      const max = r.scrollWidth - r.clientWidth
-      if (Math.abs(r.scrollLeft - pos) > 2) pos = r.scrollLeft // someone scrolled it by hand
-      if (pos >= max - 1) dir = -1
-      else if (pos <= 1) dir = 1
-      if (freeze.current) v = 0 // hold still while a bottle is out of its card
-      const target = held || freeze.current || max < 2 ? 0 : dir * SPEED
-      v += (target - v) * Math.min(1, dt * 2.2) // ease in, ease out, smooth turnarounds
-      if (Math.abs(v) > 0.05) {
-        pos = Math.max(0, Math.min(max, pos + v * dt))
-        r.scrollLeft = pos
-      }
+    const bend = () => {
+      raf = 0
       const box = r.getBoundingClientRect()
       const mid = box.left + box.width / 2
-      const half = box.width / 2
+      const half = box.width / 2 || 1
       for (const el of r.querySelectorAll<HTMLElement>('.os-item')) {
+        const arc = el.querySelector<HTMLElement>('.os-arc')
+        if (!arc) continue
+        if (reduce) {
+          arc.style.transform = ''
+          continue
+        }
         const b = el.getBoundingClientRect()
         const d = Math.max(-1.3, Math.min(1.3, (b.left + b.width / 2 - mid) / half))
-        const arc = el.querySelector<HTMLElement>('.os-arc')
-        if (arc) arc.style.transform = `perspective(1100px) rotateY(${(-d * 16).toFixed(2)}deg) translateZ(${(-Math.abs(d) * 60).toFixed(1)}px)`
+        arc.style.transform = `perspective(1100px) rotateY(${(-d * 16).toFixed(2)}deg) translateZ(${(-Math.abs(d) * 60).toFixed(1)}px)`
       }
-      raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(bend)
+    }
+    queue()
+    // cards glide into new places when the filter changes: follow them for a moment
+    const follow = window.setInterval(queue, 120)
+    const stopFollow = window.setTimeout(() => window.clearInterval(follow), 900)
+    r.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+
+    // mouse users can drag the row sideways; touch and trackpads scroll natively
+    let down: { x: number; left: number; id: number } | null = null
+    let dragged = false
+    const pd = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      down = { x: e.clientX, left: r.scrollLeft, id: e.pointerId }
+      dragged = false
+    }
+    const pm = (e: PointerEvent) => {
+      if (!down || e.pointerId !== down.id) return
+      const dx = e.clientX - down.x
+      if (!dragged && Math.abs(dx) > 6) {
+        dragged = true
+        r.classList.add('is-drag')
+        // a drag is not a press-and-hold: let the bottle go
+        r.dispatchEvent(new CustomEvent('os-drag'))
+      }
+      if (dragged) r.scrollLeft = down.left - dx
+    }
+    const pu = () => {
+      down = null
+      r.classList.remove('is-drag')
+    }
+    // swallow the click that ends a drag so it doesn't open the quick view
+    const click = (e: MouseEvent) => {
+      if (dragged) {
+        e.preventDefault()
+        e.stopPropagation()
+        dragged = false
+      }
+    }
+    r.addEventListener('pointerdown', pd)
+    window.addEventListener('pointermove', pm)
+    window.addEventListener('pointerup', pu)
+    r.addEventListener('click', click, true)
     return () => {
       cancelAnimationFrame(raf)
-      window.clearTimeout(idle)
-      r.classList.remove('is-glide')
-      r.removeEventListener('pointerenter', enter)
-      r.removeEventListener('pointerleave', leave)
-      r.removeEventListener('touchstart', touch)
-      r.removeEventListener('wheel', touch)
-      r.removeEventListener('focusin', focusIn)
-      r.removeEventListener('focusout', focusOut)
+      window.clearInterval(follow)
+      window.clearTimeout(stopFollow)
+      r.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+      r.removeEventListener('pointerdown', pd)
+      window.removeEventListener('pointermove', pm)
+      window.removeEventListener('pointerup', pu)
+      r.removeEventListener('click', click, true)
     }
-  }, [reduce, rowIn])
+  }, [reduce, list.length, shop])
   return (
     <section className="o-sec os" id="shelf" ref={sec} aria-labelledby="os-title">
       {reduce ? (

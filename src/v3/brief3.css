@@ -1627,3 +1627,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ───────────── Shelf: scrolls only by hand ───────────── */
+.os-row {
+  overscroll-behavior-x: contain;
+}
+@media (hover: hover) and (pointer: fine) {
+  .os-row {
+    cursor: grab;
+  }
+}
+.os-row.is-drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.os-row.is-drag .os-card {
+  pointer-events: none;
+}
+/* the row scrolls sideways only: vertical wheel and swipes always go to the page.
+   Extra room top and bottom so lifted and drifting cards aren't clipped. */
+.os-row {
+  overflow-y: hidden;
+  padding-top: 50px;
+  padding-bottom: 70px;
+  margin-top: calc(clamp(56px, 6vw, 90px) - 40px);
+  margin-bottom: -50px;
+}
