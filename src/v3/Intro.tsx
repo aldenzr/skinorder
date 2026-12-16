@@ -349,7 +349,8 @@ export function Intro() {
       const fPos = fl.getAttribLocation(F, 'aPos')
       fl.enableVertexAttribArray(fPos)
       fl.vertexAttribPointer(fPos, 2, fl.FLOAT, false, 0, 0)
-      const fu = { res: fl.getUniformLocation(F, 'uRes'), origin: fl.getUniformLocation(F, 'uOrigin'), p: fl.getUniformLocation(F, 'uP'), t: fl.getUniformLocation(F, 'uT') }
+      const FU = (n: string) => fl.getUniformLocation(F, n)
+      const fu = { res: FU('uRes'), origin: FU('uOrigin'), p: FU('uP'), t: FU('uT'), haze: FU('uHaze'), tint: FU('uTint') }
 
       // where the hero holds the product: the drawn (contain, bottom-aligned) box of its image
       const target = () => {
