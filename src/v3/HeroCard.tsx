@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
-import { ConcernPicker } from '../components/ConcernPicker'
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
@@ -28,7 +27,7 @@ const Arrow = () => (
 )
 
 export function HeroCard() {
-  const { picked, setPicked, openConsult } = useStore()
+  const { picked, openConsult } = useStore()
   const reduce = useReducedMotion()
   const [auto, setAuto] = useState(0)
   const [hold, setHold] = useState(false)
@@ -42,10 +41,6 @@ export function HeroCard() {
   // no pick yet: her hand shows each concern's answer in turn. The countdown line under the
   // main button is the clock: when it finishes, the next concern comes up (one timer, never out of step).
   const next = () => setAuto((n) => (n + 1) % CONCERNS.length)
-  const pick = (c: ConcernId) => {
-    setPicked(c)
-    setAuto(CONCERNS.findIndex((x) => x.id === c))
-  }
 
   const sec = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end start'] })
@@ -130,19 +125,6 @@ export function HeroCard() {
           </span>
         </motion.div>
 
-        <motion.div className="hx-ask" {...rise(0.7)}>
-          <p>What is your skin doing?</p>
-          <ConcernPicker
-            value={picked}
-            onChange={pick}
-            label="What is your skin doing?"
-            className="hx-tags"
-            chipClass="hx-tag"
-            renderChip={(c, sel) => (
-              <span className={sel ? 'is-on' : !picked && c.id === show ? 'is-show' : ''}>{c.name}</span>
-            )}
-          />
-        </motion.div>
       </motion.div>
 
       <motion.div className="hx-stage" style={{ y: stageY }} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
