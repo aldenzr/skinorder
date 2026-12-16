@@ -11,7 +11,7 @@ const NAV = [
   { href: '#refills', label: 'Routine box' },
 ]
 
-/** Wordmark left; text links grouped in one outlined pill, centred; bag and a soft grey pill on the right. */
+/** Wordmark left; quiet text links and one black pill on the right. */
 export function Header3() {
   const { count, setCartOpen, pulse, openConsult } = useStore()
   const [scrolled, setScrolled] = useState(false)
@@ -51,15 +51,13 @@ export function Header3() {
           <Lockup size={26} />
         </a>
         <nav className="o-links" aria-label="Main">
-          <div className="o-links-pill">
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href}>
-                {n.label}
-              </a>
-            ))}
-          </div>
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href}>
+              {n.label}
+            </a>
+          ))}
           {bag}
-          <button className="o-pill o-pill-line o-nav-cta" onClick={() => openConsult()}>
+          <button className="o-pill o-pill-dark" onClick={() => openConsult()}>
             Skin Consult
           </button>
         </nav>
