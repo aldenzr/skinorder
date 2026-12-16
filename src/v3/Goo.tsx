@@ -17,7 +17,7 @@ const LOOK: Record<Tex, { c: [number, number, number]; a: number; g: number }> =
   lotion: { c: [1, 0.925, 0.875], a: 0.95, g: 0.6 },
 }
 
-const N = 13
+const N = 11
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`
 const FRAG = `precision highp float;
 uniform vec2 uRes;uniform vec3 uB[${N}];uniform vec3 uCol;uniform float uA;uniform float uG;
@@ -39,7 +39,7 @@ void main(){
   float fres=pow(1.-n.z,2.2);
   vec3 col=uCol*(0.74+0.32*dif)+vec3(spec+spec2)+fres*0.12;
   float a=edge*mix(uA,1.,clamp(spec*1.2+fres*0.5,0.,1.));
-  gl_FragColor=vec4(col*a+vec3(0.)*sh,a+sh*(1.-a));
+  gl_FragColor=vec4(col*a,a+sh*(1.-a));
 }`
 
 interface Blob {
@@ -55,8 +55,8 @@ function seed(): Blob[] {
   const out: Blob[] = []
   // seven big blobs hugging the ring, drifting at slightly different speeds so they meet and merge
   for (let i = 0; i < 7; i++) out.push({ a: (i / 7) * Math.PI * 2 + 0.3, r: 0.6, s: 0.06 + ((i * 37) % 5) * 0.008, w: 0.11 + (i % 3) * 0.035, ph: i * 1.7, wob: 0.05 })
-  // six small droplets further out
-  for (let i = 0; i < 6; i++) out.push({ a: (i / 6) * Math.PI * 2 + 1.1, r: 0.78 + (i % 2) * 0.08, s: 0.02 + (i % 3) * 0.007, w: -0.06 - (i % 2) * 0.03, ph: i * 2.3, wob: 0.035 })
+  // four small droplets further out
+  for (let i = 0; i < 4; i++) out.push({ a: (i / 4) * Math.PI * 2 + 1.1, r: 0.78 + (i % 2) * 0.08, s: 0.02 + (i % 3) * 0.007, w: -0.06 - (i % 2) * 0.03, ph: i * 2.3, wob: 0.035 })
   return out
 }
 
@@ -116,7 +116,7 @@ export function Goo({ texture, pulse }: { texture: Tex; pulse: number }) {
     let prev = performance.now() / 1000
 
     const size = () => {
-      const dpr = Math.min(1.5, devicePixelRatio || 1)
+      const dpr = Math.min(c.clientWidth < 700 ? 1.25 : 1.5, devicePixelRatio || 1)
       const w = Math.round(c.clientWidth * dpr)
       const h = Math.round(c.clientHeight * dpr)
       if (c.width !== w || c.height !== h) {
@@ -134,15 +134,15 @@ export function Goo({ texture, pulse }: { texture: Tex; pulse: number }) {
       // colour and look ease towards the current texture
       const L = LOOK[s.tex]
       const k = 1 - Math.exp(-dt * 3.2)
-      for (let i = 0; i < 3; i++) s.col[i] += (L.c[i] - s.col[i]) * k
+      for (let i = 0; i < 3; i++) s.col[i] = reduce ? L.c[i] : s.col[i] + (L.c[i] - s.col[i]) * k
       s.a += (L.a - s.a) * k
       s.g += (L.g - s.g) * k
       // the swirl: a soft spring towards the target turn
-      s.spin += (s.spinTo - s.spin) * (1 - Math.exp(-dt * 2.4))
+      s.spin = reduce ? s.spinTo : s.spin + (s.spinTo - s.spin) * (1 - Math.exp(-dt * 2.4))
       // the splash: a damped outward kick
       const st = now - s.pulseAt
-      const splash = st >= 0 && st < 3 ? Math.sin(st * 7) * Math.exp(-st / 0.42) : 0
-      const squash = st >= 0 && st < 3 ? Math.exp(-st / 0.3) : 0
+      const splash = !reduce && st >= 0 && st < 3 ? Math.sin(st * 7) * Math.exp(-st / 0.42) : 0
+      const squash = !reduce && st >= 0 && st < 3 ? Math.exp(-st / 0.3) : 0
       const t = reduce ? 0 : now
       blobs.forEach((b, i) => {
         const a = b.a + t * b.w + s.spin * (i < 7 ? 1 : -0.6)
@@ -190,7 +190,9 @@ export function Goo({ texture, pulse }: { texture: Tex; pulse: number }) {
       ro.disconnect()
       io.disconnect()
       if (still) clearInterval(still)
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      // free GPU objects; the context itself is kept so a remount (dev strict mode) can reuse it
+      gl.deleteBuffer(buf)
+      gl.deleteProgram(prog)
     }
   }, [])
 

@@ -4,6 +4,7 @@ import { PRODUCTS, brandById, money, stepById, type Product, type StepId } from 
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
+import { Goo } from './Goo'
 
 /* ── What's inside: the eight products, one at a time ─────────
    Laid out like the reference's "circle" spread: a thin ring at the centre with
@@ -177,6 +178,7 @@ export function Quality() {
                 onAnimationEnd={() => go(i + 1)}
               />
             </svg>
+            <Goo texture={p.texture} pulse={i} />
             <span className="qy-shadow" />
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div

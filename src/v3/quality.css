@@ -575,3 +575,14 @@
     gap: 22px;
   }
 }
+
+/* floating texture (WebGL) round the ring: above the disc, under the product */
+.qy-goo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
