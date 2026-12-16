@@ -4,6 +4,7 @@ import { useStore, linePrice, type CartLine } from '../state/store'
 import { CONCERNS, FREE_SHIPPING, PLAN_LABEL, brandById, money, productById, routineSummary } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { Close, Minus, Plus, Arrow } from './icons'
+import { PackBox, packTime } from './PackBox'
 import './CartDrawer.css'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -11,6 +12,13 @@ const EASE = [0.22, 1, 0.36, 1] as const
 export function CartDrawer() {
   const { cartOpen, setCartOpen, lines, subtotal, setQty, remove, count, openConsult } = useStore()
   const [done, setDone] = useState(false)
+  // what goes in the box: every product image in the order, routines unpacked
+  const packed = useRef<string[]>([])
+  const checkout = () => {
+    packed.current = lines.flatMap((l) => (l.kind === 'product' ? [productById(l.productId).img] : routineSummary(l.concern, l.plan).products.map((p) => p.img)))
+    packed.current = [...new Set(packed.current)]
+    setDone(true)
+  }
   const panel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -66,6 +74,13 @@ export function CartDrawer() {
 
             {done ? (
               <div className="cart-done">
+                <PackBox keys={packed.current} />
+                <motion.div
+                  className="cart-done-copy"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: packTime(packed.current.length), ease: EASE }}
+                >
                 <p className="serif">Thank you.</p>
                 <p className="muted">
                   This is a concept store, so nothing was charged or shipped. In a real Skinorder, your routine would now be packed in step order.
@@ -76,6 +91,7 @@ export function CartDrawer() {
                     <Arrow />
                   </span>
                 </button>
+                </motion.div>
               </div>
             ) : lines.length === 0 ? (
               <div className="cart-empty">
@@ -112,7 +128,7 @@ export function CartDrawer() {
                     <span>{money(subtotal)}</span>
                   </div>
                   <p className="muted cart-note">Prices are the brands' own list prices. Routine box pricing is a demo concept.</p>
-                  <button className="btn cart-checkout" onClick={() => setDone(true)}>
+                  <button className="btn cart-checkout" onClick={checkout}>
                     Checkout (demo){' '}
                     <span className="btn-dot">
                       <Arrow />

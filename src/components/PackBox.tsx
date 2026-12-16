@@ -44,7 +44,7 @@ export function PackBox({ keys, onDone }: { keys: string[]; onDone?: () => void 
         className="pk-cam"
         initial={reduce ? false : { y: 24, opacity: 0 }}
         animate={{ y: [24, 0, 0, -6, 0], opacity: 1 }}
-        transition={{ duration: t(tTape + 0.6), times: [0, 0.12, 0.85, 0.93, 1], ease: 'easeInOut' }}
+        transition={{ y: { duration: t(tTape + 0.6), times: [0, 0.12, 0.85, 0.93, 1], ease: 'easeInOut' }, opacity: { duration: t(0.5) } }}
         onAnimationComplete={() => onDone?.()}
       >
         <div className="pk-box">
@@ -63,7 +63,7 @@ export function PackBox({ keys, onDone }: { keys: string[]; onDone?: () => void 
                 className="pk-item"
                 src={src(k)}
                 alt=""
-                style={{ marginLeft: x }}
+                style={{ marginLeft: x - 27 }}
                 initial={reduce ? false : { y: -260, opacity: 0, rotate: r * 2, z }}
                 animate={{ y: 0, opacity: 1, rotate: r, z }}
                 transition={{ duration: t(0.75), delay: t(tDrop + i * 0.14), ease: DROP }}
@@ -87,8 +87,8 @@ export function PackBox({ keys, onDone }: { keys: string[]; onDone?: () => void 
             >
               <motion.span
                 className="pk-tape"
-                initial={reduce ? false : { scaleY: 0 }}
-                animate={{ scaleY: 1 }}
+                initial={reduce ? false : { scaleY: 0, opacity: 0 }}
+                animate={{ scaleY: 1, opacity: 1 }}
                 transition={{ duration: t(0.45), delay: t(tTape), ease: SOFT }}
               />
             </motion.div>
