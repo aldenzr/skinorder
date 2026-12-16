@@ -223,6 +223,15 @@
   gap: 8px;
   margin: 32px auto 0;
 }
+/* filter chips match the hero's concern chips */
+.os-filter .o-mini {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .os-filter .o-mini[aria-pressed='true'] {
   background: var(--ink);
   color: #fff;
@@ -1093,11 +1102,8 @@
     height: 78%;
     bottom: 10%;
   }
-  .hx-tile-a {
+  .hx-tile {
     display: none;
-  }
-  .hx-tile-b {
-    bottom: 4%;
   }
   .hx-card {
     width: 270px;

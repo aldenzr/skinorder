@@ -139,12 +139,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 56px;
-  padding: 0 30px;
+  gap: 10px;
+  height: 54px;
+  padding: 0 26px;
   border-radius: 999px;
-  font: 400 17px/1 var(--sans);
-  letter-spacing: 0.01em;
+  font: 500 15px/1 var(--sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   white-space: nowrap;
   transition:
     background 0.25s,
@@ -163,12 +164,11 @@
   background: #2b2925;
 }
 .o-pill-line {
-  border: 1px solid var(--line-2);
   color: var(--ink);
-  background: #fff;
+  background: #f1f1f1;
 }
 .o-pill-line:hover {
-  border-color: var(--ink);
+  background: #e6e6e6;
 }
 .o-pill-wide {
   width: 100%;
@@ -217,13 +217,29 @@
 .o-links {
   display: flex;
   align-items: center;
-  gap: 34px;
-  font-size: 15px;
+  gap: 28px;
+  font-size: 14px;
 }
-.o-links > a {
+/* the text links sit in one outlined pill, centred in the bar */
+.o-links-pill {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 52px;
+  padding: 0 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.o-links-pill > a {
   position: relative;
 }
-.o-links > a::after {
+.o-links-pill > a::after {
   content: '';
   position: absolute;
   left: 0;
@@ -235,13 +251,13 @@
   transform-origin: right;
   transition: transform 0.4s var(--ease);
 }
-.o-links > a:hover::after {
+.o-links-pill > a:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 .o-links .o-pill {
-  height: 56px;
-  margin-left: 12px;
+  height: 52px;
+  font-size: 14px;
 }
 .o-bag {
   display: inline-flex;

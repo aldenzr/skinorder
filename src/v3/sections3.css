@@ -183,12 +183,16 @@
   font-weight: 400;
   color: var(--ink);
 }
+/* small action: same size as the hero card's small pill */
 .o-mini {
-  height: 32px;
-  padding: 0 14px;
+  height: 34px;
+  padding: 0 15px;
   border-radius: 999px;
   border: 1px solid var(--line-2);
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   min-width: 64px;
   transition: border-color 0.25s, background 0.25s, color 0.25s;
 }
@@ -278,9 +282,7 @@
   gap: 10px;
 }
 .os-brand {
-  height: 48px;
-  padding: 0 24px;
-  font-size: 16px;
+  text-transform: none; /* brand names keep their own spelling */
 }
 
 /* ───────────── Box (shared component, Clear dress) ───────────── */
