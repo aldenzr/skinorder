@@ -905,6 +905,28 @@
   aspect-ratio: 2544 / 2472;
   /* soften the photo's own crop at her shoulder and chest */
 }
+/* backdrop: a still peach disc behind her head and hand, with a fine ring around it,
+   so the white stage has a focal point (sits under the photo, never moves on its own) */
+.hx-woman::before,
+.hx-woman::after {
+  content: '';
+  position: absolute;
+  left: 60%;
+  top: 47%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.hx-woman::before {
+  height: 78%;
+  background: linear-gradient(160deg, #fdeee5 0%, #fadccb 55%, #f6cfba 100%);
+}
+.hx-woman::after {
+  z-index: -1;
+  height: 90%;
+  border: 1px solid rgba(227, 166, 135, 0.32);
+}
 /* breathing: a near-invisible sway pivoting at her shoulder; the palm product rides along */
 .hx-breathe {
   position: absolute;
@@ -1103,6 +1125,10 @@
 @media (max-width: 1200px) and (min-width: 801px) {
   .hx-text {
     width: min(480px, 50%);
+  }
+  /* keep the line clear of her outstretched hand */
+  .hx-sub p {
+    max-width: 22em;
   }
   .hx-stage {
     left: 46%;
