@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Lockup } from '../components/Logo'
 import { useStore } from '../state/store'
-import { FREE_SHIPPING } from '../data/catalog'
 import { EASE } from '../lib/Reveal'
 
 const NAV = [
@@ -42,10 +41,6 @@ export function Header3() {
 
   return (
     <>
-      <p className={'o-promo' + (scrolled ? ' is-hidden' : '')}>
-        Free shipping on routines over ${FREE_SHIPPING}
-        <span>(demo)</span>
-      </p>
       <header className={'o-nav' + (scrolled ? ' is-scrolled' : '')}>
         <a href="#top" className="o-logo" aria-label="Skinorder home">
           <Lockup size={26} />
