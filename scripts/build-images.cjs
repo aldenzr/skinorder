@@ -7,10 +7,16 @@ const jobs = [
   // Background removed locally with rembg (open source), from Pexels photos hero-a3, d-profile, d-smile (3763156) and portrait-2.
   // Hero: user-supplied photo, upscaled 4x with Real-ESRGAN (open source) and cut out with rembg.
   { src: 'assets-src/faces/hero-palm-cut.png', key: 'f/hero-palm-cut', widths: [640, 1080, 1600, 2400, 3200, 3840] },
+  // The same hero cutout split at the wrist so the hand can move on its own: body (full canvas) + hand (cropped).
+  { src: 'assets-src/faces/hero-palm-body.png', key: 'f/hero-palm-body', widths: [640, 1080, 1600, 2400, 3200, 3840] },
+  { src: 'assets-src/faces/hero-palm-hand.png', key: 'f/hero-palm-hand', widths: [400, 800, 1200] },
   ...['face-front', 'face-profile', 'face-smile', 'noor'].map(f => ({ src: `assets-src/faces/${f}.png`, key: 'f/' + f, widths: [640, 1080, 1600, 2400] })),
 ];
+// ONLY=key1,key2 rebuilds just those images and keeps the rest of the manifest
+const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
+if (only) Object.assign(manifest, JSON.parse(fs.readFileSync('src/data/images.json', 'utf8')));
 (async () => {
-  for (const j of jobs) {
+  for (const j of jobs.filter((j) => !only || only.includes(j.key))) {
     const meta = await sharp(j.src).metadata(); const ws = j.widths.filter(w => w <= meta.width);
     if (!ws.includes(meta.width) && meta.width < j.widths[j.widths.length - 1]) ws.push(meta.width);
     const dir = path.join(OUT, path.dirname(j.key)); fs.mkdirSync(dir, { recursive: true });
