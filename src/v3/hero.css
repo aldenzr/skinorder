@@ -81,7 +81,7 @@
   left: 50%;
   height: min(86%, 820px);
   aspect-ratio: 2544 / 2472;
-  translate: -43% 0;
+  translate: -40% 0;
   transform-origin: 50% 100%;
 }
 .hz .hx-woman {
@@ -94,9 +94,9 @@
 .hz-card-wrap {
   position: absolute;
   z-index: 3;
-  left: calc(50% + 21vw);
-  top: 40%;
-  width: clamp(196px, 15vw, 244px);
+  left: calc(50% + 21.5vw);
+  top: 33%;
+  width: clamp(204px, 16.6vw, 262px);
 }
 .hz-card {
   display: block;
@@ -113,7 +113,7 @@
 .hz-card-win {
   position: relative;
   display: grid;
-  aspect-ratio: 1 / 1.02;
+  aspect-ratio: 1 / 0.9;
   border-radius: 3px;
   overflow: hidden;
   perspective: 700px;
@@ -123,9 +123,9 @@
   /* a soft floor of light under the bottle */
   content: '';
   position: absolute;
-  left: 15%;
-  right: 15%;
-  bottom: 6%;
+  left: 6%;
+  right: 6%;
+  bottom: 8%;
   height: 10%;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(70, 45, 30, 0.22), rgba(70, 45, 30, 0));
@@ -145,24 +145,29 @@
   font-style: normal;
   opacity: 0.45;
 }
-.hz-card-prod {
-  grid-area: 1 / 1;
-  position: relative;
-  z-index: 1;
-  padding: 14% 0 9%;
+.hz-fan {
+  position: absolute;
+  bottom: 12%;
+  width: 30%;
+  height: 56%;
+  transform-origin: 50% 100%;
 }
-.hz-card-prod picture,
-.hz-card-prod img {
+.hz-fan.is-treat {
+  height: 64%;
+}
+.hz-fan picture,
+.hz-fan img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 12px 12px rgba(70, 45, 30, 0.2));
+  object-position: 50% 100%;
+  filter: drop-shadow(0 10px 10px rgba(70, 45, 30, 0.22));
 }
 .hz-card-t {
   display: grid;
-  min-height: 92px;
-  padding: 13px 8px 6px;
+  min-height: 0;
+  padding: 12px 8px 8px;
 }
 .hz-card-t > div {
   grid-area: 1 / 1;
@@ -185,123 +190,156 @@
   letter-spacing: -0.01em;
 }
 .hz-card-p {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 6px;
+  display: block;
+  margin-top: 4px;
   font-size: 12.5px;
   color: var(--hz-mute);
 }
-.hz-card-p b {
-  font-weight: 500;
-}
-
-/* ── bottom left: the promise ── */
+/* ── bottom left: one figure, the brands, the promise (after Sincère's stat corner) ── */
 .hz-lead {
   position: absolute;
   z-index: 4;
   left: var(--m);
   bottom: clamp(36px, 6.5vh, 72px);
-  width: min(400px, 29vw);
+  width: min(300px, 24vw);
 }
-.hz-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 18px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.hz-stat {
+  margin: 0;
+  font-size: clamp(48px, 4.2vw, 68px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.hz-stat sup {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  vertical-align: 2.4em;
   color: var(--hz-mute);
 }
-.hz-dot {
-  width: 6px;
-  height: 6px;
+.hz-stat-l {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #6c5d55;
+}
+.hz-brands {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.hz-faces {
+  display: flex;
+}
+.hz-faces i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -9px;
   border-radius: 50%;
-  background: var(--clay);
-  box-shadow: 0 0 0 4px rgba(185, 143, 120, 0.18);
+  background: #fbf5f1;
+  box-shadow: 0 0 0 2px #f3e7df;
+  overflow: hidden;
+}
+.hz-faces i:first-child {
+  margin-left: 0;
+}
+.hz-faces picture,
+.hz-faces img {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+.hz-brands-n {
+  font-size: 13px;
+  color: var(--hz-mute);
 }
 .hz-h1 {
-  margin: 0;
-  font-size: clamp(38px, 3.25vw, 56px);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  margin: 30px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--hz-ink);
 }
+.hz-h1 .hx-em {
+  font-size: 1.2em;
+}
 .hz-sub {
-  min-height: 4.5em;
-  margin-top: 16px;
+  min-height: 3em;
+  margin-top: 4px;
 }
 .hz-sub p {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   color: #6c5d55;
 }
-.hz-cta {
-  margin-top: 22px;
-}
-.hz-brands {
-  margin: 30px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--hz-mute);
-}
 
-/* ── right: the four concerns ── */
-.hz-index {
+/* ── bottom centre: the way on ── */
+.hz-down {
   position: absolute;
   z-index: 4;
-  right: var(--m);
-  top: 41%;
-  width: 132px;
-}
-.hz-label {
-  margin: 0 0 14px;
-  font-size: 11.5px;
-  line-height: 1.4;
-  color: var(--hz-mute);
-}
-.hz-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid rgba(42, 33, 28, 0.14);
-}
-.hz-list li {
-  position: relative;
-  display: flex;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(42, 33, 28, 0.14);
+  left: 50%;
+  bottom: clamp(30px, 5vh, 56px);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
   font-size: 14px;
-  color: rgba(42, 33, 28, 0.42);
-  transition: color 0.5s var(--ease);
+  line-height: 1;
+  color: var(--hz-ink);
+  text-decoration: none;
 }
-.hz-list li span {
-  font-size: 11px;
-  padding-top: 2px;
-  font-variant-numeric: tabular-nums;
+.hz-down em {
+  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+  font-size: 17px;
 }
-.hz-list li::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--hz-ink);
+.hz-down span {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(var(--hz-ink), rgba(42, 33, 28, 0));
+  transform-origin: 50% 0;
+  animation: hz-down 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes hz-down {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: 50% 0;
+  }
+  51% {
+    transform-origin: 50% 100%;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+  }
+}
+
+/* the card's clock */
+.hz-clock {
+  display: block;
+  height: 1.5px;
+  margin: 2px 8px 4px;
+  background: rgba(42, 33, 28, 0.08);
+}
+.hz-clock i {
+  display: block;
+  height: 100%;
+  background: var(--clay);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 0.7s var(--ease);
+  animation: hx-tick var(--cycle, 5200ms) linear forwards;
 }
-.hz-list li.is-on {
-  color: var(--hz-ink);
-}
-.hz-list li.is-on::after {
-  transform: scaleX(1);
+.hz-clock i.is-set {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ── bottom right: a word from the counter ── */
@@ -315,9 +353,9 @@
 }
 .hz-note-img {
   display: block;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 14px;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
   border-radius: 4px;
   overflow: hidden;
 }
@@ -327,7 +365,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 0;
+  transform: scale(1.3);
+  transform-origin: 50% 8%;
 }
 .hz-note blockquote {
   margin: 0;
@@ -358,7 +398,7 @@
     top: 44%;
   }
   .hz-lead {
-    width: min(360px, 34vw);
+    width: min(280px, 30vw);
   }
   .hz-note {
     display: none;
@@ -390,19 +430,19 @@
   .hz-stage {
     position: relative;
     inset: auto;
-    height: calc(var(--nav-h) + 112vw);
+    height: calc(var(--nav-h) + 136vw);
   }
   .hz-her {
     height: auto;
-    width: 112vw;
-    left: -8vw;
+    width: 108vw;
+    left: -10vw;
     translate: none;
   }
   .hz-card-wrap {
     left: auto;
     right: var(--m);
-    top: calc(var(--nav-h) + 66vw);
-    width: 37vw;
+    top: calc(var(--nav-h) + 74vw);
+    width: 43vw;
   }
   .hz-card {
     padding: 5px;
@@ -420,6 +460,12 @@
   .hz-card-p {
     font-size: 11px;
   }
+  .hz-card-b {
+    display: none;
+  }
+  .hz-clock {
+    margin: 0 5px 1px;
+  }
   .hz-lead {
     position: relative;
     left: auto;
@@ -428,13 +474,10 @@
     margin-top: 8px;
     padding: 0 var(--m);
   }
-  .hz-h1 {
-    font-size: clamp(36px, 10.4vw, 48px);
-  }
   .hz-sub {
     min-height: 0;
   }
-  .hz-index,
+  .hz-down,
   .hz-note {
     display: none;
   }

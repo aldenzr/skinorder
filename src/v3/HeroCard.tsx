@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-import { CONCERNS, brandById, buildRoutine, money, type ConcernId } from '../data/catalog'
+import { CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
@@ -31,6 +31,8 @@ const OUT = 0.4
 const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
 const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
+// one product from each of the five brands
+const FACES = ['p/krave-cleanser', 'p/byoma-serum', 'p/drjart-cicapair', 'p/supergoop-unseen', 'p/pc-bha']
 
 // each concern has its own light in the card's window
 const TINT: Record<ConcernId, string> = {
@@ -45,12 +47,6 @@ const heft = (size: string) => {
   const ml = Math.min(parseFloat(size) || 30, 120)
   return { dip: 0.7 + (ml / 120) * 1.5, settle: 1.5 + (ml / 120) * 0.4 }
 }
-
-const Arrow = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
-    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
 
 // pointer position over the hero, -1..1 on each axis, eased; still on touch screens and for reduced motion
 function usePointer(reduce: boolean | null) {
@@ -71,7 +67,7 @@ function usePointer(reduce: boolean | null) {
 }
 
 export function HeroCard() {
-  const { picked, openConsult } = useStore()
+  const { picked } = useStore()
   const reduce = useReducedMotion()
   // after the opening sequence, everything but her waits for the hand-over, then comes in
   const intro = useIntroPlaying()
@@ -82,6 +78,8 @@ export function HeroCard() {
   const name = CONCERNS[idx].name
   const routine = buildRoutine(show, 'am')
   const treat = routine.find((s) => s.step.id === 'treat')!.product!
+  const steps = routine.filter((st) => st.product)
+  const sum = routineSummary(show, 'am')
   const brands = [...new Set(routine.filter((s) => s.product).map((s) => brandById(s.product!.brand).name))]
   const pickedName = picked ? CONCERNS.find((c) => c.id === picked)!.name : null
 
@@ -121,7 +119,8 @@ export function HeroCard() {
   const herScale = useTransform(s, [0, 1], [1, 1 + 0.05 * still])
   const cardSY = useTransform(s, [0, 1], ['0%', `${-60 * still}%`])
   const infoSY = useTransform(s, [0, 1], ['0%', `${-22 * still}%`])
-  const fade = useTransform(s, [0, 0.5], [1, reduce ? 1 : 0])
+  // a function, not a range: keeps this off the browser's scroll timeline, which mis-reads the hero's offset
+  const fade = useTransform(s, (v) => (reduce ? 1 : Math.max(0, 1 - v * 2)))
 
   const come = (d: number, y = 16) =>
     reduce
@@ -222,98 +221,104 @@ export function HeroCard() {
                 <i>/</i>
                 {String(CONCERNS.length).padStart(2, '0')}
               </span>
+              {/* the whole morning routine, fanned out in step order; the Treat (the one on her palm) stands forward */}
               <AnimatePresence initial={false}>
-                <motion.div
-                  key={treat.id}
-                  className="hz-card-prod"
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 26, rotateY: -40 }}
-                  animate={{ opacity: 1, y: 0, rotateY: 0, transition: { delay: reduce ? 0 : IN.delay, duration: IN.duration, ease: EASE } }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -14, rotateY: 40, transition: { duration: OUT, ease: EASE_OUT } }}
-                >
-                  <Img k={treat.img} sizes="160px" alt="" />
-                </motion.div>
+                {steps.map((st, i) => {
+                  const mid = (steps.length - 1) / 2
+                  const isTreat = st.step.id === 'treat'
+                  return (
+                    <motion.div
+                      key={`${show}-${st.product!.id}`}
+                      className={`hz-fan${isTreat ? ' is-treat' : ''}`}
+                      style={{ left: `${4 + i * (62 / Math.max(1, steps.length - 1))}%`, zIndex: isTreat ? 9 : 5 - Math.abs(i - mid) }}
+                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 30, rotateY: -50, rotate: (i - mid) * 5 }}
+                      animate={{
+                        opacity: 1,
+                        y: isTreat ? -6 : 0,
+                        rotateY: 0,
+                        rotate: (i - mid) * 5,
+                        transition: { delay: reduce ? 0 : IN.delay + i * 0.07, duration: IN.duration, ease: EASE },
+                      }}
+                      exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16, rotateY: 50, transition: { duration: OUT, delay: i * 0.04, ease: EASE_OUT } }}
+                    >
+                      <Img k={st.product!.img} sizes="90px" alt="" />
+                    </motion.div>
+                  )
+                })}
               </AnimatePresence>
             </div>
             <div className="hz-card-t">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={treat.id} {...swap}>
-                  <span className="hz-card-k">Treat · for {name.toLowerCase()}</span>
-                  <span className="hz-card-n">{treat.name}</span>
+                <motion.div key={show} {...swap}>
+                  <span className="hz-card-k">Morning · for {name.toLowerCase()}</span>
+                  <span className="hz-card-n">Your {name.toLowerCase()} routine</span>
                   <span className="hz-card-p">
-                    <b>{brandById(treat.brand).name}</b>
-                    <span>{money(treat.price)}</span>
+                    {steps.length} steps<span className="hz-card-b"> · {sum.brands} brands</span> · {money(sum.total)}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </div>
+            {/* the clock: draws across over one turn, then the next concern comes up; a pick holds it */}
+            <span className="hz-clock" aria-hidden>
+              {!reduce &&
+                !intro &&
+                (picked ? (
+                  <i key={`set-${picked}`} className="is-set" />
+                ) : (
+                  <i key={`run-${show}`} style={{ animationPlayState: hold ? 'paused' : 'running' }} onAnimationEnd={next} />
+                ))}
+            </span>
           </motion.aside>
         </motion.div>
       </motion.div>
 
-      {/* bottom left: the promise and the one action */}
-      <motion.div className="hz-lead" style={{ y: infoSY }}>
-        <motion.p className="hz-kicker" {...come(0.05)}>
-          <span className="hz-dot" aria-hidden />
-          Personalised skincare routines
+      {/* bottom left: the routine in one figure, the brands behind it, the promise */}
+      <motion.div className="hz-lead" style={{ y: infoSY, opacity: fade }}>
+        <motion.p className="hz-stat" {...come(0.05)}>
+          04<sup>steps</sup>
         </motion.p>
+        <motion.p className="hz-stat-l" {...come(0.12)}>
+          One routine, morning and night.
+        </motion.p>
+        <motion.div className="hz-brands" {...come(0.2)}>
+          <span className="hz-faces" aria-hidden>
+            {FACES.map((k) => (
+              <i key={k}>
+                <Img k={k} sizes="44px" alt="" />
+              </i>
+            ))}
+          </span>
+          <span className="hz-brands-n">5 brands</span>
+        </motion.div>
         <h1 id="hx-title" className="hz-h1" aria-label="Pick your skin. Get your steps.">
           {[<>Pick your skin.</>, <>Get your <em className="hx-em">steps.</em></>].map((l, i) => (
             <span className="o-line" key={i}>
               <motion.span
-                initial={reduce ? false : { y: '105%', opacity: 0, filter: 'blur(10px)' }}
-                animate={intro ? { y: '105%', opacity: 0, filter: 'blur(10px)' } : { y: 0, opacity: 1, filter: 'blur(0px)' }}
-                transition={{ delay: (INTRO ? 0.1 : 0.45) + i * 0.12, duration: 1.1, ease: EASE }}
+                initial={reduce ? false : { y: '105%', opacity: 0, filter: 'blur(8px)' }}
+                animate={intro ? { y: '105%', opacity: 0, filter: 'blur(8px)' } : { y: 0, opacity: 1, filter: 'blur(0px)' }}
+                transition={{ delay: (INTRO ? 0.25 : 0.7) + i * 0.1, duration: 1.1, ease: EASE }}
               >
                 {l}
               </motion.span>
             </span>
           ))}
         </h1>
-        <motion.div className="hz-sub" aria-live="polite" {...come(0.3)}>
+        <motion.div className="hz-sub" aria-live="polite" {...come(0.4)}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.p key={picked ?? 'none'} {...swap}>
               {picked
                 ? `Your ${pickedName!.toLowerCase()} morning, from ${brands.join(', ')}.`
-                : "Tell us what's bothering your skin. We'll build your morning and night routine from the brands we trust."}
+                : 'Tell us about your skin. We build the routine from brands we trust.'}
             </motion.p>
           </AnimatePresence>
         </motion.div>
-        <motion.div className="hz-cta" {...come(0.42)}>
-          <span className="hx-go-wrap">
-            <button className="o-pill o-pill-dark hx-go" onClick={() => openConsult(picked ? { concern: picked } : {})}>
-              {pickedName ? `Build my ${pickedName.toLowerCase()} routine` : 'Build my routine'}
-              <span className="hx-go-i">
-                <Arrow />
-              </span>
-            </button>
-            {!reduce &&
-              !intro &&
-              (picked ? (
-                <i key={`set-${picked}`} className="hx-tick is-set" aria-hidden />
-              ) : (
-                <i key={`run-${show}`} className="hx-tick" style={{ animationPlayState: hold ? 'paused' : 'running' }} onAnimationEnd={next} aria-hidden />
-              ))}
-          </span>
-        </motion.div>
-        <motion.p className="hz-brands" {...come(0.55)}>
-          From KraveBeauty, BYOMA, Dr.Jart+, Supergoop! and Paula’s Choice
-        </motion.p>
       </motion.div>
 
-      {/* top right: the concerns, the one on her palm marked */}
-      <motion.div className="hz-index" style={{ y: infoSY, opacity: fade }}>
-        <motion.div {...come(0.2, 10)}>
-          <p className="hz-label">Four concerns, one routine each</p>
-          <ol className="hz-list">
-            {CONCERNS.map((c, i) => (
-              <li key={c.id} className={c.id === show ? 'is-on' : undefined} aria-current={c.id === show ? 'true' : undefined}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                {c.name}
-              </li>
-            ))}
-          </ol>
-        </motion.div>
-      </motion.div>
+      {/* bottom centre: the way on */}
+      <motion.a className="hz-down" href="#routine" style={{ opacity: fade }} {...come(0.8, 8)}>
+        Explore <em>the routine</em>
+        <span aria-hidden />
+      </motion.a>
 
       {/* bottom right: a word from the counter */}
       <motion.figure className="hz-note" style={{ y: infoSY, opacity: fade }}>
