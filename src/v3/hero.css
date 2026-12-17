@@ -96,8 +96,9 @@
 .hz-card-wrap {
   position: absolute;
   z-index: 3;
-  left: calc(50% + 21.5vw);
-  top: 33%;
+  /* bottom right, in the corner where Sincère keeps its testimonial */
+  right: var(--m);
+  bottom: clamp(36px, 6.5vh, 72px);
   width: clamp(204px, 16.6vw, 262px);
 }
 .hz-card {
@@ -344,66 +345,14 @@
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── bottom right: a word from the counter ── */
-.hz-note {
-  position: absolute;
-  z-index: 4;
-  right: var(--m);
-  bottom: clamp(36px, 6.5vh, 72px);
-  width: 250px;
-  margin: 0;
-}
-.hz-note-img {
-  display: block;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 16px;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.hz-note-img picture,
-.hz-note-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
-  transform: scale(1.3);
-  transform-origin: 50% 8%;
-}
-.hz-note blockquote {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-}
-.hz-note figcaption {
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--hz-mute);
-}
-.hz-note figcaption em {
-  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
-  font-size: 16px;
-  color: var(--hz-ink);
-}
-
 /* ── mid widths ── */
 @media (max-width: 1200px) and (min-width: 801px) {
   .hz-her {
     height: min(78%, 760px);
     translate: -38% 0;
   }
-  .hz-card-wrap {
-    left: auto;
-    right: calc(var(--m) + 150px);
-    top: 44%;
-  }
   .hz-lead {
     width: min(280px, 30vw);
-  }
-  .hz-note {
-    display: none;
   }
 }
 
@@ -441,8 +390,8 @@
     translate: none;
   }
   .hz-card-wrap {
-    left: auto;
     right: var(--m);
+    bottom: auto;
     top: calc(var(--nav-h) + 88vw);
     width: 38vw;
   }
@@ -479,8 +428,7 @@
   .hz-sub {
     min-height: 0;
   }
-  .hz-down,
-  .hz-note {
+  .hz-down {
     display: none;
   }
 }

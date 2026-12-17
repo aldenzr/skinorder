@@ -203,7 +203,7 @@ export function HeroCard() {
         </motion.div>
       </motion.div>
 
-      {/* the framed card: what is on her palm, and for which skin */}
+      {/* bottom right: the framed card with the whole routine */}
       <motion.div className="hz-card-wrap" style={{ x: cardX, y: cardY }}>
         <motion.div className="hz-card-pos" style={{ y: cardSY, opacity: fade }}>
           <motion.aside
@@ -321,18 +321,6 @@ export function HeroCard() {
         <span aria-hidden />
       </motion.a>
 
-      {/* bottom right: a word from the counter */}
-      <motion.figure className="hz-note" style={{ y: infoSY, opacity: fade }}>
-        <motion.div {...come(0.55, 12)}>
-          <span className="hz-note-img">
-            <Img k="f/noor" sizes="64px" alt="" />
-          </span>
-          <blockquote>“Not more products. The right four, in the right order.”</blockquote>
-          <figcaption>
-            <em>Noor Haddad</em> — esthetician, co-founder (fictional)
-          </figcaption>
-        </motion.div>
-      </motion.figure>
 
     </section>
   )
