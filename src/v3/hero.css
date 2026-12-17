@@ -207,29 +207,8 @@
   bottom: clamp(36px, 6.5vh, 72px);
   width: min(340px, 26vw);
 }
-.hz-stat {
-  margin: 0;
-  font-size: clamp(48px, 4.2vw, 68px);
-  font-weight: 300;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-.hz-stat sup {
-  margin-left: 6px;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  vertical-align: 2.4em;
-  color: var(--hz-mute);
-}
-.hz-stat-l {
-  margin: 10px 0 0;
-  font-size: 14px;
-  color: #6c5d55;
-}
 .hz-h1 {
-  margin: 22px 0 0;
+  margin: 0;
   font-size: 19px;
   font-weight: 500;
   line-height: 1.3;
@@ -430,7 +409,7 @@
     left: auto;
     bottom: auto;
     width: auto;
-    margin-top: 8px;
+    margin-top: 28px;
     padding: 0 var(--m);
     /* on phones this block sits below the fold: you scroll to it, so it must not fade out as you do */
     opacity: 1 !important;

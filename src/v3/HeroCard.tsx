@@ -268,14 +268,8 @@ export function HeroCard() {
         </motion.div>
       </motion.div>
 
-      {/* bottom left: the routine in one figure, what we do, the way in */}
+      {/* bottom left: what we do, the way in */}
       <motion.div className="hz-lead" style={{ y: infoSY, opacity: fade }}>
-        <motion.p className="hz-stat" {...come(0.05)}>
-          04<sup>steps</sup>
-        </motion.p>
-        <motion.p className="hz-stat-l" {...come(0.12)}>
-          One routine, morning and night.
-        </motion.p>
         <h1 id="hx-title" className="hz-h1" aria-label="Your skin. Your routine.">
           {[<>Your skin.</>, <>Your <em className="hx-em">routine.</em></>].map((l, i) => (
             <span className="o-line" key={i}>
