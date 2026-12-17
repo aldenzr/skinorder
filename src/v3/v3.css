@@ -242,10 +242,10 @@
 }
 /* the nav keeps its own pill, as designed */
 .o-links .o-pill {
-  height: 56px;
-  margin-left: 12px;
-  padding: 0 30px;
-  font-size: 17px;
+  height: 42px;
+  margin-left: 6px;
+  padding: 0 22px;
+  font-size: 15px;
   font-weight: 400;
   letter-spacing: 0.01em;
   text-transform: none;

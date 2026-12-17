@@ -279,13 +279,6 @@ export function HeroCard() {
         </motion.button>
       </motion.div>
 
-      {/* bottom centre: the way on */}
-      <motion.a className="hz-down" href="#routine" style={{ opacity: fade }} {...come(0.8, 8)}>
-        Explore <em>the routine</em>
-        <span aria-hidden />
-      </motion.a>
-
-
     </section>
   )
 }
