@@ -43,7 +43,7 @@ const TURNS: [number, number][] = [
 ]
 const APPEAR: [number, number] = [0.05, 0.6]
 const FLOOD: [number, number] = [0.4, 1.3]
-const LAND: [number, number] = [3.62, 1.5]
+const LAND: [number, number] = [3.62, 1.75]
 const HAND_AT = 4.0
 const SET = LAND[0] + LAND[1] // at rest on her palm: the page's own product fades in underneath
 const END = SET + 0.3
@@ -54,7 +54,11 @@ const prog = (t: number, [s, d]: [number, number]) => clamp((t - s) / d)
 const inOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2)
 const out3 = (x: number) => 1 - (1 - x) ** 3
 // in-out with a longer, softer arrival than departure
-const land = (x: number) => inOut(x ** 0.75)
+// smootherstep on a skewed clock: the travel peaks early and the last stretch onto the palm is long and soft
+const land = (x: number) => {
+  const u = x ** 0.7
+  return u * u * u * (u * (u * 6 - 15) + 10)
+}
 const smooth = (a: number, b: number, x: number): number => {
   const t = clamp((x - a) / (b - a))
   return t * t * (3 - 2 * t)
@@ -494,6 +498,8 @@ export function Intro() {
           tgt = target() ?? tgt
           document.documentElement.classList.add('intro-land')
         }
+        // her palm's contact shadow gathers as the product comes down onto it (0 well above, 1 at rest)
+        document.documentElement.style.setProperty('--io-land', smooth(0.7, 1, l).toFixed(3))
         if (t >= SET) document.documentElement.classList.add('intro-set')
         if (t >= END) return finish(false)
         raf = requestAnimationFrame(frame)

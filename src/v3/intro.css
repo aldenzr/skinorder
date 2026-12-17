@@ -117,14 +117,13 @@ html.intro-on .hx-bob {
 /* once the product is at rest on her palm, the page's own product (with its shadow) fades in under it */
 html.intro-on.intro-set .hx-bob {
   opacity: 1;
-  transition: opacity 0.3s var(--ease);
+  transition: opacity 0.6s var(--ease);
 }
+/* the contact shadow follows the product down (Intro.tsx sets --io-land every frame):
+   faint and wide while it is above her palm, gathering to its resting size as it touches */
 html.intro-on .hx-contact {
-  opacity: 0 !important;
-  transition: opacity 0.8s var(--ease) 0.35s;
-}
-html.intro-on.intro-land .hx-contact {
-  opacity: 1 !important;
+  opacity: var(--io-land, 0) !important;
+  scale: calc(1.35 - var(--io-land, 0) * 0.35) calc(0.7 + var(--io-land, 0) * 0.3);
 }
 /* hold the hero's idle motion at rest so the product lands exactly where the page will hold it */
 html.intro-on .hx-arm-idle,

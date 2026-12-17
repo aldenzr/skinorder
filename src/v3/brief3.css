@@ -1295,11 +1295,12 @@
   position: absolute;
   left: 50%;
   bottom: -3%;
-  width: 66%;
+  width: 74%;
   height: 7%;
-  margin-left: -33%;
+  margin-left: -37%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(84, 48, 34, 0.5), rgba(84, 48, 34, 0.22) 50%, rgba(84, 48, 34, 0));
+  /* a soft, light contact shadow: enough to seat the bottle on her palm, never a dark band */
+  background: radial-gradient(closest-side, rgba(110, 66, 46, 0.26), rgba(110, 66, 46, 0.1) 55%, rgba(110, 66, 46, 0));
   animation: hx-contact 3.6s ease-in-out infinite alternate;
   will-change: transform, opacity;
   pointer-events: none;
@@ -1329,7 +1330,7 @@
   height: 100%;
   object-fit: contain;
   object-position: 50% 100%;
-  filter: drop-shadow(0 16px 14px rgba(110, 70, 50, 0.2));
+  filter: drop-shadow(0 14px 18px rgba(110, 70, 50, 0.11));
 }
 
 /* a soft reflection glides across the bottle every few seconds */
