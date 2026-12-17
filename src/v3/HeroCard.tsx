@@ -8,7 +8,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  type MotionValue,
 } from 'motion/react'
 import { CONCERNS, brandById, buildRoutine, money, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
@@ -70,8 +69,6 @@ function usePointer(reduce: boolean | null) {
   }, [reduce, x, y])
   return { x: sx, y: sy }
 }
-const depth = (v: MotionValue<number>, px: number) => (n: number) => n * px
-void depth
 
 export function HeroCard() {
   const { picked, openConsult } = useStore()
