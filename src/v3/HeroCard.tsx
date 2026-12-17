@@ -114,7 +114,8 @@ export function HeroCard() {
   const { scrollYProgress: s } = useScroll({ target: sec, offset: ['start start', 'end start'] })
   const still = reduce ? 0 : 1
   const wordSY = useTransform(s, [0, 1], ['0%', `${-34 * still}%`])
-  const wordSpread = useTransform(s, [0, 1], [0, 0.06 * still]) // the letters open out as she comes forward
+  // the name opens out as she comes forward (a transform, so the text never re-lays out while scrolling)
+  const wordSpread = useTransform(s, [0, 1], [1, 1 + 0.06 * still])
   const herSY = useTransform(s, [0, 1], ['0%', `${10 * still}%`])
   const herScale = useTransform(s, [0, 1], [1, 1 + 0.05 * still])
   const cardSY = useTransform(s, [0, 1], ['0%', `${-60 * still}%`])
@@ -137,14 +138,14 @@ export function HeroCard() {
     <section ref={sec} className="hz" id="top" aria-labelledby="hx-title" style={{ ['--cycle' as string]: `${CYCLE}ms` }}>
       {/* the name, set huge across the page behind her */}
       <motion.div className="hz-word" aria-hidden style={{ x: wordX, y: wordY }}>
-        <motion.div className="hz-word-in" style={{ y: wordSY, ['--spread' as string]: wordSpread }}>
+        <motion.div className="hz-word-in" style={{ y: wordSY, scaleX: wordSpread }}>
           {WORD.map((ch, i) => [
             // phones set the name on two lines: skin / order
             i === 4 && <i className="hz-br" key="br" />,
             <span className="hz-ch" key={i}>
               <motion.span
-                initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(14px)' }}
-                animate={intro ? { y: '62%', opacity: 0, filter: 'blur(14px)' } : { y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(8px)' }}
+                animate={intro ? { y: '62%', opacity: 0, filter: 'blur(8px)' } : { y: '0%', opacity: 1, filter: 'blur(0px)' }}
                 transition={{ delay: (INTRO ? 0.05 : 0.15) + Math.abs(i - 4) * 0.06, duration: 1.4, ease: EASE }}
               >
                 {ch}
