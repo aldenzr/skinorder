@@ -1295,12 +1295,13 @@
   position: absolute;
   left: 50%;
   bottom: -3%;
-  width: 74%;
-  height: 7%;
-  margin-left: -37%;
+  width: 92%;
+  height: 9%;
+  margin-left: -46%;
   border-radius: 50%;
-  /* a soft, light contact shadow: enough to seat the bottle on her palm, never a dark band */
-  background: radial-gradient(closest-side, rgba(110, 66, 46, 0.26), rgba(110, 66, 46, 0.1) 55%, rgba(110, 66, 46, 0));
+  /* a whisper of contact: just enough to seat the bottle on her palm, feathered out so it never reads as a mark */
+  background: radial-gradient(closest-side, rgba(120, 76, 56, 0.12), rgba(120, 76, 56, 0.045) 55%, rgba(120, 76, 56, 0));
+  filter: blur(3px);
   animation: hx-contact 3.6s ease-in-out infinite alternate;
   will-change: transform, opacity;
   pointer-events: none;
@@ -1311,8 +1312,8 @@
     opacity: 1;
   }
   to {
-    transform: scale(0.8, 0.72);
-    opacity: 0.6;
+    transform: scale(0.9, 0.84);
+    opacity: 0.7;
   }
 }
 @keyframes hc-bob {
@@ -1330,7 +1331,7 @@
   height: 100%;
   object-fit: contain;
   object-position: 50% 100%;
-  filter: drop-shadow(0 14px 18px rgba(110, 70, 50, 0.11));
+  filter: drop-shadow(0 12px 24px rgba(110, 70, 50, 0.06));
 }
 
 /* a soft reflection glides across the bottle every few seconds */
