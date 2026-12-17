@@ -24,14 +24,14 @@ const SLOT: Record<StepId, number> = { cleanse: 104, treat: 137, hydrate: 223, p
 const SLOT_M: Record<StepId, number> = { cleanse: 96, treat: 122, hydrate: 238, protect: 264 }
 const STOP: Record<ConcernId, number> = { breakouts: 49, dullness: 15, dryness: -15, redness: -49 }
 const HEIGHT: Record<string, number> = {
-  'krave-matcha': 190,
-  'pc-bha': 214,
-  'pc-c15': 150,
-  'byoma-serum': 150,
-  'drjart-cicapair': 158,
-  'byoma-gel': 168,
-  'drjart-ceramidin': 160,
-  'sg-unseen': 160,
+  'so-cleanser': 190,
+  'so-exfoliant': 214,
+  'so-brightening': 150,
+  'so-hydrating': 150,
+  'so-soothing': 158,
+  'so-gel-cream': 168,
+  'so-cream': 160,
+  'so-sunscreen': 160,
 }
 
 interface Geo {
@@ -217,7 +217,7 @@ export function Hero3() {
                   . {sum.count} products, {money(sum.total)}.
                 </>
               ) : (
-                "Tell us what's bothering your skin. We'll build your morning and night routine from the brands we trust, step by step."
+                "Tell us what's bothering your skin. We'll build your morning and night routine from our own line, step by step."
               )}
             </motion.p>
           </AnimatePresence>

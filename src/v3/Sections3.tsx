@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { CONCERNS, PRODUCTS, STEPS, brandById, money, stepById, type Product, type StepId } from '../data/catalog'
 import { QuickView, type FlyFrom } from '../sections/Shop'
-import { Img } from '../lib/Img'
+import { Img, isSquat } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
 import { createPortal } from 'react-dom'
@@ -42,13 +42,13 @@ export const TINT: Record<StepId, string> = {
 
 /* ── Nº 03 · How it works ───── */
 const ROWS: Record<StepId, { tag: string; p: Product }[]> = {
-  cleanse: [{ tag: 'Morning and night', p: PRODUCTS.find((p) => p.id === 'krave-matcha')! }],
+  cleanse: [{ tag: 'Morning and night', p: PRODUCTS.find((p) => p.id === 'so-cleanser')! }],
   treat: CONCERNS.map((c) => ({ tag: 'For ' + c.name.toLowerCase(), p: PRODUCTS.find((p) => p.step === 'treat' && p.concern === c.id)! })),
   hydrate: [
-    { tag: 'Morning', p: PRODUCTS.find((p) => p.id === 'byoma-gel')! },
-    { tag: 'Night', p: PRODUCTS.find((p) => p.id === 'drjart-ceramidin')! },
+    { tag: 'Morning', p: PRODUCTS.find((p) => p.id === 'so-gel-cream')! },
+    { tag: 'Night', p: PRODUCTS.find((p) => p.id === 'so-cream')! },
   ],
-  protect: [{ tag: 'Every morning', p: PRODUCTS.find((p) => p.id === 'sg-unseen')! }],
+  protect: [{ tag: 'Every morning', p: PRODUCTS.find((p) => p.id === 'so-sunscreen')! }],
 }
 
 export function Order() {
@@ -150,7 +150,7 @@ export function Order() {
                           >
                             <span className="ow-tag">{r.tag}</span>
                             <span className="ow-prod">
-                              {brandById(r.p.brand).name} {r.p.short}
+                              {r.p.short}
                             </span>
                             <span className="ow-price">{money(r.p.price)}</span>
                             <button
@@ -179,7 +179,7 @@ export function Order() {
         <div className="ow-visual" aria-hidden>
           {STEPS.map((x, n) => (
             <div key={x.id} className={'ow-layer' + (n === i ? ' is-on' : n === prev ? ' is-was' : '')} style={{ background: TINT[x.id] }}>
-              <div className="ow-float">
+              <div className={'ow-float' + (isSquat(heroOf(x.id).img) ? ' is-squat' : '')}>
                 <Img k={heroOf(x.id).img} sizes="(max-width: 860px) 70vw, 400px" alt="" />
               </div>
             </div>
@@ -194,18 +194,18 @@ export function Order() {
 /* ── Nº 05 · The shelf ───── */
 /** What comes out of each bottle when it's held and tipped. */
 export const LIQUID: Record<string, string> = {
-  'krave-matcha': '#bfe0a2',
-  'pc-bha': '#f3f8ff',
-  'pc-c15': '#f3bd5c',
-  'byoma-serum': '#d6e6ff',
-  'drjart-cicapair': '#cfe8c4',
-  'byoma-gel': '#ffe2ee',
-  'drjart-ceramidin': '#fffaf1',
-  'sg-unseen': '#f1f6ff',
+  'so-cleanser': '#cfe6d6',
+  'so-exfoliant': '#f3f8ff',
+  'so-brightening': '#f0d9a0',
+  'so-hydrating': '#d6e6ff',
+  'so-soothing': '#e3ddf0',
+  'so-gel-cream': '#e4f3f2',
+  'so-cream': '#fffaf1',
+  'so-sunscreen': '#fff3ea',
 }
 
 /** Tubes that stand on their cap: they squeeze out of the bottom instead of tipping over. */
-const CAP_DOWN = new Set(['krave-matcha', 'sg-unseen'])
+const CAP_DOWN = new Set(['so-cleanser', 'so-sunscreen'])
 
 /** Press and hold a shelf bottle: it tips over and drips into a little pool; a quick click still opens it. */
 function usePour(still: boolean) {
@@ -566,7 +566,7 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
 const REVIEWS = [
   { quote: 'Four steps I can do half asleep.', name: 'Mira K.', concern: 'Breakouts' },
   { quote: "I finally threw out six bottles I didn't need.", name: 'Jonah L.', concern: 'Dryness' },
-  { quote: "Three brands I'd never heard of, and they work together.", name: 'Ana P.', concern: 'Redness' },
+  { quote: 'Every bottle tells me which step it is.', name: 'Ana P.', concern: 'Redness' },
 ]
 export function Reviews3() {
   const [i, setI] = useState(0)
@@ -677,7 +677,7 @@ export function Footer3() {
         <a href="#counter">About</a>
         <a href="#routine">Routines</a>
         <a href="#shelf">Shop by step</a>
-        <a href="#brands">Brands</a>
+        <a href="#line">The line</a>
         <a href="#refills">Refills</a>
       </nav>
       <details className="of-credits">

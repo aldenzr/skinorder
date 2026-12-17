@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react'
-import { BRANDS, CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernId, type Daypart } from '../data/catalog'
+import { CONCERNS, PRODUCTS, STEPS, buildRoutine, money, routineSummary, type ConcernId, type Daypart, type StepId } from '../data/catalog'
 import { ConcernPicker } from '../components/ConcernPicker'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
@@ -136,7 +136,7 @@ function Day({ part, concern }: { part: Daypart; concern: ConcernId }) {
                 <span className="ry-step">{s.step.name}</span>
                 <span className="ry-prod">
                   <Swap k={p.id} d={0.2}>
-                    {brandById(p.brand).name} <b>{p.short}</b>
+                    Skinorder <b>{p.short}</b>
                   </Swap>
                 </span>
               </motion.span>
@@ -293,31 +293,36 @@ export function YourRoutine() {
   )
 }
 
-/* ── 05 · Shop by brand ───── */
+/* ── 05 · The line, by step (was "shop by brand": Skinorder is now one own line) ───── */
 export function BrandRows() {
   const { setShop } = useStore()
-  const shopBrand = (id: (typeof BRANDS)[number]['id']) => {
-    setShop({ step: 'all', brand: id })
+  const shopStep = (id: StepId) => {
+    setShop({ step: id, brand: 'all' })
     document.getElementById('shelf')?.scrollIntoView({ behavior: 'smooth' })
   }
   return (
-    <div className="ob" id="brands">
-      <h3 className="o-fine ob-k">Shop by brand</h3>
+    <div className="ob" id="line">
+      <h3 className="o-fine ob-k">The line, by step</h3>
       <ul className="ob-list">
-        {BRANDS.map((b, n) => (
-          <motion.li
-            key={b.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.8, delay: n * 0.06, ease: EASE }}
-          >
-            <button className="o-pill o-pill-line os-brand" onClick={() => shopBrand(b.id)}>
-              {b.name}
-            </button>
-            <p className="ob-line">{b.line}</p>
-          </motion.li>
-        ))}
+        {STEPS.map((st, n) => {
+          const count = PRODUCTS.filter((p) => p.step === st.id).length
+          return (
+            <motion.li
+              key={st.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.8, delay: n * 0.06, ease: EASE }}
+            >
+              <button className="o-pill o-pill-line os-brand" onClick={() => shopStep(st.id)}>
+                {String(st.n).padStart(2, '0')} {st.name}
+              </button>
+              <p className="ob-line">
+                {st.line} {count} {count === 1 ? 'product' : 'products'}.
+              </p>
+            </motion.li>
+          )
+        })}
       </ul>
     </div>
   )

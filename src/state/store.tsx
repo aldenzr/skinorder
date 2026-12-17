@@ -1,6 +1,6 @@
 import { flyToBag } from '../lib/flyToBag'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { type BrandId, type ConcernId, type Fit, type Plan, type StepId, productById, routineSummary, round2 } from '../data/catalog'
+import { PRODUCTS, type BrandId, type ConcernId, type Fit, type Plan, type StepId, productById, routineSummary, round2 } from '../data/catalog'
 
 export type CartLine =
   | { key: string; kind: 'product'; productId: string; qty: number }
@@ -65,10 +65,38 @@ export function linePrice(l: CartLine) {
   return l.kind === 'product' ? productById(l.productId).price : routineSummary(l.concern, l.plan, l.fit).box
 }
 
+/** Product ids from before the Skinorder line, mapped to the product that now fills the same step. */
+const RENAMED: Record<string, string> = {
+  'krave-matcha': 'so-cleanser',
+  'pc-bha': 'so-exfoliant',
+  'pc-c15': 'so-brightening',
+  'byoma-serum': 'so-hydrating',
+  'drjart-cicapair': 'so-soothing',
+  'byoma-gel': 'so-gel-cream',
+  'drjart-ceramidin': 'so-cream',
+  'sg-unseen': 'so-sunscreen',
+}
+
+/** Keeps a bag saved under the old catalogue: old ids move to their new product (quantities merge if
+ *  both were in the bag); only ids with no match at all are dropped, so productById never throws. */
+export function migrate(lines: CartLine[]): CartLine[] {
+  const out: CartLine[] = []
+  for (const l of lines) {
+    if (l.kind !== 'product') { out.push(l); continue }
+    const id = RENAMED[l.productId] ?? l.productId
+    if (!PRODUCTS.some((p) => p.id === id)) continue
+    const key = 'p:' + id
+    const hit = out.find((o) => o.key === key)
+    if (hit) hit.qty += l.qty
+    else out.push({ ...l, key, productId: id })
+  }
+  return out
+}
+
 function load(): CartLine[] {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? (JSON.parse(raw) as CartLine[]) : []
+    return raw ? migrate(JSON.parse(raw) as CartLine[]) : []
   } catch {
     return []
   }

@@ -22,14 +22,14 @@ const NOTE: Record<ConcernId, string> = {
 const R = 128 // radius products stand on (px, world units)
 const SLOT: Record<StepId, number> = { cleanse: 0, treat: 90, hydrate: 180, protect: 270 }
 const HEIGHT: Record<string, number> = {
-  'krave-matcha': 190,
-  'pc-bha': 214,
-  'pc-c15': 150,
-  'byoma-serum': 150,
-  'drjart-cicapair': 158,
-  'byoma-gel': 168,
-  'drjart-ceramidin': 160,
-  'sg-unseen': 160,
+  'so-cleanser': 190,
+  'so-exfoliant': 214,
+  'so-brightening': 150,
+  'so-hydrating': 150,
+  'so-soothing': 158,
+  'so-gel-cream': 168,
+  'so-cream': 160,
+  'so-sunscreen': 160,
 }
 const TILT = 18 // camera looks down on the table by this much
 const FRONT = -SLOT.treat

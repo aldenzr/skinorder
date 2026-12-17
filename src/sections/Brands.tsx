@@ -8,13 +8,9 @@ import { Arrow } from '../components/icons'
 import { useStore } from '../state/store'
 import './Brands.css'
 
-/** Why each brand is on our shelf: one plain line per brand, no claims beyond their own positioning. */
+/** One plain line per brand on the shelf. The shelf is now our own line only. */
 const ROLE: Record<string, string> = {
-  krave: 'Our one cleanser, for every routine.',
-  paulas: 'Two treatments: one for breakouts, one for dullness.',
-  byoma: 'A hydrating serum and the morning gel cream.',
-  drjart: 'A soothing serum for redness and the night cream.',
-  supergoop: 'The last step of every morning.',
+  skinorder: 'Eight products, one clear job each.',
 }
 
 /** 05 · Five brands: tabbed, one brand at a time. */

@@ -30,7 +30,6 @@ const OUT = 0.4
 const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
 const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
-// one product from each of the five brands
 
 // each concern has its own light in the card's window
 const TINT: Record<ConcernId, string> = {
@@ -77,7 +76,6 @@ export function HeroCard() {
   const treat = routine.find((s) => s.step.id === 'treat')!.product!
   const steps = routine.filter((st) => st.product)
   const sum = routineSummary(show, 'am')
-  const brands = [...new Set(routine.filter((s) => s.product).map((s) => brandById(s.product!.brand).name))]
   const pickedName = picked ? CONCERNS.find((c) => c.id === picked)!.name : null
 
   // no pick yet: her hand shows each concern's answer in turn; the line under the button is the clock
@@ -250,7 +248,7 @@ export function HeroCard() {
                   <span className="hz-card-k">Morning · for {name.toLowerCase()}</span>
                   <span className="hz-card-n">Your {name.toLowerCase()} routine</span>
                   <span className="hz-card-p">
-                    {steps.length} steps<span className="hz-card-b"> · {sum.brands} brands</span> · {money(sum.total)}
+                    {steps.length} steps · {money(sum.total)}
                   </span>
                 </motion.div>
               </AnimatePresence>
@@ -287,8 +285,8 @@ export function HeroCard() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.p key={picked ?? 'none'} {...swap}>
               {picked
-                ? `Your ${pickedName!.toLowerCase()} morning, from ${brands.join(', ')}.`
-                : 'Tell us your skin concerns. We match the right products from brands we trust and set them out in the order you apply them.'}
+                ? `Your ${pickedName!.toLowerCase()} morning, in ${steps.length} steps from our own line.`
+                : 'Tell us your skin concerns. We match the right Skinorder products and set them out in the order you apply them.'}
             </motion.p>
           </AnimatePresence>
         </motion.div>

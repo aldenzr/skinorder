@@ -10,7 +10,7 @@ import { LIQUID, Say } from './Sections3'
    opacity only, so it stays on the compositor. */
 
 const CARDS: { title: string; depth: number }[] = [
-  { title: "The brands' own prices", depth: 1 },
+  { title: 'Our own line, start to finish', depth: 1 },
   { title: 'One job per step', depth: 1.7 },
   { title: 'Sent in the order you use it', depth: 1.3 },
   { title: 'Advice, not diagnosis', depth: 2 },
@@ -78,12 +78,12 @@ export function OurPromise() {
 
         <motion.div className="op-float op-float-1" style={{ y: f1y, rotate: f1r }} aria-hidden>
           <span className="op-bob">
-            <PourBottle k="p/pc-c15" liquid={LIQUID['pc-c15']} tip={150} still={still} onDrip={drip} />
+            <PourBottle k="p/so-brightening" liquid={LIQUID['so-brightening']} tip={150} still={still} onDrip={drip} />
           </span>
         </motion.div>
         <motion.div className="op-float op-float-2" style={{ y: f2y, rotate: f2r }} aria-hidden>
           <span className="op-bob op-bob-2">
-            <PourBottle k="p/byoma-serum" liquid={LIQUID['byoma-serum']} tip={-160} still={still} onDrip={drip} />
+            <PourBottle k="p/so-hydrating" liquid={LIQUID['so-hydrating']} tip={-160} still={still} onDrip={drip} />
           </span>
         </motion.div>
 

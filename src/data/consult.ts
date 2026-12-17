@@ -143,7 +143,7 @@ export function whyFor(p: Product, a: Required<Answers>, part: Daypart): string 
       if (a.reacts === 'often' || a.feel === 'flushed') return 'A gentle, low-fuss start for skin that reacts easily.'
       return 'A gentle start that leaves skin ready for the next step.'
     case 'treat':
-      // the brand's own positioning, matched to the focus you picked (no new claims)
+      // what the product is, matched to the focus you picked (no new claims)
       return `You picked ${label('concern', a.concern).toLowerCase()}. ${p.forLine}: ${p.quote.charAt(0).toLowerCase() + p.quote.slice(1)}.`
     case 'hydrate':
       if (part === 'am') {

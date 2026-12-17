@@ -615,6 +615,10 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+/* jars sit at about half a bottle's height, low in the frame like the rest */
+.qy-o.is-squat .qy-o-body {
+  inset: 36% 0 18%;
+}
 .qy-o-depth {
   filter: brightness(0.7) saturate(0.9);
 }

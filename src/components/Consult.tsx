@@ -367,7 +367,7 @@ function Building({ answers }: { answers: Required<Answers> }) {
             <span className="cs-stack-n">{s.step.n}</span>
             <span className="cs-stack-name">{s.step.name}</span>
             <motion.span className="cs-stack-prod" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.22 }}>
-              {s.product ? brandById(s.product.brand).name : 'Rests tonight'}
+              {s.product ? s.product.short : 'Rests tonight'}
             </motion.span>
           </motion.div>
         ))}
@@ -488,7 +488,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
       <motion.div className="cs-sum" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.7, duration: 0.7, ease: EASE }}>
         <div className="cs-sum-text">
           <p>
-            {sum.count} products from {sum.brands} brands · <s><Count to={sum.total} /></s>
+            {sum.count} Skinorder products · <s><Count to={sum.total} /></s>
           </p>
           <p>
             Skinorder routine box <b><Count to={sum.box} delay={1.1} /></b> <span className="muted">(demo, 10% off)</span>

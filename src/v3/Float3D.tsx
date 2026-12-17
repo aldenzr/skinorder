@@ -137,7 +137,7 @@ export function Float3D({ keys, index, onPick }: { keys: string[]; index: number
       {keys.map((k, n) => {
         const u = src(k)
         return (
-          <div key={k} ref={(el) => void (items.current[n] = el)} className="qy-o" onClick={() => onPick(n)}>
+          <div key={k} ref={(el) => void (items.current[n] = el)} className={'qy-o' + (MAN[k].w / MAN[k].h > 0.8 ? ' is-squat' : '')} onClick={() => onPick(n)}>
             <div className="qy-o-body">
               {Array.from({ length: LAYERS }, (_, l) => (
                 <img key={l} className="qy-o-depth" src={u} alt="" decoding="async" style={{ transform: `translateZ(${-(l + 1) * 1.7}px)` }} />

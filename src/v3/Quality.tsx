@@ -11,7 +11,7 @@ import { Float3D } from './Float3D'
    the product rising out of its texture, four notes on leader lines round it,
    a dot index at the left edge, the product name and actions in the bottom
    corners. The ring is the auto-advance timer. All copy comes from the catalogue
-   (brand wording only, no invented claims). */
+   (plain descriptions, no invented claims). */
 
 const CYCLE = 6 // seconds per product
 const KEYS = PRODUCTS.map((x) => x.img)
@@ -78,7 +78,7 @@ export function Quality() {
   })
 
   const NOTES = [
-    { pos: 'tl', k: 'What it does', v: `“${p.quote}”` },
+    { pos: 'tl', k: 'What it is', v: p.quote },
     { pos: 'tr', k: 'Best for', v: p.forLine },
     { pos: 'bl', k: 'Texture · Size', v: `${TEXTURE_NAME[p.texture]} · ${p.size}` },
   ]

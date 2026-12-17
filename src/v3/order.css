@@ -190,6 +190,10 @@
   transform: translateY(40px) scale(0.94);
   transition: opacity 0.5s var(--ease) 0s, transform 0s 1.3s;
 }
+/* jars: same ground line as the bottles, about half their height */
+.ow-float.is-squat {
+  inset: 44% 22% 20%;
+}
 .ow-layer.is-on .ow-float {
   opacity: 1;
   transform: none;

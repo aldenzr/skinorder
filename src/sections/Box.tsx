@@ -78,7 +78,7 @@ export function Box({ n = "09" }: { n?: string }) {
             <div className="bx-price" aria-live="polite">
               <div>
                 <p>
-                  {sum.count} products · {sum.brands} brands
+                  {sum.count} products, in order of use
                 </p>
                 <p className="muted">
                   Bought separately <s>{money(sum.total)}</s>
@@ -105,13 +105,13 @@ export function Box({ n = "09" }: { n?: string }) {
               </div>
               {lean && (
                 <p className="bx-note">
-                  {cadence ? <>Next box around {shipDate(cadence)}. Swap a brand or skip a step anytime.</> : <>One box, no refills. Add them later anytime.</>}
+                  {cadence ? <>Next box around {shipDate(cadence)}. Swap a product or skip a step anytime.</> : <>One box, no refills. Add them later anytime.</>}
                 </p>
               )}
               {!lean && <p className="bx-note">
                 {cadence ? (
                   <>
-                    Next box ships around <b>{shipDate(cadence)}</b>. 10% off every refill. Swap a brand or skip a step anytime (demo).
+                    Next box ships around <b>{shipDate(cadence)}</b>. 10% off every refill. Swap a product or skip a step anytime (demo).
                   </>
                 ) : (
                   <>One box, no refills. You can always add them later (demo).</>

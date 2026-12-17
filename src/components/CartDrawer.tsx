@@ -127,7 +127,7 @@ export function CartDrawer() {
                     <span>Subtotal</span>
                     <span>{money(subtotal)}</span>
                   </div>
-                  <p className="muted cart-note">Prices are the brands' own list prices. Routine box pricing is a demo concept.</p>
+                  <p className="muted cart-note">Skinorder is a demo concept: prices and the routine box are for illustration.</p>
                   <button className="btn cart-checkout" onClick={checkout}>
                     Checkout (demo){' '}
                     <span className="btn-dot">
@@ -180,7 +180,7 @@ function Line({ l, setQty, remove }: { l: CartLine; setQty: (k: string, q: numbe
           {name} routine, {PLAN_LABEL[l.plan ?? 'both']}
         </p>
         <p className="muted line-meta">
-          {s.count} products · {s.brands} brands · <s>{money(s.total)}</s>
+          {s.count} products · <s>{money(s.total)}</s>
         </p>
         {(l.fit || l.weeks) && (
           <p className="muted line-meta">

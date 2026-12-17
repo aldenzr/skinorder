@@ -3,8 +3,12 @@ import manifest from '../data/images.json'
 type Entry = { w: number; h: number; widths: number[] }
 const M = manifest as Record<string, Entry>
 
+/** A squat cut-out (the jars): about as wide as it is tall. In a frame sized for the tall bottles,
+ *  object-fit: contain would blow it up to full width, so the big stages draw it smaller. */
+export const isSquat = (k: string) => !!M[k] && M[k].w / M[k].h > 0.8
+
 interface Props extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src' | 'srcSet'> {
-  /** key in images.json, e.g. "p/pc-bha" or "s/hero-a2" */
+  /** key in images.json, e.g. "p/so-exfoliant" or "s/hero-a2" */
   k: string
   /** CSS sizes attribute; drives which derivative the browser picks */
   sizes: string

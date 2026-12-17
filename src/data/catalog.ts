@@ -1,12 +1,13 @@
 /**
- * Single source of truth for brands, products, prices and routines.
- * Product names, sizes and prices verified on official US brand sites on 2026-12-15.
- * Positioning lines paraphrase / quote the brand's own wording only. No invented claims.
+ * Single source of truth for the Skinorder line, prices and routines.
+ * Skinorder is a fictional private-label brand (portfolio project): eight products, one per job.
+ * Prices and sizes carried over from the earlier catalogue; descriptions say what each product is,
+ * with no ingredient, SPF or results claims.
  */
 
 export type StepId = 'cleanse' | 'treat' | 'hydrate' | 'protect'
 export type ConcernId = 'breakouts' | 'dullness' | 'dryness' | 'redness'
-export type BrandId = 'krave' | 'paulas' | 'byoma' | 'drjart' | 'supergoop'
+export type BrandId = 'skinorder'
 
 export interface Step {
   id: StepId
@@ -31,11 +32,7 @@ export interface Brand {
 }
 
 export const BRANDS: Brand[] = [
-  { id: 'krave', name: 'KraveBeauty', line: 'A small line built around slower, simpler skincare.', site: 'https://kravebeauty.com' },
-  { id: 'paulas', name: "Paula's Choice", line: 'Research-led treatments, each with one clear job.', site: 'https://www.paulaschoice.com' },
-  { id: 'byoma', name: 'BYOMA', line: 'Barrier-focused basics built on a tri-ceramide complex.', site: 'https://byoma.com' },
-  { id: 'drjart', name: 'Dr.Jart+', line: 'Korean skincare focused on the skin barrier.', site: 'https://www.drjart.com' },
-  { id: 'supergoop', name: 'Supergoop!', line: 'A sunscreen brand built around everyday SPF.', site: 'https://supergoop.com' },
+  { id: 'skinorder', name: 'Skinorder', line: 'Our own line: eight products, one clear job each.', site: '' },
 ]
 
 export interface Product {
@@ -59,52 +56,52 @@ export interface Product {
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'krave-matcha',
-    brand: 'krave',
-    name: 'Matcha Hemp Hydrating Cleanser',
-    short: 'Matcha Hemp Cleanser',
+    id: 'so-cleanser',
+    brand: 'skinorder',
+    name: 'Gel Cleanser',
+    short: 'Gel Cleanser',
     size: '120 mL',
     price: 16,
     step: 'cleanse',
     forLine: 'For every routine, morning and night',
-    quote: 'Gentle, non-stripping cleanser',
+    quote: 'A gentle gel cleanser for every routine',
     texture: 'gel',
-    img: 'p/krave-cleanser',
-    url: 'https://kravebeauty.com/products/matcha-hemp-hydrating-cleanser',
+    img: 'p/so-cleanser',
+    url: '#shelf',
   },
   {
-    id: 'pc-bha',
-    brand: 'paulas',
-    name: 'Skin Perfecting 2% BHA Liquid Exfoliant',
-    short: '2% BHA Liquid Exfoliant',
+    id: 'so-exfoliant',
+    brand: 'skinorder',
+    name: 'Liquid Exfoliant',
+    short: 'Liquid Exfoliant',
     size: '118 mL',
     price: 37,
     step: 'treat',
     concern: 'breakouts',
     forLine: 'For breakout-prone skin',
-    quote: 'Unclogs pores and controls oil',
+    quote: 'A leave-on liquid exfoliant',
     texture: 'liquid',
-    img: 'p/pc-bha',
-    url: 'https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201.html',
+    img: 'p/so-exfoliant',
+    url: '#shelf',
   },
   {
-    id: 'pc-c15',
-    brand: 'paulas',
-    name: 'C15 Brightening Super Booster',
-    short: 'C15 Super Booster',
+    id: 'so-brightening',
+    brand: 'skinorder',
+    name: 'Brightening Serum',
+    short: 'Brightening Serum',
     size: '20 mL',
     price: 59,
     step: 'treat',
     concern: 'dullness',
     forLine: 'For dull skin',
-    quote: 'Instantly and visibly brightens skin',
+    quote: 'A concentrated brightening serum',
     texture: 'serum',
-    img: 'p/pc-c15',
-    url: 'https://www.paulaschoice.com/c15-brightening-super-booster/808.html',
+    img: 'p/so-brightening',
+    url: '#shelf',
   },
   {
-    id: 'byoma-serum',
-    brand: 'byoma',
+    id: 'so-hydrating',
+    brand: 'skinorder',
     name: 'Hydrating Serum',
     short: 'Hydrating Serum',
     size: '40 mL',
@@ -112,69 +109,69 @@ export const PRODUCTS: Product[] = [
     step: 'treat',
     concern: 'dryness',
     forLine: 'For dry skin',
-    quote: 'Ultra-lightweight, moisture-boosting serum',
+    quote: 'A lightweight hydrating serum',
     texture: 'serum',
-    img: 'p/byoma-serum',
-    url: 'https://byoma.com/products/hydrating-serum-copy',
+    img: 'p/so-hydrating',
+    url: '#shelf',
   },
   {
-    id: 'drjart-cicapair',
-    brand: 'drjart',
-    name: 'Cicapair™ Intensive Soothing Repair Serum',
-    short: 'Cicapair™ Serum',
+    id: 'so-soothing',
+    brand: 'skinorder',
+    name: 'Soothing Serum',
+    short: 'Soothing Serum',
     size: '30 mL',
     price: 54,
     step: 'treat',
     concern: 'redness',
     forLine: 'For visible redness',
-    quote: 'Suitable for sensitive skin',
+    quote: 'A soothing serum for skin that reacts easily',
     texture: 'serum',
-    img: 'p/drjart-cicapair',
-    url: 'https://www.drjart.com/product/55587/122402/serums-eye-creams/cicapairtm-sensitive-skin-korean-face-serum-for-redness-and-barrier-repair',
+    img: 'p/so-soothing',
+    url: '#shelf',
   },
   {
-    id: 'byoma-gel',
-    brand: 'byoma',
-    name: 'Moisturising Gel Cream',
-    short: 'Moisturising Gel Cream',
+    id: 'so-gel-cream',
+    brand: 'skinorder',
+    name: 'Gel Cream',
+    short: 'Gel Cream',
     size: '50 mL',
     price: 14.99,
     step: 'hydrate',
     slot: 'am',
     forLine: 'Lighter, for the morning',
-    quote: 'Lightweight daily moisturiser',
+    quote: 'A light gel moisturiser',
     texture: 'gel',
-    img: 'p/byoma-gel',
-    url: 'https://byoma.com/products/moisturizing-gel-cream',
+    img: 'p/so-gel-cream',
+    url: '#shelf',
   },
   {
-    id: 'drjart-ceramidin',
-    brand: 'drjart',
-    name: 'Ceramidin™ Skin Barrier Moisturizing Cream',
-    short: 'Ceramidin™ Cream',
+    id: 'so-cream',
+    brand: 'skinorder',
+    name: 'Moisturising Cream',
+    short: 'Moisturising Cream',
     size: '50 mL',
     price: 52,
     step: 'hydrate',
     slot: 'pm',
     forLine: 'Richer, for the night',
-    quote: 'Fast-absorbing, cushiony moisturizing cream',
+    quote: 'A richer cream to close the day',
     texture: 'cream',
-    img: 'p/drjart-ceramidin',
-    url: 'https://www.drjart.com/product/28258/111504/moisturizers/ceramidintm-skin-barrier-korean-moisturizing-face-cream',
+    img: 'p/so-cream',
+    url: '#shelf',
   },
   {
-    id: 'sg-unseen',
-    brand: 'supergoop',
-    name: 'Unseen Sunscreen SPF 50',
-    short: 'Unseen Sunscreen SPF 50',
+    id: 'so-sunscreen',
+    brand: 'skinorder',
+    name: 'Daily Sunscreen',
+    short: 'Daily Sunscreen',
     size: '50 mL',
     price: 38,
     step: 'protect',
     forLine: 'Every morning, last step',
-    quote: 'Weightless, scentless sunscreen',
+    quote: 'A light daily sunscreen',
     texture: 'lotion',
-    img: 'p/supergoop-unseen',
-    url: 'https://supergoop.com/products/unseen-sunscreen-spf-50',
+    img: 'p/so-sunscreen',
+    url: '#shelf',
   },
 ]
 
@@ -218,10 +215,10 @@ export function buildRoutine(concern: ConcernId, part: Daypart, fit?: Fit): Rout
   const slot: Daypart = fit === 'rich' ? 'pm' : fit === 'light' ? 'am' : part
   const hydrate = PRODUCTS.find((p) => p.step === 'hydrate' && p.slot === slot)!
   return [
-    { step: stepById('cleanse'), product: productById('krave-matcha') },
+    { step: stepById('cleanse'), product: productById('so-cleanser') },
     { step: stepById('treat'), product: treat },
     { step: stepById('hydrate'), product: hydrate },
-    { step: stepById('protect'), product: part === 'am' ? productById('sg-unseen') : null },
+    { step: stepById('protect'), product: part === 'am' ? productById('so-sunscreen') : null },
   ]
 }
 

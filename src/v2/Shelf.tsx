@@ -9,12 +9,12 @@ import { QuickView } from '../sections/Shop'
 /* The set, in a 1100 × 640 unit space. Light comes from the upper left (as on the wall), shadows fall right. */
 type Plinth = { x: number; w: number; h: number; base: number; kind: 'block' | 'cyl'; row: 0 | 1; items: { id: string; h: number; dx: number }[] }
 const SET: Plinth[] = [
-  { x: 462, w: 150, h: 210, base: 548, kind: 'block', row: 0, items: [{ id: 'pc-bha', h: 196, dx: 0 }] },
-  { x: 640, w: 236, h: 118, base: 548, kind: 'block', row: 0, items: [{ id: 'pc-c15', h: 138, dx: -52 }, { id: 'drjart-cicapair', h: 152, dx: 50 }] },
-  { x: 900, w: 150, h: 172, base: 548, kind: 'block', row: 0, items: [{ id: 'drjart-ceramidin', h: 164, dx: 0 }] },
-  { x: 300, w: 160, h: 64, base: 612, kind: 'cyl', row: 1, items: [{ id: 'krave-matcha', h: 192, dx: 0 }] },
-  { x: 560, w: 250, h: 40, base: 612, kind: 'cyl', row: 1, items: [{ id: 'byoma-serum', h: 124, dx: -56 }, { id: 'byoma-gel', h: 166, dx: 52 }] },
-  { x: 846, w: 140, h: 96, base: 612, kind: 'cyl', row: 1, items: [{ id: 'sg-unseen', h: 150, dx: 0 }] },
+  { x: 462, w: 150, h: 210, base: 548, kind: 'block', row: 0, items: [{ id: 'so-exfoliant', h: 196, dx: 0 }] },
+  { x: 640, w: 236, h: 118, base: 548, kind: 'block', row: 0, items: [{ id: 'so-brightening', h: 138, dx: -52 }, { id: 'so-soothing', h: 152, dx: 50 }] },
+  { x: 900, w: 150, h: 172, base: 548, kind: 'block', row: 0, items: [{ id: 'so-cream', h: 164, dx: 0 }] },
+  { x: 300, w: 160, h: 64, base: 612, kind: 'cyl', row: 1, items: [{ id: 'so-cleanser', h: 192, dx: 0 }] },
+  { x: 560, w: 250, h: 40, base: 612, kind: 'cyl', row: 1, items: [{ id: 'so-hydrating', h: 124, dx: -56 }, { id: 'so-gel-cream', h: 166, dx: 52 }] },
+  { x: 846, w: 140, h: 96, base: 612, kind: 'cyl', row: 1, items: [{ id: 'so-sunscreen', h: 150, dx: 0 }] },
 ]
 const U = (n: number) => `calc(${n} * var(--u))`
 
