@@ -228,39 +228,6 @@
   font-size: 14px;
   color: #6c5d55;
 }
-.hz-brands {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-}
-.hz-faces {
-  display: flex;
-}
-.hz-faces i {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-left: -9px;
-  border-radius: 50%;
-  background: #fbf5f1;
-  box-shadow: 0 0 0 2px #f3e7df;
-  overflow: hidden;
-}
-.hz-faces i:first-child {
-  margin-left: 0;
-}
-.hz-faces picture,
-.hz-faces img {
-  display: block;
-  height: 30px;
-  width: auto;
-}
-.hz-brands-n {
-  font-size: 13px;
-  color: var(--hz-mute);
-}
 .hz-h1 {
   margin: 22px 0 0;
   font-size: 19px;

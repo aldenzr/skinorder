@@ -31,7 +31,6 @@ const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
 const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
 const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
 // one product from each of the five brands
-const FACES = ['p/krave-cleanser', 'p/byoma-serum', 'p/drjart-cicapair', 'p/supergoop-unseen', 'p/pc-bha']
 
 // each concern has its own light in the card's window
 const TINT: Record<ConcernId, string> = {
@@ -269,7 +268,7 @@ export function HeroCard() {
         </motion.div>
       </motion.div>
 
-      {/* bottom left: the routine in one figure, the brands behind it, the promise */}
+      {/* bottom left: the routine in one figure, what we do, the way in */}
       <motion.div className="hz-lead" style={{ y: infoSY, opacity: fade }}>
         <motion.p className="hz-stat" {...come(0.05)}>
           04<sup>steps</sup>
@@ -277,16 +276,6 @@ export function HeroCard() {
         <motion.p className="hz-stat-l" {...come(0.12)}>
           One routine, morning and night.
         </motion.p>
-        <motion.div className="hz-brands" {...come(0.2)}>
-          <span className="hz-faces" aria-hidden>
-            {FACES.map((k) => (
-              <i key={k}>
-                <Img k={k} sizes="44px" alt="" />
-              </i>
-            ))}
-          </span>
-          <span className="hz-brands-n">5 brands</span>
-        </motion.div>
         <h1 id="hx-title" className="hz-h1" aria-label="Your skin. Your routine.">
           {[<>Your skin.</>, <>Your <em className="hx-em">routine.</em></>].map((l, i) => (
             <span className="o-line" key={i}>
