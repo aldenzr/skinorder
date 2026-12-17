@@ -66,7 +66,7 @@ function usePointer(reduce: boolean | null) {
 }
 
 export function HeroCard() {
-  const { picked } = useStore()
+  const { picked, openConsult } = useStore()
   const reduce = useReducedMotion()
   // after the opening sequence, everything but her waits for the hand-over, then comes in
   const [auto, setAuto] = useState(0)
@@ -287,8 +287,8 @@ export function HeroCard() {
           </span>
           <span className="hz-brands-n">5 brands</span>
         </motion.div>
-        <h1 id="hx-title" className="hz-h1" aria-label="Pick your skin. Get your steps.">
-          {[<>Pick your skin.</>, <>Get your <em className="hx-em">steps.</em></>].map((l, i) => (
+        <h1 id="hx-title" className="hz-h1" aria-label="Your skin. Your routine.">
+          {[<>Your skin.</>, <>Your <em className="hx-em">routine.</em></>].map((l, i) => (
             <span className="o-line" key={i}>
               <motion.span
                 initial={reduce ? false : { y: '105%', opacity: 0, filter: 'blur(8px)' }}
@@ -305,10 +305,16 @@ export function HeroCard() {
             <motion.p key={picked ?? 'none'} {...swap}>
               {picked
                 ? `Your ${pickedName!.toLowerCase()} morning, from ${brands.join(', ')}.`
-                : 'Tell us about your skin. We build the routine from brands we trust.'}
+                : 'Tell us your skin concerns. We match the right products from brands we trust and set them out in the order you apply them.'}
             </motion.p>
           </AnimatePresence>
         </motion.div>
+        <motion.button type="button" className="hz-cta" onClick={() => openConsult()} {...come(0.5, 10)}>
+          Find your routine
+          <span className="hz-cta-ar" aria-hidden>
+            →
+          </span>
+        </motion.button>
       </motion.div>
 
       {/* bottom centre: the way on */}
