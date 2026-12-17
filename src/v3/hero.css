@@ -1,7 +1,8 @@
 /* ───────────── Hero: the campaign (HeroCard.tsx) ─────────────
    After Sincère: the name set huge and pale behind one portrait, small useful
    pieces placed around her, a framed product card at her side. Three depths.
-   Her hand/product rig (.hx-body, .hx-arm, .hx-palm, .hx-bob …) is styled in brief3.css. */
+   She is one 16:9 photo (transparent around her) over the page's own background; the product
+   in her hand is a stack of same-spot layers that crossfade (.hm-hold). */
 .hz {
   --clay: #b98f78;
   --hz-ink: #2a211c;
@@ -79,18 +80,34 @@
   pointer-events: none;
 }
 .hz-her {
+  /* the photo covers the hero, centred, like background-size: cover */
   position: absolute;
-  bottom: 0;
   left: 50%;
-  height: min(86%, 1120px);
-  aspect-ratio: 2544 / 2472;
-  translate: -40% 0;
+  top: 50%;
+  width: max(100%, calc(max(720px, 100svh) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
   transform-origin: 50% 100%;
 }
-.hz .hx-woman {
+.hm-photo {
   position: absolute;
   inset: 0;
+}
+.hm-photo picture,
+.hm-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hm-hold {
+  position: absolute;
+  /* only her hand answers the pointer (it pauses the turn); the rest of her lets clicks through */
   pointer-events: auto;
+}
+.hm-hold-in {
+  position: absolute;
+  inset: 0;
+  will-change: opacity, filter;
 }
 
 /* ── the framed card at her side ── */
@@ -332,10 +349,6 @@
 
 /* ── mid widths ── */
 @media (max-width: 1200px) and (min-width: 801px) {
-  .hz-her {
-    height: min(78%, 760px);
-    translate: -38% 0;
-  }
   .hz-lead {
     width: min(280px, 30vw);
   }
@@ -346,9 +359,7 @@
   .hz {
     height: auto;
     padding-bottom: 40px;
-    background:
-      radial-gradient(140% 60% at 15% 0%, rgba(255, 252, 248, 0.75) 0%, rgba(255, 252, 248, 0) 62%),
-      linear-gradient(180deg, #f3ebe4 0%, #efe5dc 50%, #ebe0d6 100%);
+    /* the same background as on desktop: no separate shade for phones */
   }
   .hz-word {
     top: calc(var(--nav-h) - 2vw);
@@ -367,12 +378,16 @@
     position: relative;
     inset: auto;
     height: calc(var(--nav-h) + 136vw);
+    overflow: visible;
   }
+  /* her face and the product centred on the phone, the photo's foot ending ~20px above the heading */
   .hz-her {
-    height: auto;
-    width: 108vw;
-    left: -10vw;
+    width: 207vw;
+    left: -74.9vw;
+    top: calc(var(--nav-h) + 23.6vw);
     translate: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
+    mask-image: linear-gradient(180deg, #000 82%, transparent);
   }
   .hz-card-wrap {
     right: var(--m);

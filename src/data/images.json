@@ -356,5 +356,81 @@
    700,
    868
   ]
+ },
+ "f/hero-model": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   640,
+   1080,
+   1600,
+   2400,
+   2880,
+   3840
+  ]
+ },
+ "f/hold-so-brightening": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
+ },
+ "f/hold-so-cleanser": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
+ },
+ "f/hold-so-cream": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
+ },
+ "f/hold-so-exfoliant": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
+ },
+ "f/hold-so-gel-cream": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
+ },
+ "f/hold-so-hydrating": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
+ },
+ "f/hold-so-soothing": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
+ },
+ "f/hold-so-sunscreen": {
+  "w": 455,
+  "h": 427,
+  "widths": [
+   240,
+   455
+  ]
  }
 }

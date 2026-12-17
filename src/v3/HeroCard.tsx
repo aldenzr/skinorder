@@ -2,33 +2,36 @@ import { useEffect, useRef, useState } from 'react'
 import {
   AnimatePresence,
   motion,
-  useAnimate,
   useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'motion/react'
-import { CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
+import { CONCERNS, buildRoutine, money, productById, routineSummary, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
+import { HELD, HOLD } from './heroHold'
 import './hero.css'
 
 /* ── Hero: the campaign ───────────────────────────────────
    After Sincère's beauty campaign: the brand's name set huge and pale across the page,
    one portrait in the middle standing in front of it, and small, useful pieces of
-   information placed around her. Here she holds the routine's Treat product out on
-   her palm, a framed card beside her names it, and the four concerns take turns.
+   information placed around her. She holds a Skinorder product up by her face and works
+   through the line, product by product; a framed card beside her names the routine, and
+   the four concerns take turns. Once a concern is picked she holds its Treat.
    Three depths (the name, her, the card) answer the pointer and the scroll at
    different rates, so the page reads as layers in space. */
 
 const CYCLE = 5200
-// the bottle's turn-in on her palm; the card's product lands on the same beat
+// the card's products turn in on this beat
 const IN = { delay: 0.22, duration: 1 }
 const OUT = 0.4
 const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
-const src = (k: string) => `${import.meta.env.BASE_URL}img/${k}-400.webp`
+// her hand moves on to the next product twice per concern, so one round of concerns shows the whole line
+const HOLD_EVERY = CYCLE / 2
+const pct = (n: number) => `${(n * 100).toFixed(3)}%`
 const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
 
 // each concern has its own light in the card's window
@@ -37,12 +40,6 @@ const TINT: Record<ConcernId, string> = {
   dullness: '#f7e7cf',
   dryness: '#e1ebf2',
   redness: '#e2ede5',
-}
-
-// her hand answers the product's weight: bigger bottles press the palm down further and settle more slowly
-const heft = (size: string) => {
-  const ml = Math.min(parseFloat(size) || 30, 120)
-  return { dip: 0.7 + (ml / 120) * 1.5, settle: 1.5 + (ml / 120) * 0.4 }
 }
 
 // pointer position over the hero, -1..1 on each axis, eased; still on touch screens and for reduced motion
@@ -81,19 +78,15 @@ export function HeroCard() {
   // no pick yet: her hand shows each concern's answer in turn; the line under the button is the clock
   const next = () => setAuto((n) => (n + 1) % CONCERNS.length)
 
-  // the catch: as the old bottle lifts off the hand rises a touch, then dips as the new one lands
-  const [arm, animateArm] = useAnimate<HTMLDivElement>()
-  const firstTreat = useRef(true)
-  const { dip, settle } = heft(treat.size)
+  // what's in her hand: the whole line in routine order; once a concern is picked, its Treat
+  const [turn, setTurn] = useState(0)
   useEffect(() => {
-    if (firstTreat.current) {
-      firstTreat.current = false
-      return
-    }
-    if (reduce || !arm.current) return
-    animateArm(arm.current, { rotate: [0, 0.5, -dip, 0] }, { duration: settle, times: [0, 0.22, 0.56, 1], ease: ['easeInOut', 'easeInOut', 'easeInOut'] })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [treat.id])
+    if (picked || hold) return
+    const t = window.setInterval(() => setTurn((n) => (n + 1) % HELD.length), HOLD_EVERY)
+    return () => window.clearInterval(t)
+  }, [picked, hold])
+  const heldId: string = picked && (HELD as readonly string[]).includes(treat.id) ? treat.id : HELD[turn]
+  const held = productById(heldId)
 
   /* depth: the name sits furthest back, she is in the middle, the card is nearest */
   const p = usePointer(reduce)
@@ -154,44 +147,32 @@ export function HeroCard() {
       <motion.div className="hz-stage" style={{ x: herX }}>
         <motion.div className="hz-her" style={{ y: herSY, scale: herScale }}>
           <motion.div
-            className="hx-woman"
+            className="hm-photo"
             initial={reduce ? false : { opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.6, ease: EASE }}
             onPointerEnter={() => setHold(true)}
             onPointerLeave={() => setHold(false)}
           >
-            <div className="hx-body">
-              <Img k="f/hero-palm-body" sizes="(max-width: 800px) 120vw, 64vw" alt="A woman holding out an open hand, a skincare product standing on her palm" priority />
-            </div>
-
-            {/* her hand, bending at the wrist, with the product riding on her palm */}
-            <div className="hx-arm" ref={arm}>
-              <div className="hx-arm-idle" style={{ ['--sway' as string]: `${-(0.3 + dip * 0.22).toFixed(2)}deg`, ['--sway-t' as string]: `${(4.2 + dip).toFixed(2)}s` }}>
-                <span className="hx-hand">
-                  <Img k="f/hero-palm-hand" sizes="(max-width: 800px) 56vw, 30vw" alt="" priority />
-                </span>
-                <div className="hx-palm">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.div
-                      key={treat.id}
-                      className="hx-prod"
-                      style={{ transformPerspective: 800 }}
-                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: -48, rotateY: -60, scale: 0.94 }}
-                      animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1, transition: { duration: IN.duration, delay: reduce ? 0 : IN.delay, ease: EASE } }}
-                      exit={reduce ? { opacity: 0 } : { opacity: 0, y: -24, rotateY: 60, scale: 0.94, transition: { duration: OUT, ease: EASE_OUT } }}
-                    >
-                      <span className="hx-contact" aria-hidden />
-                      <span className="hx-bob">
-                        <Img k={treat.img} sizes="220px" alt={`${brandById(treat.brand).name} ${treat.name}`} />
-                        <span className="hx-glint" style={{ ['--src' as string]: `url(${src(treat.img)})` }} aria-hidden>
-                          <i />
-                        </span>
-                      </span>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
+            <Img k="f/hero-model" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding a Skinorder product up beside her face" priority />
+            {/* her hand with the product in it: one layer per product over the same spot of the photo, crossfading */}
+            <div className="hm-hold" style={{ left: pct(HOLD.x), top: pct(HOLD.y), width: pct(HOLD.w), height: pct(HOLD.h) }}>
+              {HELD.map((id) => {
+                const on = id === heldId
+                return (
+                  <motion.div
+                    key={id}
+                    className="hm-hold-in"
+                    aria-hidden={!on}
+                    initial={false}
+                    animate={on ? { opacity: 1, filter: 'blur(0px)' } : { opacity: 0, filter: reduce ? 'blur(0px)' : 'blur(3px)' }}
+                    transition={on ? { duration: 1.1, ease: EASE } : { duration: 0.9, delay: 0.15, ease: EASE }}
+                    style={{ zIndex: on ? 2 : 1 }}
+                  >
+                    <Img k={`f/hold-${id}`} sizes="(max-width: 800px) 25vw, 12vw" alt={on ? `Skinorder ${held.name}` : ''} priority />
+                  </motion.div>
+                )
+              })}
             </div>
           </motion.div>
         </motion.div>
