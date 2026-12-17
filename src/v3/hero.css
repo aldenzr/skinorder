@@ -441,8 +441,8 @@
   .hz-card-wrap {
     left: auto;
     right: var(--m);
-    top: calc(var(--nav-h) + 74vw);
-    width: 43vw;
+    top: calc(var(--nav-h) + 88vw);
+    width: 38vw;
   }
   .hz-card {
     padding: 5px;
