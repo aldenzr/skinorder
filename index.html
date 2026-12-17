@@ -17,6 +17,38 @@
         if (!q.has('nointro') && !q.has('orbit') && (!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches && (q.has('intro') || !sessionStorage.getItem('skinorder.intro.v1')))
           document.documentElement.classList.add('intro-pre')
       } catch (e) {}
+      // never leave anyone on a blank screen. After a new release, a browser can still hold the
+      // previous page for a few minutes and ask for a script file that no longer exists:
+      // fetch the page fresh once, and if the site still has not started, drop the dark intro paint.
+      ;(function () {
+        var h = document.documentElement
+        var K = 'skinorder.recover'
+        var bail = function () {
+          h.classList.remove('intro-pre', 'intro-on', 'intro-land', 'intro-set')
+        }
+        var recover = function () {
+          var tried = false
+          try {
+            tried = sessionStorage.getItem(K) === '1'
+            sessionStorage.setItem(K, '1')
+          } catch (e) {}
+          if (tried) return bail()
+          location.reload()
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            var t = e && e.target
+            if (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel === 'stylesheet' && t.href.indexOf(location.host) > -1))) recover()
+          },
+          true,
+        )
+        // the app clears the flag once it has started (src/main.tsx); if it never does, recover
+        setTimeout(function () {
+          var root = document.getElementById('root')
+          if (!root || !root.firstChild) recover()
+        }, 8000)
+      })()
     </script>
     <style>
       html.intro-pre,
