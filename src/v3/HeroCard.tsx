@@ -295,6 +295,9 @@ export function HeroCard() {
               ))}
           </span>
         </motion.div>
+        <motion.p className="hz-brands" {...come(0.55)}>
+          From KraveBeauty, BYOMA, Dr.Jart+, Supergoop! and Paula’s Choice
+        </motion.p>
       </motion.div>
 
       {/* top right: the concerns, the one on her palm marked */}
@@ -325,16 +328,6 @@ export function HeroCard() {
         </motion.div>
       </motion.figure>
 
-      {/* bottom centre: the five brands, and the way on */}
-      <motion.div className="hz-foot" style={{ opacity: fade }}>
-        <motion.div {...come(0.7, 8)}>
-          <p className="hz-brands">KraveBeauty · BYOMA · Dr.Jart+ · Supergoop! · Paula’s Choice</p>
-          <a className="hz-down" href="#routine">
-            See the <em>routine</em>
-            <span aria-hidden />
-          </a>
-        </motion.div>
-      </motion.div>
     </section>
   )
 }
