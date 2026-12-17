@@ -1,0 +1,441 @@
+/* ───────────── Hero: the campaign (HeroCard.tsx) ─────────────
+   After Sincère: the name set huge and pale behind one portrait, small useful
+   pieces placed around her, a framed product card at her side. Three depths.
+   Her hand/product rig (.hx-body, .hx-arm, .hx-palm, .hx-bob …) is styled in brief3.css. */
+.hz {
+  --clay: #b98f78;
+  --hz-ink: #2a211c;
+  --hz-mute: #7f6f66;
+  position: relative;
+  height: max(720px, 100svh);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--hz-ink);
+  background:
+    radial-gradient(40% 56% at 50% 66%, rgba(247, 210, 190, 0.85) 0%, rgba(247, 210, 190, 0) 100%),
+    radial-gradient(60% 50% at 50% 0%, rgba(255, 250, 246, 0.9) 0%, rgba(255, 250, 246, 0) 100%),
+    linear-gradient(180deg, #f5ece6 0%, #f1e3d9 100%);
+}
+/* a fine film grain over everything, like a printed campaign */
+.hz::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── the name ── */
+.hz-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--nav-h) - 1.5vw);
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+.hz-word-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(130px, 21.4vw, 380px);
+  line-height: 0.86;
+  letter-spacing: calc(-0.05em + var(--spread, 0) * 1em);
+}
+.hz-br {
+  display: none;
+}
+.hz-ch {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.01em 0.06em;
+}
+.hz-ch > span {
+  display: inline-block;
+  /* each letter is lit from above and fades into the page below */
+  background: linear-gradient(180deg, #c49a83 0%, rgba(201, 160, 138, 0.72) 42%, rgba(236, 214, 200, 0.15) 86%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  will-change: transform, opacity, filter;
+}
+
+/* ── her ── */
+.hz-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hz-her {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: min(86%, 820px);
+  aspect-ratio: 2544 / 2472;
+  translate: -43% 0;
+  transform-origin: 50% 100%;
+}
+.hz .hx-woman {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+/* ── the framed card at her side ── */
+.hz-card-wrap {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% + 21vw);
+  top: 40%;
+  width: clamp(196px, 15vw, 244px);
+}
+.hz-card {
+  display: block;
+  padding: 7px;
+  border-radius: 6px;
+  background: #fffdfb;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 50px 70px -40px rgba(92, 52, 32, 0.45),
+    0 10px 24px -12px rgba(92, 52, 32, 0.18);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hz-card-win {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1 / 1.02;
+  border-radius: 3px;
+  overflow: hidden;
+  perspective: 700px;
+  transition: background-color 0.9s var(--ease);
+}
+.hz-card-win::after {
+  /* a soft floor of light under the bottle */
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 6%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 45, 30, 0.22), rgba(70, 45, 30, 0));
+}
+.hz-card-no {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 12px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.06em;
+  color: rgba(42, 33, 28, 0.62);
+  font-variant-numeric: tabular-nums;
+}
+.hz-card-no i {
+  margin: 0 3px;
+  font-style: normal;
+  opacity: 0.45;
+}
+.hz-card-prod {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  padding: 14% 0 9%;
+}
+.hz-card-prod picture,
+.hz-card-prod img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 12px rgba(70, 45, 30, 0.2));
+}
+.hz-card-t {
+  display: grid;
+  min-height: 92px;
+  padding: 13px 8px 6px;
+}
+.hz-card-t > div {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+.hz-card-k {
+  font-size: 11.5px;
+  color: var(--hz-mute);
+}
+.hz-card-n {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.hz-card-p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--hz-mute);
+}
+.hz-card-p b {
+  font-weight: 500;
+}
+
+/* ── bottom left: the promise ── */
+.hz-lead {
+  position: absolute;
+  z-index: 4;
+  left: var(--m);
+  bottom: clamp(36px, 6.5vh, 72px);
+  width: min(400px, 29vw);
+}
+.hz-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hz-mute);
+}
+.hz-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 4px rgba(185, 143, 120, 0.18);
+}
+.hz-h1 {
+  margin: 0;
+  font-size: clamp(38px, 3.25vw, 56px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--hz-ink);
+}
+.hz-sub {
+  min-height: 4.5em;
+  margin-top: 16px;
+}
+.hz-sub p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6c5d55;
+}
+.hz-cta {
+  margin-top: 22px;
+}
+.hz-brands {
+  margin: 30px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--hz-mute);
+}
+
+/* ── right: the four concerns ── */
+.hz-index {
+  position: absolute;
+  z-index: 4;
+  right: var(--m);
+  top: 41%;
+  width: 132px;
+}
+.hz-label {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--hz-mute);
+}
+.hz-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(42, 33, 28, 0.14);
+}
+.hz-list li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(42, 33, 28, 0.14);
+  font-size: 14px;
+  color: rgba(42, 33, 28, 0.42);
+  transition: color 0.5s var(--ease);
+}
+.hz-list li span {
+  font-size: 11px;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.hz-list li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--hz-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--ease);
+}
+.hz-list li.is-on {
+  color: var(--hz-ink);
+}
+.hz-list li.is-on::after {
+  transform: scaleX(1);
+}
+
+/* ── bottom right: a word from the counter ── */
+.hz-note {
+  position: absolute;
+  z-index: 4;
+  right: var(--m);
+  bottom: clamp(36px, 6.5vh, 72px);
+  width: 250px;
+  margin: 0;
+}
+.hz-note-img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.hz-note-img picture,
+.hz-note-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.hz-note blockquote {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.hz-note figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--hz-mute);
+}
+.hz-note figcaption em {
+  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+  font-size: 16px;
+  color: var(--hz-ink);
+}
+
+/* ── mid widths ── */
+@media (max-width: 1200px) and (min-width: 801px) {
+  .hz-her {
+    height: min(78%, 760px);
+    translate: -38% 0;
+  }
+  .hz-card-wrap {
+    left: auto;
+    right: calc(var(--m) + 150px);
+    top: 44%;
+  }
+  .hz-lead {
+    width: min(360px, 34vw);
+  }
+  .hz-note {
+    display: none;
+  }
+}
+
+/* ── phones: the name on two lines, her in front of it, then the words ── */
+@media (max-width: 800px) {
+  .hz {
+    height: auto;
+    padding-bottom: 40px;
+    background:
+      radial-gradient(90% 34% at 55% 40%, rgba(247, 210, 190, 0.8) 0%, rgba(247, 210, 190, 0) 100%),
+      linear-gradient(180deg, #f5ece6 0%, #f1e3d9 100%);
+  }
+  .hz-word {
+    top: calc(var(--nav-h) - 2vw);
+  }
+  .hz-word-in {
+    width: 100%;
+    font-size: 39vw;
+    line-height: 0.8;
+  }
+  .hz-br {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+  .hz-stage {
+    position: relative;
+    inset: auto;
+    height: calc(var(--nav-h) + 112vw);
+  }
+  .hz-her {
+    height: auto;
+    width: 112vw;
+    left: -8vw;
+    translate: none;
+  }
+  .hz-card-wrap {
+    left: auto;
+    right: var(--m);
+    top: calc(var(--nav-h) + 66vw);
+    width: 37vw;
+  }
+  .hz-card {
+    padding: 5px;
+  }
+  .hz-card-t {
+    min-height: 0;
+    padding: 9px 5px 3px;
+  }
+  .hz-card-k {
+    font-size: 10.5px;
+  }
+  .hz-card-n {
+    font-size: 12.5px;
+  }
+  .hz-card-p {
+    font-size: 11px;
+  }
+  .hz-lead {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin-top: 8px;
+    padding: 0 var(--m);
+  }
+  .hz-h1 {
+    font-size: clamp(36px, 10.4vw, 48px);
+  }
+  .hz-sub {
+    min-height: 0;
+  }
+  .hz-index,
+  .hz-note {
+    display: none;
+  }
+}
