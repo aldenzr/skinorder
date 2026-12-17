@@ -139,8 +139,10 @@ export function HeroCard() {
       {/* the name, set huge across the page behind her */}
       <motion.div className="hz-word" aria-hidden style={{ x: wordX, y: wordY }}>
         <motion.div className="hz-word-in" style={{ y: wordSY, ['--spread' as string]: wordSpread }}>
-          {WORD.map((ch, i) => (
-            <span className={`hz-ch${i === 4 ? ' hz-ch-br' : ''}`} key={i}>
+          {WORD.map((ch, i) => [
+            // phones set the name on two lines: skin / order
+            i === 4 && <i className="hz-br" key="br" />,
+            <span className="hz-ch" key={i}>
               <motion.span
                 initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(14px)' }}
                 animate={intro ? { y: '62%', opacity: 0, filter: 'blur(14px)' } : { y: '0%', opacity: 1, filter: 'blur(0px)' }}
@@ -148,8 +150,8 @@ export function HeroCard() {
               >
                 {ch}
               </motion.span>
-            </span>
-          ))}
+            </span>,
+          ])}
         </motion.div>
       </motion.div>
 
