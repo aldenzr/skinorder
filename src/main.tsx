@@ -28,7 +28,6 @@ const App = lazy(() =>
         /* storage off */
       }
       if (!tried) location.reload()
-      document.documentElement.classList.remove('intro-pre', 'intro-on')
       throw err
     },
   ),

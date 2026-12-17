@@ -13,7 +13,6 @@ import { CONCERNS, brandById, buildRoutine, money, routineSummary, type ConcernI
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
-import { INTRO, useIntroPlaying } from './introState'
 import './hero.css'
 
 /* ── Hero: the campaign ───────────────────────────────────
@@ -70,7 +69,6 @@ export function HeroCard() {
   const { picked } = useStore()
   const reduce = useReducedMotion()
   // after the opening sequence, everything but her waits for the hand-over, then comes in
-  const intro = useIntroPlaying()
   const [auto, setAuto] = useState(0)
   const [hold, setHold] = useState(false)
   const show: ConcernId = picked ?? CONCERNS[auto].id
@@ -128,8 +126,8 @@ export function HeroCard() {
       ? {}
       : {
           initial: { opacity: 0, y },
-          animate: intro ? { opacity: 0, y } : { opacity: 1, y: 0 },
-          transition: { delay: (INTRO ? 0 : 0.5) + d, duration: 1, ease: EASE },
+          animate: { opacity: 1, y: 0 },
+          transition: { delay: 0.35 + d, duration: 1, ease: EASE },
         }
 
   const swap = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 }, transition: { duration: 0.4, ease: EASE } }
@@ -145,8 +143,8 @@ export function HeroCard() {
             <span className="hz-ch" key={i}>
               <motion.span
                 initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(8px)' }}
-                animate={intro ? { y: '62%', opacity: 0, filter: 'blur(8px)' } : { y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                transition={{ delay: (INTRO ? 0.05 : 0.15) + Math.abs(i - 4) * 0.06, duration: 1.4, ease: EASE }}
+                animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                transition={{ delay: 0.15 + Math.abs(i - 4) * 0.06, duration: 1.4, ease: EASE }}
               >
                 {ch}
               </motion.span>
@@ -160,7 +158,7 @@ export function HeroCard() {
         <motion.div className="hz-her" style={{ y: herSY, scale: herScale }}>
           <motion.div
             className="hx-woman"
-            initial={reduce || INTRO ? false : { opacity: 0, scale: 1.03 }}
+            initial={reduce ? false : { opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.6, ease: EASE }}
             onPointerEnter={() => setHold(true)}
@@ -177,7 +175,6 @@ export function HeroCard() {
                   <Img k="f/hero-palm-hand" sizes="(max-width: 800px) 56vw, 30vw" alt="" priority />
                 </span>
                 <div className="hx-palm">
-                  <span className="hx-glow" aria-hidden />
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.div
                       key={treat.id}
@@ -211,8 +208,8 @@ export function HeroCard() {
             aria-live="polite"
             style={{ rotateX: cardRX, rotateY: cardRY, transformPerspective: 900 }}
             initial={reduce ? false : { opacity: 0, rotateY: -24, x: 40 }}
-            animate={intro ? { opacity: 0, rotateY: -24, x: 40 } : { opacity: 1, rotateY: 0, x: 0 }}
-            transition={{ delay: (INTRO ? 0.25 : 0.9), duration: 1.3, ease: EASE }}
+            animate={{ opacity: 1, rotateY: 0, x: 0 }}
+            transition={{ delay: 0.6, duration: 1.3, ease: EASE }}
             onPointerEnter={() => setHold(true)}
             onPointerLeave={() => setHold(false)}
           >
@@ -262,7 +259,6 @@ export function HeroCard() {
             {/* the clock: draws across over one turn, then the next concern comes up; a pick holds it */}
             <span className="hz-clock" aria-hidden>
               {!reduce &&
-                !intro &&
                 (picked ? (
                   <i key={`set-${picked}`} className="is-set" />
                 ) : (
@@ -296,8 +292,8 @@ export function HeroCard() {
             <span className="o-line" key={i}>
               <motion.span
                 initial={reduce ? false : { y: '105%', opacity: 0, filter: 'blur(8px)' }}
-                animate={intro ? { y: '105%', opacity: 0, filter: 'blur(8px)' } : { y: 0, opacity: 1, filter: 'blur(0px)' }}
-                transition={{ delay: (INTRO ? 0.25 : 0.7) + i * 0.1, duration: 1.1, ease: EASE }}
+                animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                transition={{ delay: 0.5 + i * 0.1, duration: 1.1, ease: EASE }}
               >
                 {l}
               </motion.span>

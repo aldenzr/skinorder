@@ -1268,17 +1268,6 @@
   translate: -50% 0;
   z-index: 2;
 }
-.hx-glow {
-  position: absolute;
-  left: 50%;
-  bottom: -12%;
-  width: 170%;
-  height: 40%;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 240, 232, 0.8), rgba(255, 240, 232, 0));
-  pointer-events: none;
-}
 .hx-prod {
   position: absolute;
   inset: 0;
@@ -1324,6 +1313,8 @@
     transform: translateY(-6px);
   }
 }
+/* no blurred drop-shadow here: on a light backdrop it banded into a pale arch around the
+   bottle. Only a tight edge shadow on the image itself; the contact shadow does the grounding */
 .hx-bob picture,
 .hx-bob img {
   display: block;
@@ -1331,7 +1322,9 @@
   height: 100%;
   object-fit: contain;
   object-position: 50% 100%;
-  filter: drop-shadow(0 12px 24px rgba(110, 70, 50, 0.06));
+}
+.hx-bob img {
+  filter: drop-shadow(0 1px 1.5px rgba(70, 45, 30, 0.14));
 }
 
 /* a soft reflection glides across the bottle every few seconds */

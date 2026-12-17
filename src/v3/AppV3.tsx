@@ -7,8 +7,6 @@ import { Box } from '../sections/Box'
 import { Header3 } from './Header3'
 import { Hero3 } from './Hero3'
 import { HeroCard } from './HeroCard'
-import { Intro } from './Intro'
-import { INTRO } from './introState'
 
 // the earlier orbit hero stays reachable at ?orbit
 const ORBIT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('orbit')
@@ -49,7 +47,6 @@ export default function AppV3() {
           <Reviews3 />
         </main>
         <Footer3 />
-        {INTRO && !ORBIT && <Intro />}
         <CartDrawer />
         <Consult />
       </StoreProvider>

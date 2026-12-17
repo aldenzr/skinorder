@@ -11,10 +11,11 @@
   overflow: hidden;
   isolation: isolate;
   color: var(--hz-ink);
+  /* a plain studio sweep: soft key light from the upper left, the paper falling a touch
+     warmer and deeper toward the floor. No glow behind her */
   background:
-    radial-gradient(40% 56% at 50% 66%, rgba(247, 210, 190, 0.85) 0%, rgba(247, 210, 190, 0) 100%),
-    radial-gradient(60% 50% at 50% 0%, rgba(255, 250, 246, 0.9) 0%, rgba(255, 250, 246, 0) 100%),
-    linear-gradient(180deg, #f5ece6 0%, #f1e3d9 100%);
+    radial-gradient(120% 100% at 18% -10%, rgba(255, 252, 248, 0.75) 0%, rgba(255, 252, 248, 0) 62%),
+    linear-gradient(180deg, #f3ebe4 0%, #efe5dc 58%, #e9ddd2 100%);
 }
 /* a fine film grain over everything, like a printed campaign */
 .hz::after {
@@ -99,17 +100,17 @@
   /* bottom right, in the corner where Sincère keeps its testimonial */
   right: var(--m);
   bottom: clamp(36px, 6.5vh, 72px);
-  width: clamp(204px, 16.6vw, 262px);
+  width: clamp(160px, 13vw, 204px);
 }
 .hz-card {
   display: block;
-  padding: 7px;
+  padding: 6px;
   border-radius: 6px;
   background: #fffdfb;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.8) inset,
-    0 50px 70px -40px rgba(92, 52, 32, 0.45),
-    0 10px 24px -12px rgba(92, 52, 32, 0.18);
+    0 30px 44px -30px rgba(92, 52, 32, 0.3),
+    0 6px 16px -10px rgba(92, 52, 32, 0.14);
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -150,13 +151,13 @@
 }
 .hz-fan {
   position: absolute;
-  bottom: 12%;
-  width: 30%;
-  height: 56%;
+  bottom: 14%;
+  width: 26%;
+  height: 48%;
   transform-origin: 50% 100%;
 }
 .hz-fan.is-treat {
-  height: 64%;
+  height: 55%;
 }
 .hz-fan picture,
 .hz-fan img {
@@ -170,7 +171,7 @@
 .hz-card-t {
   display: grid;
   min-height: 0;
-  padding: 12px 8px 8px;
+  padding: 10px 6px 6px;
 }
 .hz-card-t > div {
   grid-area: 1 / 1;
@@ -179,7 +180,7 @@
   gap: 3px;
 }
 .hz-card-k {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--hz-mute);
 }
 .hz-card-n {
@@ -187,15 +188,15 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 .hz-card-p {
   display: block;
-  margin-top: 4px;
-  font-size: 12.5px;
+  margin-top: 3px;
+  font-size: 12px;
   color: var(--hz-mute);
 }
 /* ── bottom left: one figure, the brands, the promise (after Sincère's stat corner) ── */
@@ -362,8 +363,8 @@
     height: auto;
     padding-bottom: 40px;
     background:
-      radial-gradient(90% 34% at 55% 40%, rgba(247, 210, 190, 0.8) 0%, rgba(247, 210, 190, 0) 100%),
-      linear-gradient(180deg, #f5ece6 0%, #f1e3d9 100%);
+      radial-gradient(140% 60% at 15% 0%, rgba(255, 252, 248, 0.75) 0%, rgba(255, 252, 248, 0) 62%),
+      linear-gradient(180deg, #f3ebe4 0%, #efe5dc 50%, #ebe0d6 100%);
   }
   .hz-word {
     top: calc(var(--nav-h) - 2vw);
@@ -392,8 +393,8 @@
   .hz-card-wrap {
     right: var(--m);
     bottom: auto;
-    top: calc(var(--nav-h) + 88vw);
-    width: 38vw;
+    top: calc(var(--nav-h) + 92vw);
+    width: 30vw;
   }
   .hz-card {
     padding: 5px;
@@ -403,7 +404,9 @@
     padding: 9px 5px 3px;
   }
   .hz-card-k {
-    font-size: 10.5px;
+    font-size: 10px;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
   }
   .hz-card-n {
     font-size: 12.5px;
