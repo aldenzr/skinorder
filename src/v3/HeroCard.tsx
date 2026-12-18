@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   AnimatePresence,
   motion,
@@ -10,6 +10,8 @@ import {
 } from 'motion/react'
 import { CONCERNS, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
+import { Glyph } from './Glyph'
+import { HeroSpin, SPUN } from './HeroSpin'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
 import './hero.css'
@@ -17,25 +19,13 @@ import './hero.css'
 /* ── Hero: the campaign ───────────────────────────────────
    After Sincère's beauty campaign: the brand's name set huge and pale across the page,
    one portrait in the middle standing in front of it, and small, useful pieces of
-   information placed around her. She holds a Skinorder product up by her face; a framed card beside her names the routine, and
-   the four concerns take turns. Her hand holds the Brightening Serum; the photograph is still.
+   information placed around her. She holds a Skinorder product up by her face; a card beside her names the routine
+   and turns its Treat product in 3D (a Blender turntable of the real packaging). Her hand holds the Brightening Serum; the photograph is still.
    Three depths (the name, her, the card) answer the pointer and the scroll at
    different rates, so the page reads as layers in space. */
 
 const CYCLE = 5200
-// the card's products turn in on this beat
-const IN = { delay: 0.22, duration: 1 }
-const OUT = 0.4
-const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
 const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
-
-// each concern has its own light in the card's window
-const TINT: Record<ConcernId, string> = {
-  breakouts: '#e9e4ef',
-  dullness: '#f7e7cf',
-  dryness: '#e1ebf2',
-  redness: '#e2ede5',
-}
 
 // pointer position over the hero, -1..1 on each axis, eased; still on touch screens and for reduced motion
 function usePointer(reduce: boolean | null) {
@@ -59,18 +49,16 @@ export function HeroCard() {
   const { picked, openConsult } = useStore()
   const reduce = useReducedMotion()
   // after the opening sequence, everything but her waits for the hand-over, then comes in
-  const [auto, setAuto] = useState(0)
-  const [hold, setHold] = useState(false)
-  const show: ConcernId = picked ?? CONCERNS[auto].id
+  const show: ConcernId = picked ?? CONCERNS[0].id
   const idx = CONCERNS.findIndex((c) => c.id === show)
   const name = CONCERNS[idx].name
   const routine = buildRoutine(show, 'am')
   const steps = routine.filter((st) => st.product)
   const sum = routineSummary(show, 'am')
   const pickedName = picked ? CONCERNS.find((c) => c.id === picked)!.name : null
-
-  // no pick yet: her hand shows each concern's answer in turn; the line under the button is the clock
-  const next = () => setAuto((n) => (n + 1) % CONCERNS.length)
+  // the card shows the routine's Treat product; it turns in 3D where its turntable frames exist
+  const treat = steps.find((st) => st.step.id === 'treat')!.product!
+  const spun = SPUN.has(treat.id)
 
 
   /* depth: the name sits furthest back, she is in the middle, the card is nearest */
@@ -136,15 +124,13 @@ export function HeroCard() {
             initial={reduce ? false : { opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.6, ease: EASE }}
-            onPointerEnter={() => setHold(true)}
-            onPointerLeave={() => setHold(false)}
           >
             <Img k="f/hero-after-thumb2" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding Skinorder Brightening Serum up beside her face" priority />
           </motion.div>
         </motion.div>
       </motion.div>
 
-      {/* bottom right: the framed card with the whole routine */}
+      {/* bottom right: the product card, the routine under it */}
       <motion.div className="hz-card-wrap" style={{ x: cardX, y: cardY }}>
         <motion.div className="hz-card-pos" style={{ y: cardSY, opacity: fade }}>
           <motion.aside
@@ -154,61 +140,41 @@ export function HeroCard() {
             initial={reduce ? false : { opacity: 0, rotateY: -24, x: 40 }}
             animate={{ opacity: 1, rotateY: 0, x: 0 }}
             transition={{ delay: 0.6, duration: 1.3, ease: EASE }}
-            onPointerEnter={() => setHold(true)}
-            onPointerLeave={() => setHold(false)}
           >
-            <div className="hz-card-win" style={{ background: TINT[show] }}>
-              <span className="hz-card-no">
-                {String(idx + 1).padStart(2, '0')}
-                <i>/</i>
-                {String(CONCERNS.length).padStart(2, '0')}
-              </span>
-              {/* the whole morning routine, fanned out in step order; the Treat (the one on her palm) stands forward */}
-              <AnimatePresence initial={false}>
-                {steps.map((st, i) => {
-                  const mid = (steps.length - 1) / 2
-                  const isTreat = st.step.id === 'treat'
-                  return (
-                    <motion.div
-                      key={`${show}-${st.product!.id}`}
-                      className={`hz-fan${isTreat ? ' is-treat' : ''}`}
-                      style={{ left: `${4 + i * (62 / Math.max(1, steps.length - 1))}%`, zIndex: isTreat ? 9 : 5 - Math.abs(i - mid) }}
-                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 30, rotateY: -50, rotate: (i - mid) * 5 }}
-                      animate={{
-                        opacity: 1,
-                        y: isTreat ? -6 : 0,
-                        rotateY: 0,
-                        rotate: (i - mid) * 5,
-                        transition: { delay: reduce ? 0 : IN.delay + i * 0.07, duration: IN.duration, ease: EASE },
-                      }}
-                      exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16, rotateY: 50, transition: { duration: OUT, delay: i * 0.04, ease: EASE_OUT } }}
-                    >
-                      <Img k={st.product!.img} sizes="90px" alt="" />
-                    </motion.div>
-                  )
-                })}
-              </AnimatePresence>
-            </div>
+            {/* the routine's Treat product, turning: the one step that changes with the concern */}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={show} className="hz-card-st" {...swap}>
+                {spun ? (
+                  <HeroSpin id={treat.id} alt={`Skinorder ${treat.name}`} reduce={reduce} />
+                ) : (
+                  <div className="hz-spin is-still">
+                    <Img k={treat.img} sizes="120px" alt={`Skinorder ${treat.name}`} />
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
             <div className="hz-card-t">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={show} {...swap}>
-                  <span className="hz-card-k">Morning · for {name.toLowerCase()}</span>
                   <span className="hz-card-n">Your {name.toLowerCase()} routine</span>
+                  <span className="hz-card-g" aria-hidden>
+                    <Glyph c={show} size={10} />
+                  </span>
                   <span className="hz-card-p">
                     {steps.length} steps · {money(sum.total)}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </div>
-            {/* the clock: draws across over one turn, then the next concern comes up; a pick holds it */}
-            <span className="hz-clock" aria-hidden>
-              {!reduce &&
-                (picked ? (
-                  <i key={`set-${picked}`} className="is-set" />
-                ) : (
-                  <i key={`run-${show}`} style={{ animationPlayState: hold ? 'paused' : 'running' }} onAnimationEnd={next} />
-                ))}
-            </span>
+            {/* drag hint (lucide "hand", ISC), only when the product can be turned */}
+            {spun && (
+              <svg className="hz-card-h" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+                <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg>
+            )}
           </motion.aside>
         </motion.div>
       </motion.div>
