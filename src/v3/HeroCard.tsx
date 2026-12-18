@@ -18,9 +18,8 @@ import './hero.css'
 /* ── Hero: the campaign ───────────────────────────────────
    After Sincère's beauty campaign: the brand's name set huge and pale across the page,
    one portrait in the middle standing in front of it, and small, useful pieces of
-   information placed around her. She holds a Skinorder product up by her face and works
-   through the line, product by product; a framed card beside her names the routine, and
-   the four concerns take turns. Once a concern is picked she holds its Treat.
+   information placed around her. She holds a Skinorder product up by her face; a framed card beside her names the routine, and
+   the four concerns take turns. Her hand holds one product, still.
    Three depths (the name, her, the card) answer the pointer and the scroll at
    different rates, so the page reads as layers in space. */
 
@@ -29,8 +28,6 @@ const CYCLE = 5200
 const IN = { delay: 0.22, duration: 1 }
 const OUT = 0.4
 const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
-// her hand moves on to the next product twice per concern, so one round of concerns shows the whole line
-const HOLD_EVERY = CYCLE / 2
 const pct = (n: number) => `${(n * 100).toFixed(3)}%`
 const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
 
@@ -70,7 +67,6 @@ export function HeroCard() {
   const idx = CONCERNS.findIndex((c) => c.id === show)
   const name = CONCERNS[idx].name
   const routine = buildRoutine(show, 'am')
-  const treat = routine.find((s) => s.step.id === 'treat')!.product!
   const steps = routine.filter((st) => st.product)
   const sum = routineSummary(show, 'am')
   const pickedName = picked ? CONCERNS.find((c) => c.id === picked)!.name : null
@@ -78,14 +74,8 @@ export function HeroCard() {
   // no pick yet: her hand shows each concern's answer in turn; the line under the button is the clock
   const next = () => setAuto((n) => (n + 1) % CONCERNS.length)
 
-  // what's in her hand: the whole line in routine order; once a concern is picked, its Treat
-  const [turn, setTurn] = useState(0)
-  useEffect(() => {
-    if (picked || hold) return
-    const t = window.setInterval(() => setTurn((n) => (n + 1) % HELD.length), HOLD_EVERY)
-    return () => window.clearInterval(t)
-  }, [picked, hold])
-  const heldId: string = picked && (HELD as readonly string[]).includes(treat.id) ? treat.id : HELD[turn]
+  // what's in her hand: one product, always the same (a still photograph, no switching)
+  const heldId: string = HELD[0]
   const held = productById(heldId)
 
   /* depth: the name sits furthest back, she is in the middle, the card is nearest */
@@ -155,24 +145,11 @@ export function HeroCard() {
             onPointerLeave={() => setHold(false)}
           >
             <Img k="f/hero-model" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding a Skinorder product up beside her face" priority />
-            {/* her hand with the product in it: one layer per product over the same spot of the photo, crossfading */}
+            {/* her hand with the product in it: a single still layer over the same spot of the photo */}
             <div className="hm-hold" style={{ left: pct(HOLD.x), top: pct(HOLD.y), width: pct(HOLD.w), height: pct(HOLD.h) }}>
-              {HELD.map((id) => {
-                const on = id === heldId
-                return (
-                  <motion.div
-                    key={id}
-                    className="hm-hold-in"
-                    aria-hidden={!on}
-                    initial={false}
-                    animate={on ? { opacity: 1, filter: 'blur(0px)' } : { opacity: 0, filter: reduce ? 'blur(0px)' : 'blur(3px)' }}
-                    transition={on ? { duration: 1.1, ease: EASE } : { duration: 0.9, delay: 0.15, ease: EASE }}
-                    style={{ zIndex: on ? 2 : 1 }}
-                  >
-                    <Img k={`f/hold-${id}`} sizes="(max-width: 800px) 25vw, 12vw" alt={on ? `Skinorder ${held.name}` : ''} priority />
-                  </motion.div>
-                )
-              })}
+              <div className="hm-hold-in">
+                <Img k={`f/hold-${heldId}`} sizes="(max-width: 800px) 25vw, 12vw" alt={`Skinorder ${held.name}`} priority />
+              </div>
             </div>
           </motion.div>
         </motion.div>
