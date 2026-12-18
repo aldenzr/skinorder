@@ -200,23 +200,10 @@
   line-height: 1.25;
   letter-spacing: -0.005em;
 }
-.hz-card-g {
-  color: var(--clay);
-  line-height: 0;
-}
 .hz-card-p {
   font-size: 9.5px;
   color: var(--hz-mute);
   font-variant-numeric: tabular-nums;
-}
-.hz-card-h {
-  position: absolute;
-  left: 11px;
-  bottom: 11px;
-  color: rgba(42, 33, 28, 0.42);
-  transform: scale(0.85);
-  transform-origin: 0 100%;
-  pointer-events: none;
 }
 /* ── bottom left: one figure, the brands, the promise (after Sincère's stat corner) ── */
 /* room for the description, left margin to 48px short of her elbow tip (31% across the photo) */
@@ -363,9 +350,6 @@
   }
   .hz-card-p {
     font-size: 9px;
-  }
-  .hz-card-h {
-    display: none;
   }
   .hz-lead {
     position: relative;
