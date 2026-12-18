@@ -10,7 +10,7 @@ import {
 } from 'motion/react'
 import { CONCERNS, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
-import { HeroSpin, SPUN } from './HeroSpin'
+import { HeroSpin, SPIN } from './HeroSpin'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
 import './hero.css'
@@ -57,7 +57,7 @@ export function HeroCard() {
   const pickedName = picked ? CONCERNS.find((c) => c.id === picked)!.name : null
   // the card shows the routine's Treat product; it turns in 3D where its turntable frames exist
   const treat = steps.find((st) => st.step.id === 'treat')!.product!
-  const spun = SPUN.has(treat.id)
+  const spun = treat.id in SPIN
 
 
   /* depth: the name sits furthest back, she is in the middle, the card is nearest */

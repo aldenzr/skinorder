@@ -169,6 +169,17 @@
   pointer-events: none;
   -webkit-user-drag: none;
 }
+/* the turning product is drawn here, over the front view it replaces once every frame is ready */
+.hz-spin canvas {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  translate: -50% 0;
+  pointer-events: none;
+}
 /* a soft floor of light under the bottle */
 .hz-spin::after {
   content: '';
