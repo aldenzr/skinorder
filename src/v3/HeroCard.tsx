@@ -139,7 +139,7 @@ export function HeroCard() {
             onPointerEnter={() => setHold(true)}
             onPointerLeave={() => setHold(false)}
           >
-            <Img k="f/hero-after" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding Skinorder Brightening Serum up beside her face" priority />
+            <Img k="f/hero-after-thumb2" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding Skinorder Brightening Serum up beside her face" priority />
           </motion.div>
         </motion.div>
       </motion.div>
