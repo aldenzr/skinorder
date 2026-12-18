@@ -3,7 +3,7 @@ const sharp = require('sharp'); const fs = require('fs'); const path = require('
 const OUT = 'public/img'; const manifest = {};
 const jobs = [
   ...fs.readdirSync('assets-src/cutouts-final').map(f => ({ src: 'assets-src/cutouts-final/' + f, key: 'p/' + f.replace('.png', ''), widths: [200, 400, 700, 1000] })),
-  ...['hero-a2', 'portrait-2', 'hands', 'tex-gel', 'tex-serum', 'tex-cream', 'tex-lotion', 'hero-a3', 'hero-palm', 'd-hero', 'd-profile', 'd-night', 'd-skin', 'd-glow', 'd-arm', 'd-wall', 'd-leaf', 'd-neck'].map(f => ({ src: `assets-src/stock/${f}.jpg`, key: 's/' + f, widths: [640, 1080, 1600, 2400, 3200, 3840] })),
+  ...['hero-a2', 'portrait-2', 'hands', 'tex-gel', 'tex-serum', 'tex-cream', 'tex-lotion', 'hero-a3', 'hero-palm', 'd-hero', 'd-profile', 'd-night', 'd-skin', 'd-glow', 'd-arm', 'd-wall', 'd-leaf', 'd-neck', 'r-morning', 'r-night'].map(f => ({ src: `assets-src/stock/${f}.jpg`, key: 's/' + f, widths: [640, 1080, 1600, 2400, 3200, 3840] })),
   // Background removed locally with rembg (open source), from Pexels photos hero-a3, d-profile, d-smile (3763156) and portrait-2.
   // Hero: user-supplied photo, upscaled 4x with Real-ESRGAN (open source) and cut out with rembg.
   { src: 'assets-src/faces/hero-palm-cut.png', key: 'f/hero-palm-cut', widths: [640, 1080, 1600, 2400, 3200, 3840] },

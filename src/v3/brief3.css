@@ -1,484 +1,270 @@
 /* Brief sections added to the Clear page. Built only from the existing tokens,
    type classes (.o-label / .o-h2 / .o-sub / .o-pill / .o-mini) and step tints. */
 
-/* ───────────── 02 · Your routine: editorial plan ─────────────
-   Uppercase display title, concern tabs on a hairline, a tall photograph with the
-   Treat product on a tinted plate, morning/night as numbered indexes, a round CTA. */
+/* ───────────── 02 · Your routine: a morning and a night ─────────────
+   Image-led and quiet. A large photograph, a small texture still set high on the
+   other side, the steps as a numbered sequence with room around it. Night turns
+   the section warm dark; nothing else changes shape. */
 .ry {
-  padding: clamp(88px, 10vw, 160px) var(--m) clamp(72px, 8vw, 130px);
+  --ry-fg: var(--ink);
+  --ry-2: #7d7570;
+  --ry-3: #b3aba5;
+  padding: clamp(96px, 11vw, 176px) var(--m) clamp(40px, 4vw, 64px);
   background: #fff;
+  color: var(--ry-fg);
   overflow-x: clip;
+  transition: background-color 1.1s cubic-bezier(0.22, 1, 0.36, 1), color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ry.ry-is-pm {
+  --ry-fg: #f3eee9;
+  --ry-2: rgba(243, 238, 233, 0.6);
+  --ry-3: rgba(243, 238, 233, 0.38);
+  background: #070504;
 }
 .ry-in {
-  max-width: 1360px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 .ry-head {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 22em);
-  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   gap: 32px;
 }
 .ry-title {
   margin: 0;
-  font-size: clamp(28px, 3vw, 44px);
+  font-size: clamp(26px, 2.6vw, 38px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--ry-fg);
+  transition: color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.ry-title-a,
-.ry-title-b {
-  display: inline;
-}
-.ry-title-b {
-  color: #b8afa8;
-}
-.ry-title-c {
-  display: inline-block;
-  color: var(--ink);
-}
-.ry-intro {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #8f8781;
-}
-/* concern tabs: quiet uppercase words spread along a hairline */
-.ry-tabs {
+
+/* Morning / Night: two words and a sliding hairline */
+.ry-switch {
   display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: clamp(48px, 5vw, 80px);
-  border-top: 1px solid rgba(16, 15, 13, 0.14);
+  gap: 28px;
 }
-.ry-tab {
+.ry-sw {
   position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 18px 0 6px;
+  padding: 6px 0 10px;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #a39b95;
-  transition: color 0.4s var(--ease);
+  color: var(--ry-3);
+  transition: color 0.5s ease;
 }
-/* the active bar slides from tab to tab (shared layout) */
-.ry-tab-bar {
+.ry-sw[aria-selected='true'],
+.ry-sw:hover {
+  color: var(--ry-fg);
+}
+.ry-sw:focus-visible {
+  outline: 1px solid var(--ry-fg);
+  outline-offset: 4px;
+}
+.ry-sw-bar {
   position: absolute;
   left: 0;
   right: 0;
-  top: -1px;
-  height: 2px;
-  background: var(--ink);
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
 }
-.ry-tab-n {
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-}
-.ry-tab:hover,
-.ry-tab[aria-checked='true'] {
-  color: var(--ink);
-}
-.ry-tab:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
-/* the plan: photograph left, indexes right */
+
+/* the composition: two modest photographs set left of centre, the routine in a
+   narrow column far right, and the rest left empty on purpose */
 .ry-body {
   display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: clamp(48px, 9vw, 150px);
-  align-items: start;
-  margin-top: clamp(56px, 6vw, 96px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 1.4fr) minmax(0, 3.6fr);
+  margin-top: clamp(64px, 7vw, 112px);
 }
-.ry-fig {
-  position: sticky;
-  top: calc(var(--nav-h) + 24px);
-  margin: 0 0 0 0;
-}
-.ry-bloom {
-  position: absolute;
-  left: -30%;
-  right: -30%;
-  top: -20%;
-  bottom: -20%;
-  z-index: 0;
-  pointer-events: none;
-}
-.ry-swap {
-  display: inline-grid;
-}
-.ry-swap-in {
-  grid-area: 1 / 1;
-}
-.ry-photo {
+.ry-pics {
+  grid-column: 1;
   position: relative;
-  z-index: 1;
+  padding: clamp(96px, 10vw, 150px) 0 0 7%;
+}
+.ry-main {
+  position: relative;
+  width: 58%;
+  margin: 0;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 6px;
-  background: #f2eeea;
+  background: #efe9e2;
 }
-.ry-photo-in {
+/* the detail sits higher and just over the portrait's right edge */
+.ry-tex {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 57%;
+  width: 29%;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #efe9e2;
+}
+.ry-is-pm .ry-main,
+.ry-is-pm .ry-tex {
+  background: #070504;
+}
+.ry-side {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(4px, 1vw, 16px);
+}
+
+/* stacked photographs: the chosen one wipes up and settles from a slight zoom;
+   the other waits underneath until it is covered, then clears */
+.ry-shot {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  clip-path: inset(100% 0 0 0);
-  transform: scale(1.14);
-  /* hidden layers reset only after the wipe above them has finished */
-  transition: clip-path 0s 1.3s, transform 0s 1.3s;
-}
-.ry-photo-in.is-was {
   z-index: 1;
-  clip-path: inset(0 0 0 0);
-  transform: scale(1.06);
-  transition: transform 1.3s var(--ease);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0s linear 1.5s;
 }
-.ry-photo-in.is-on {
+.ry-shot.is-on {
   z-index: 2;
   clip-path: inset(0 0 0 0);
-  transform: scale(1);
-  transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1), transform 1.6s var(--ease);
+  transition: clip-path 1.3s cubic-bezier(0.7, 0, 0.2, 1);
 }
-/* the first reveal: the whole frame wipes up when it scrolls in */
-.ry-photo {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.3s var(--ease);
+/* the small picture follows a beat later */
+.ry-shot-late.is-on {
+  transition-delay: 0.18s;
 }
-.ry-photo.is-in {
-  clip-path: inset(0 0 0 0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .ry-photo,
-  .ry-photo-in,
-  .ry-photo-in.is-on,
-  .ry-photo-in.is-was {
-    transition: none;
-  }
-}
-.ry-cap {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  gap: 14px;
-  margin-top: 14px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #8f8781;
-}
-.ry-cap-n {
-  flex: none;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-/* concern name: letters rise out of a clipped line */
-.ry-word {
-  color: var(--ink);
-  display: inline-grid;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding: 0.04em 0 0.08em;
-  margin: -0.04em 0 -0.08em;
-}
-.ry-word-in {
-  grid-area: 1 / 1;
-  white-space: pre;
-}
-.ry-ch {
-  display: inline-block;
-  will-change: transform;
-}
-.ry-photo-in picture,
-.ry-photo-in img {
+.ry-shot img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 0s linear 1.5s;
 }
-.ry-plan {
-  padding-top: 4px;
+.ry-shot.is-on img {
+  transform: scale(1);
+  transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.ry-days {
-  display: grid;
-  gap: clamp(48px, 5vw, 72px);
+.ry-main .ry-shot img {
+  object-position: 50% 30%;
 }
-.ry-k {
+.ry-tex .ry-shot img {
+  object-position: 30% 30%;
+}
+.ry-is-pm .ry-tex img {
+  filter: brightness(0.8);
+}
+
+/* the words: a small kicker, one headline, one paragraph, one quiet line */
+.ry-seq {
+  max-width: 25em;
+}
+.ry-head2 {
+  margin: 0;
+  font-size: clamp(36px, 3.6vw, 54px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--ry-fg);
+}
+.ry-body-t {
+  margin: 28px 0 0;
+  max-width: 24em;
+  font-size: 18.5px;
+  line-height: 1.7;
+  color: var(--ry-2);
+  text-wrap: pretty;
+}
+
+
+/* the signature, bottom left: a small brand line under the pictures */
+.ry-sign {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  position: relative;
-  padding-bottom: 14px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: clamp(88px, 9vw, 140px);
 }
-/* morning: an open sun; night: a filled moon-dot */
-.ry-k-ic {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1.5px solid var(--ink);
-}
-.ry-k-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: rgba(16, 15, 13, 0.22);
-  transform-origin: 0 50%;
-}
-.ry-pm .ry-k-ic {
-  background: var(--ink);
-}
-.ry-list {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-/* the rail joins the thumbnails and fills with scroll */
-.ry-rail {
-  position: absolute;
-  left: 23.5px;
-  top: 38px;
-  bottom: 38px;
-  width: 1px;
-  background: rgba(16, 15, 13, 0.08);
-}
-.ry-rail-fill {
-  position: absolute;
-  inset: 0;
-  background: rgba(16, 15, 13, 0.4);
-  transform-origin: 50% 0;
-}
-.ry-list li {
-  position: relative;
+.ry-sign-l {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 20px;
-  padding: 14px 0;
-}
-.ry-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: rgba(16, 15, 13, 0.08);
-  transform-origin: 0 50%;
-}
-/* a passing wash of the step colour when the product changes */
-.ry-wash {
-  position: absolute;
-  inset: 0 -12px;
-  border-radius: 8px;
-  transform-origin: 0 50%;
-  pointer-events: none;
-}
-.ry-what,
-.ry-price {
-  position: relative;
-}
-.ry-thumb {
-  position: relative;
-  perspective: 300px;
-  width: 48px;
-  height: 48px;
-  border-radius: 6px;
-  overflow: hidden;
-}
-.ry-thumb-in {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.ry-thumb-in picture,
-.ry-thumb-in img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 10%;
-}
-.ry-what {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.ry-step {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a39b95;
-}
-.ry-prod {
-  font-size: 14.5px;
-  color: var(--ink-2);
-}
-.ry-prod b {
-  font-weight: 400;
-  color: var(--ink);
-}
-.ry-price {
-  font-size: 14.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-/* close: the summary, the total, and a round black button */
-.ry-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-  margin-top: clamp(72px, 8vw, 128px);
-  padding-top: 28px;
-  border-top: 1px solid rgba(16, 15, 13, 0.14);
-}
-.ry-sum {
-  margin: 0;
-  max-width: 30em;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #8f8781;
-}
-.ry-total {
-  display: grid;
-  justify-items: end;
-  gap: 4px;
-  margin: 0;
-}
-.ry-total-k {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a39b95;
-}
-.ry-total-n {
-  font-size: 13px;
-  color: var(--ink-2);
-}
-.ry-total-v {
-  font-size: clamp(24px, 2.2vw, 32px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.ry-add {
-  display: grid;
-  place-items: center;
-  align-content: center;
   gap: 8px;
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fff;
-  font-size: 11px;
+}
+/* the step count, bottom right: small, but meant to be read */
+.ry-sign-n {
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: center;
-  transition: transform 0.5s var(--ease), background-color 0.3s var(--ease);
+  letter-spacing: 0.14em;
+  color: var(--ry-fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.ry-add:hover {
-  transform: scale(1.04);
-  background: #2b2925;
+.ry-sign-t {
+  font-size: 14px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ry-2);
 }
-.ry-add:active {
-  transform: scale(0.98);
-}
-.ry-add:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
+
 @media (max-width: 1100px) and (min-width: 801px) {
   .ry-body {
-    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 0.6fr) minmax(0, 4.4fr);
+  }
+  .ry-pics {
+    padding-left: 0;
+  }
+  .ry-main {
+    width: 64%;
+  }
+  .ry-tex {
+    left: 60%;
+    width: 34%;
   }
 }
 @media (max-width: 800px) {
   .ry-head {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 20px;
   }
-  .ry-title {
-    font-size: clamp(26px, 7.4vw, 34px);
-  }
-  .ry-title-b {
-    display: block;
-  }
-  .ry-intro {
-    text-align: left;
-    max-width: 30em;
-  }
-  /* four tabs as a 2 x 2 grid so none hides off screen */
-  .ry-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 20px;
-  }
-  .ry-tab {
-    padding-top: 14px;
+  .ry-switch {
+    gap: 20px;
   }
   .ry-body {
-    grid-template-columns: 1fr;
-    gap: 56px;
+    display: block;
+    margin-top: 48px;
   }
-  .ry-fig {
-    position: relative;
-    top: auto;
+  .ry-pics {
+    padding: 72px 0 0;
   }
-  .ry-photo {
-    aspect-ratio: 4 / 3;
+  .ry-main {
+    width: 66%;
   }
-  .ry-list li {
-    grid-template-columns: 44px minmax(0, 1fr) auto;
-    gap: 14px;
+  .ry-tex {
+    left: auto;
+    right: 0;
+    width: 40%;
   }
-  .ry-thumb {
-    width: 44px;
-    height: 44px;
+  .ry-side {
+    padding-top: 64px;
   }
-  .ry-rail {
-    left: 21.5px;
-    top: 36px;
-    bottom: 36px;
+  .ry-seq {
+    padding-right: 0;
   }
-  .ry-prod,
-  .ry-price {
-    font-size: 14px;
+  .ry-body-t {
+    font-size: 17px;
   }
-  .ry-foot {
-    grid-template-columns: 1fr auto;
-    gap: 24px 20px;
-  }
-  .ry-sum {
-    grid-column: 1 / -1;
-  }
-  .ry-total {
-    justify-items: start;
-  }
-  .ry-add {
-    width: 96px;
-    height: 96px;
-    font-size: 10.5px;
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .ry,
+  .ry-shot,
+  .ry-shot.is-on,
+  .ry-shot img,
+  .ry-shot.is-on img {
+    transition: none;
   }
 }
 

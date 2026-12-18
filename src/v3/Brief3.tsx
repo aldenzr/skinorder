@@ -1,200 +1,58 @@
-import { useEffect, useRef } from 'react'
-import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react'
-import { CONCERNS, PRODUCTS, STEPS, buildRoutine, money, routineSummary, type ConcernId, type Daypart, type StepId } from '../data/catalog'
-import { ConcernPicker } from '../components/ConcernPicker'
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { PRODUCTS, STEPS, buildRoutine, type Daypart, type StepId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { useStore } from '../state/store'
-import { TINT } from './Sections3'
 
-/* ── 02 · Your routine: an editorial plan, follows the hero's concern pick ─────
-   Big uppercase title over a row of concern tabs; then a tall photograph for the
-   concern with its Treat product on a tinted plate, beside the morning and night
-   steps set as numbered indexes; the total and a round "Add my routine" close it. */
-const PHOTO: Record<ConcernId, string> = { breakouts: 's/d-skin', dullness: 's/d-glow', dryness: 's/d-profile', redness: 's/d-neck' }
+/* ── 02 · Your routine: a morning and a night, told in pictures ─────────────
+   One large photograph per half of the day, a small texture still set off to the
+   side, and the steps as a quiet numbered sequence. A Morning / Night switch turns
+   the whole section from soft white to warm dark; the photographs wipe across.
+   Only the Treat step follows the concern; prices live in the Bag, not here. */
+const DAY = {
+  am: {
+    name: 'Morning',
+    photo: 's/r-morning',
+    tex: 's/hands',
+    kicker: 'Morning ritual',
+    head: 'A softer start to your day.',
+    body: 'A gentle cleanse, skin-loving care, and everyday protection for the day ahead.',
+  },
+  pm: {
+    name: 'Night',
+    photo: 's/r-night',
+    tex: 's/d-leaf',
+    kicker: 'Night ritual',
+    head: 'Time to slow things down.',
+    body: 'Cleanse away the day, take a quiet moment for yourself, and let your skin rest.',
+  },
+} as const
 
-/* faint per-concern colour behind the photograph */
-const BLOOM: Record<ConcernId, string> = { breakouts: '#e9e1fb', dullness: '#fbe6d6', dryness: '#dde9fa', redness: '#d9f1e5' }
-
-/* a price that rolls to its new value instead of jumping */
-function Money({ v }: { v: number }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const last = useRef(v)
-  const reduce = useReducedMotion()
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const from = last.current
-    last.current = v
-    if (reduce || from === v) {
-      el.textContent = money(v)
-      return
-    }
-    const c = animate(from, v, { duration: 0.9, ease: EASE, onUpdate: (x) => (el.textContent = money(Math.round(x * 100) / 100)) })
-    return () => c.stop()
-  }, [v, reduce])
-  return <span ref={ref}>{money(v)}</span>
-}
-
-/* text that slides out and the new text in */
-function Swap({ k, children, d = 0 }: { k: string; children: React.ReactNode; d?: number }) {
-  return (
-    <span className="ry-swap">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={k}
-          className="ry-swap-in"
-          initial={{ opacity: 0, y: '0.7em' }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.08 + d, ease: EASE } }}
-          exit={{ opacity: 0, y: '-0.5em', transition: { duration: 0.25, ease: EASE } }}
-        >
-          {children}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  )
-}
-
-const ArrowUR = () => (
-  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-    <path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
-
-function Day({ part, concern }: { part: Daypart; concern: ConcernId }) {
-  const steps = buildRoutine(concern, part).filter((s) => s.product)
-  const list = useRef<HTMLOListElement>(null)
-  // a thin rail behind the thumbnails fills as the list scrolls through the screen
-  const { scrollYProgress } = useScroll({ target: list, offset: ['start 85%', 'end 55%'] })
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
-  return (
-    <div className={'ry-day ry-' + part}>
-      <motion.p
-        className="ry-k"
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 1 }}
-        transition={{ duration: 0.7, ease: EASE }}
-      >
-        <span className="ry-k-ic" aria-hidden />
-        {part === 'am' ? 'Morning' : 'Night'} · {steps.length} steps
-        <motion.span
-          className="ry-k-line"
-          aria-hidden
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 1 }}
-          transition={{ duration: 1.2, delay: 0.15, ease: EASE }}
-        />
-      </motion.p>
-      <ol className="ry-list" ref={list}>
-        <span className="ry-rail" aria-hidden>
-          <motion.span className="ry-rail-fill" style={{ scaleY: fill }} />
-        </span>
-        {steps.map((s, n) => {
-          const p = s.product!
-          return (
-            <motion.li
-              key={s.step.id}
-              className="ry-row"
-              initial="off"
-              whileInView="on"
-              viewport={{ once: true, amount: 0.7 }}
-              transition={{ staggerChildren: 0.07, delayChildren: n * 0.09 }}
-            >
-              {/* when this step's product changes, a soft wash of its colour passes over the row */}
-              <AnimatePresence initial={false}>
-                <motion.span
-                  key={p.id}
-                  className="ry-wash"
-                  style={{ background: TINT[s.step.id] }}
-                  initial={{ opacity: 0.9, scaleX: 0 }}
-                  animate={{ opacity: [0.9, 0.9, 0], scaleX: [0, 1, 1], transition: { duration: 1.3, times: [0, 0.45, 1], ease: EASE } }}
-                  exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                  aria-hidden
-                />
-              </AnimatePresence>
-              <motion.span className="ry-line" aria-hidden variants={{ off: { scaleX: 0 }, on: { scaleX: 1, transition: { duration: 1, ease: EASE } } }} />
-              <motion.span
-                className="ry-thumb"
-                style={{ background: TINT[s.step.id] }}
-                variants={{ off: { opacity: 0, scale: 0.8 }, on: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: EASE } } }}
-              >
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={p.id}
-                    className="ry-thumb-in"
-                    initial={{ rotateY: -90, opacity: 0 }}
-                    animate={{ rotateY: 0, opacity: 1, transition: { duration: 0.7, delay: 0.25, ease: EASE } }}
-                    exit={{ rotateY: 90, opacity: 0, transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
-                  >
-                    <Img k={p.img} sizes="64px" alt="" />
-                  </motion.span>
-                </AnimatePresence>
-              </motion.span>
-              <motion.span className="ry-what" variants={{ off: { opacity: 0, y: 14 }, on: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}>
-                <span className="ry-step">{s.step.name}</span>
-                <span className="ry-prod">
-                  <Swap k={p.id} d={0.2}>
-                    Skinorder <b>{p.short}</b>
-                  </Swap>
-                </span>
-              </motion.span>
-              <motion.span className="ry-price" variants={{ off: { opacity: 0, y: 14 }, on: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}>
-                <Swap k={p.id} d={0.26}>
-                  {money(p.price)}
-                </Swap>
-              </motion.span>
-            </motion.li>
-          )
-        })}
-      </ol>
-    </div>
-  )
-}
-
-/* the concern name, letter by letter, rising out of a clipped line */
-function Word({ text }: { text: string }) {
-  return (
-    <span className="ry-word">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={text} className="ry-word-in" aria-label={text}>
-          {[...text].map((ch, i) => (
-            <motion.span
-              key={i}
-              className="ry-ch"
-              aria-hidden
-              initial={{ y: '110%' }}
-              animate={{ y: 0, transition: { duration: 0.75, delay: 0.12 + i * 0.035, ease: EASE } }}
-              exit={{ y: '-110%', transition: { duration: 0.4, delay: i * 0.015, ease: [0.4, 0, 1, 1] } }}
-            >
-              {ch}
-            </motion.span>
-          ))}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  )
-}
 
 export function YourRoutine() {
-  const { picked, setPicked, addRoutine, setCartOpen } = useStore()
-  const concern: ConcernId = picked ?? 'breakouts'
-  const c = CONCERNS.find((x) => x.id === concern)!
-  const name = c.name
-  const sum = routineSummary(concern, 'both')
-  // remember the concern we came from, so its photo stays underneath while the new one wipes in
-  const last = useRef(concern)
-  const prevRef = useRef<ConcernId | null>(null)
-  if (last.current !== concern) {
-    prevRef.current = last.current
-    last.current = concern
+  const { hour, picked } = useStore()
+  const [part, setPart] = useState<Daypart>('am')
+  // steps in this half of the day: four in the morning, three at night
+  const count = buildRoutine(picked ?? 'breakouts', part).filter((x) => x.product).length
+  // "See my day" in the Consult sets the hour: open on the matching half of the day
+  const [seenHour, setSeenHour] = useState(hour)
+  if (hour !== seenHour) {
+    setSeenHour(hour)
+    setPart(hour >= 18 || hour < 4 ? 'pm' : 'am')
   }
-  const prev = prevRef.current
-  const fig = useRef<HTMLElement>(null)
-  const figIn = useInView(fig, { once: true, amount: 0.3 })
+  const d = DAY[part]
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const parts: Daypart[] = ['am', 'pm']
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    e.preventDefault()
+    const n: Daypart = part === 'am' ? 'pm' : 'am'
+    setPart(n)
+    tabs.current[parts.indexOf(n)]?.focus()
+  }
   return (
-    <section className="ry" id="routine" aria-labelledby="ry-title">
+    <section className={'ry ry-is-' + part} id="routine" aria-labelledby="ry-title">
       <div className="ry-in">
         <header className="ry-head">
           <motion.h2
@@ -205,92 +63,102 @@ export function YourRoutine() {
             viewport={{ once: true, amount: 0.8 }}
             transition={{ duration: 0.9, ease: EASE }}
           >
-            <span className="ry-title-a">Your routine</span>{' '}
-            <span className="ry-title-b">
-              <span aria-hidden>· </span>
-              <Word text={name} />
-            </span>
+            Your routine
           </motion.h2>
+          <div className="ry-switch" role="tablist" aria-label="Time of day">
+            {parts.map((x, i) => (
+              <button
+                key={x}
+                ref={(el) => {
+                  tabs.current[i] = el
+                }}
+                role="tab"
+                id={'ry-tab-' + x}
+                aria-selected={part === x}
+                aria-controls="ry-panel"
+                tabIndex={part === x ? 0 : -1}
+                className="ry-sw"
+                onClick={() => setPart(x)}
+                onKeyDown={onKey}
+              >
+                {DAY[x].name}
+                {part === x && <motion.span layoutId="ry-sw-bar" className="ry-sw-bar" transition={{ duration: 0.7, ease: EASE }} aria-hidden />}
+              </button>
+            ))}
+          </div>
         </header>
 
-        <ConcernPicker
-          value={concern}
-          onChange={setPicked}
-          label="Pick your skin concern"
-          className="ry-tabs"
-          chipClass="ry-tab"
-          renderChip={(x, sel) => (
-            <>
-              {sel && <motion.span layoutId="ry-tab-bar" className="ry-tab-bar" transition={{ duration: 0.6, ease: EASE }} aria-hidden />}
-              {x.name}
-            </>
-          )}
-        />
+        <div className="ry-body" id="ry-panel" role="tabpanel" aria-labelledby={'ry-tab-' + part}>
+          {/* two photographs: a portrait, and a smaller detail set higher, just overlapping it.
+              Both halves of the day stay mounted; the chosen one wipes up over the other. */}
+          <motion.div
+            className="ry-pics"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 1.1, ease: EASE }}
+          >
+            <figure className="ry-main">
+              {parts.map((x) => (
+                <div key={x} className={'ry-shot' + (x === part ? ' is-on' : '')} aria-hidden={x !== part}>
+                  <Img k={DAY[x].photo} sizes="(max-width: 800px) 68vw, 380px" alt="" />
+                </div>
+              ))}
+            </figure>
+            <figure className="ry-tex" aria-hidden>
+              {parts.map((x) => (
+                <div key={x} className={'ry-shot ry-shot-late' + (x === part ? ' is-on' : '')}>
+                  <Img k={DAY[x].tex} sizes="(max-width: 800px) 40vw, 200px" alt="" />
+                </div>
+              ))}
+            </figure>
+          </motion.div>
 
-        <div className="ry-body">
-          <motion.figure ref={fig} className="ry-fig" initial="off" whileInView="on" viewport={{ once: true, amount: 0.3 }}>
-            <AnimatePresence initial={false}>
-              <motion.span
-                key={concern}
-                className="ry-bloom"
-                style={{ background: `radial-gradient(closest-side, ${BLOOM[concern]}, rgba(255,255,255,0))` }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { duration: 1.2, ease: EASE } }}
-                exit={{ opacity: 0, transition: { duration: 1.2, ease: EASE } }}
-                aria-hidden
-              />
+          <div className="ry-side">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={part}
+                className="ry-seq"
+                initial="off"
+                animate="on"
+                exit="out"
+                variants={{ on: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } }}
+              >
+                <motion.h3 className="ry-head2" variants={RISE}>
+                  {d.head}
+                </motion.h3>
+                <motion.p className="ry-body-t" variants={RISE}>
+                  {d.body}
+                </motion.p>
+              </motion.div>
             </AnimatePresence>
-            <div className={'ry-photo' + (figIn ? ' is-in' : '')}>
-              {/* all four photographs stay loaded and stacked; the new one wipes up over the last and settles from a slight zoom */}
-              {CONCERNS.map((x) => {
-                const on = x.id === concern
-                const was = x.id === prev
-                return (
-                  <div key={x.id} className={'ry-photo-in' + (on ? ' is-on' : was ? ' is-was' : '')}>
-                    <Img k={PHOTO[x.id]} sizes="(max-width: 800px) 92vw, 360px" alt="" />
-                  </div>
-                )
-              })}
-            </div>
-          </motion.figure>
 
-          <div className="ry-plan">
-            <div className="ry-days">
-              <Day part="am" concern={concern} />
-              <Day part="pm" concern={concern} />
-            </div>
           </div>
         </div>
 
-        <footer className="ry-foot">
-          <p className="ry-total">
-            <span className="ry-total-k">Routine total</span>
-            <span className="ry-total-v">
-              <Money v={sum.total} />
-            </span>
-            <span className="ry-total-n">
-              {sum.count} products · {money(sum.box)} as a box (10% off)
-            </span>
-          </p>
-          <button
-            className="ry-add"
-            onClick={() => {
-              // let the products land in the Bag before it opens
-              const ms = addRoutine(concern, 'both')
-              window.setTimeout(() => setCartOpen(true), ms ? ms + 150 : 0)
-            }}
-          >
-            <span>
-              Add my
-              <br />
-              routine
-            </span>
-            <ArrowUR />
-          </button>
-        </footer>
+        <motion.footer
+          className="ry-sign"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 1 }}
+          transition={{ duration: 1.2, delay: 0.2, ease: EASE }}
+        >
+          <span className="ry-sign-l">
+            <span className="ry-sign-t">A daily ritual, made for your skin.</span>
+          </span>
+          <span className="ry-sign-n" aria-label={`${count} steps`}>
+            01 — {String(count).padStart(2, '0')}
+          </span>
+        </motion.footer>
       </div>
     </section>
   )
+}
+
+const RISE = {
+  off: { opacity: 0, y: 16 },
+  on: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+  out: { opacity: 0, y: -8, transition: { duration: 0.3, ease: EASE } },
 }
 
 /* ── 05 · The line, by step (was "shop by brand": Skinorder is now one own line) ───── */
