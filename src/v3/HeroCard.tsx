@@ -139,9 +139,9 @@ export function HeroCard() {
             onPointerEnter={() => setHold(true)}
             onPointerLeave={() => setHold(false)}
           >
-            {/* the supplied photo as-is: its own pixels, lossless PNG (no resize, no recompression) */}
+            {/* the supplied photo exactly as-is, black backdrop included: its own pixels, lossless PNG */}
             <img
-              src={`${import.meta.env.BASE_URL}img/f/hero-supplied-2.png`}
+              src={`${import.meta.env.BASE_URL}img/f/hero-supplied-3.png`}
               width={2098}
               height={1180}
               alt="A woman holding Skinorder Brightening Serum up beside her face"
