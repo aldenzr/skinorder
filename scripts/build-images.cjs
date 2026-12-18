@@ -13,6 +13,7 @@ const jobs = [
   // Hero model (client-supplied photo): cut out, skin graded a shade warmer, old bottle removed (classic edits),
   // upscaled with Lanczos. Full 16:9 canvas, transparent; the page supplies the background.
   { src: 'assets-src/faces/hero-model.png', key: 'f/hero-model', widths: [640, 1080, 1600, 2400, 2880, 3840] },
+  { src: 'assets-src/faces/hero-after.png', key: 'f/hero-after', widths: [640, 1080, 1600, 2400, 2880, 3840] },
   // The hand region of the same canvas holding each Skinorder product (crop rect lives in src/v3/heroHold.ts).
   ...fs.readdirSync('assets-src/faces').filter((f) => f.startsWith('hold-')).map((f) => ({ src: 'assets-src/faces/' + f, key: 'f/' + f.replace('.png', ''), widths: [240, 480] })),
   ...['face-front', 'face-profile', 'face-smile', 'noor'].map(f => ({ src: `assets-src/faces/${f}.png`, key: 'f/' + f, widths: [640, 1080, 1600, 2400] })),

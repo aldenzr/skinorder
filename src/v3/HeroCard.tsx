@@ -8,18 +8,17 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-import { CONCERNS, buildRoutine, money, productById, routineSummary, type ConcernId } from '../data/catalog'
+import { CONCERNS, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
-import { HELD, HOLD } from './heroHold'
 import './hero.css'
 
 /* ── Hero: the campaign ───────────────────────────────────
    After Sincère's beauty campaign: the brand's name set huge and pale across the page,
    one portrait in the middle standing in front of it, and small, useful pieces of
    information placed around her. She holds a Skinorder product up by her face; a framed card beside her names the routine, and
-   the four concerns take turns. Her hand holds one product, still.
+   the four concerns take turns. Her hand holds the Brightening Serum; the photograph is still.
    Three depths (the name, her, the card) answer the pointer and the scroll at
    different rates, so the page reads as layers in space. */
 
@@ -28,7 +27,6 @@ const CYCLE = 5200
 const IN = { delay: 0.22, duration: 1 }
 const OUT = 0.4
 const EASE_OUT: [number, number, number, number] = [0.4, 0, 1, 1]
-const pct = (n: number) => `${(n * 100).toFixed(3)}%`
 const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
 
 // each concern has its own light in the card's window
@@ -74,9 +72,6 @@ export function HeroCard() {
   // no pick yet: her hand shows each concern's answer in turn; the line under the button is the clock
   const next = () => setAuto((n) => (n + 1) % CONCERNS.length)
 
-  // what's in her hand: one product, always the same (a still photograph, no switching)
-  const heldId: string = HELD[0]
-  const held = productById(heldId)
 
   /* depth: the name sits furthest back, she is in the middle, the card is nearest */
   const p = usePointer(reduce)
@@ -144,13 +139,7 @@ export function HeroCard() {
             onPointerEnter={() => setHold(true)}
             onPointerLeave={() => setHold(false)}
           >
-            <Img k="f/hero-model" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding a Skinorder product up beside her face" priority />
-            {/* her hand with the product in it: a single still layer over the same spot of the photo */}
-            <div className="hm-hold" style={{ left: pct(HOLD.x), top: pct(HOLD.y), width: pct(HOLD.w), height: pct(HOLD.h) }}>
-              <div className="hm-hold-in">
-                <Img k={`f/hold-${heldId}`} sizes="(max-width: 800px) 25vw, 12vw" alt={`Skinorder ${held.name}`} priority />
-              </div>
-            </div>
+            <Img k="f/hero-after" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding Skinorder Brightening Serum up beside her face" priority />
           </motion.div>
         </motion.div>
       </motion.div>
