@@ -86,7 +86,8 @@
   top: 50%;
   width: max(100%, calc(max(720px, 100svh) * 16 / 9));
   aspect-ratio: 16 / 9;
-  translate: -50% -50%;
+  /* if the two-line description needs more room than her elbow leaves, she steps right just enough */
+  translate: calc(-50% + max(0px, 332.8px - var(--hz-room))) -50%;
   transform-origin: 50% 100%;
 }
 .hm-photo {
@@ -217,6 +218,11 @@
   color: var(--hz-mute);
 }
 /* ── bottom left: one figure, the brands, the promise (after Sincère's stat corner) ── */
+/* room for the description, left margin to 48px short of her elbow tip (31% across the photo) */
+.hz {
+  --hz-w: max(100vw, calc(max(720px, 100svh) * 16 / 9));
+  --hz-room: calc(50vw - 0.19 * var(--hz-w) - var(--m) - 48px);
+}
 .hz-lead {
   position: absolute;
   z-index: 4;
@@ -242,9 +248,12 @@
 }
 .hz-sub p {
   margin: 0;
-  font-size: 15px;
+  /* two lines, kept clear of her elbow: the type shrinks (15px down to 13px) to fit the room the arm leaves */
+  max-width: 25.6em;
+  font-size: clamp(13px, calc(var(--hz-room) / 25.6), 15px);
   line-height: 1.55;
   color: #6c5d55;
+  text-wrap: balance;
 }
 /* the one way in from the hero: opens the Skin Consult */
 .hz-cta {
@@ -292,6 +301,11 @@
   }
   .hz-h1 {
     font-size: 30px;
+  }
+  /* too narrow for two clear lines: the description keeps its 15px and wraps to three */
+  .hz-sub p {
+    max-width: none;
+    font-size: 15px;
   }
   /* she steps a little right so her elbow clears the words */
   .hz-her {
@@ -377,5 +391,10 @@
   }
   .hz-sub {
     min-height: 0;
+  }
+  .hz-sub p {
+    max-width: none;
+    font-size: 15px;
+    text-wrap: pretty;
   }
 }
