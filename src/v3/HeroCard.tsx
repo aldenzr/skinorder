@@ -139,17 +139,7 @@ export function HeroCard() {
             onPointerEnter={() => setHold(true)}
             onPointerLeave={() => setHold(false)}
           >
-            {/* the supplied photo: its own pixels, black backdrop removed (clean outline), cheek smoothed nose-to-ear, lossless PNG */}
-            <img
-              src={`${import.meta.env.BASE_URL}img/f/hero-supplied-5.png`}
-              width={2098}
-              height={1180}
-              alt="A woman holding Skinorder Brightening Serum up beside her face"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              draggable={false}
-            />
+            <Img k="f/hero-after" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding Skinorder Brightening Serum up beside her face" priority />
           </motion.div>
         </motion.div>
       </motion.div>
