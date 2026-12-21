@@ -403,7 +403,7 @@
   text-transform: none;
 }
 .os-filter .o-mini[aria-pressed='true'] {
-  background: var(--ink);
+  background: var(--btn);
   color: #fff;
   border-color: var(--ink);
 }
@@ -571,7 +571,7 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: var(--ink);
+  background: var(--btn);
   z-index: -1;
 }
 @media (prefers-reduced-motion: reduce) {

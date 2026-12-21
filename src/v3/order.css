@@ -147,7 +147,7 @@
   transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 .ow-add:hover {
-  background: var(--ink);
+  background: var(--btn);
   border-color: var(--ink);
   color: #fff;
 }

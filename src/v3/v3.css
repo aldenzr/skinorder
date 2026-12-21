@@ -8,6 +8,9 @@
 :root.v3 {
   --white: #ffffff;
   --ink: #100f0d;
+  /* button fill: same warm dark as the hero's Find your routine */
+  --btn: #2a211c;
+  --btn-hover: #3a2e27;
   --ink-2: #737373;
   --ink-3: #a3a3a3;
   --line: #e3e3e3;
@@ -140,12 +143,12 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 54px;
-  padding: 0 26px;
+  height: 44px;
+  padding: 0 20px;
   border-radius: 999px;
-  font: 500 15px/1 var(--sans);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font: 500 14px/1 var(--sans);
+  letter-spacing: -0.005em;
+  text-transform: none;
   white-space: nowrap;
   transition:
     background 0.25s,
@@ -157,11 +160,11 @@
   transform: scale(0.98);
 }
 .o-pill-dark {
-  background: var(--ink);
-  color: #fff;
+  background: var(--btn);
+  color: #fbf6f2;
 }
 .o-pill-dark:hover {
-  background: #2b2925;
+  background: var(--btn-hover);
 }
 .o-pill-line {
   border: 1px solid var(--line-2);
@@ -173,6 +176,23 @@
 }
 .o-pill-wide {
   width: 100%;
+}
+/* arrow inside dark buttons: same soft disc as Find your routine */
+.v3 .btn .btn-dot {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+  background: rgba(251, 246, 242, 0.14);
+  color: #fbf6f2;
+}
+.v3 .btn:hover .btn-dot {
+  background: rgba(251, 246, 242, 0.22);
+}
+.v3 .chip[aria-pressed='true'],
+.v3 .chip[aria-checked='true'] {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: #fbf6f2;
 }
 .o-label {
   display: table;
@@ -240,15 +260,9 @@
   transform: scaleX(1);
   transform-origin: left;
 }
-/* the nav keeps its own pill, as designed */
+/* the nav pill: same size as Find your routine */
 .o-links .o-pill {
-  height: 42px;
   margin-left: 6px;
-  padding: 0 22px;
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  text-transform: none;
 }
 .o-bag {
   display: inline-flex;
