@@ -17,6 +17,8 @@ const jobs = [
   { src: 'assets-src/faces/hero-after-thumb2.png', key: 'f/hero-after-thumb2', widths: [640, 1080, 1600, 2400, 2880, 3840] },
   // The hand region of the same canvas holding each Skinorder product (crop rect lives in src/v3/heroHold.ts).
   ...fs.readdirSync('assets-src/faces').filter((f) => f.startsWith('hold-')).map((f) => ({ src: 'assets-src/faces/' + f, key: 'f/' + f.replace('.png', ''), widths: [240, 480] })),
+  // Section 3 editorial plates: Pexels photos (20631973, 9774609, 7870751; Pexels License) with Skinorder renders composited locally.
+  ...['ed-ritual', 'ed-hand', 'ed-plinth'].map(f => ({ src: `assets-src/editorial/${f}.jpg`, key: 'e/' + f, widths: [640, 1080, 1600, 2400] })),
   ...['face-front', 'face-profile', 'face-smile', 'noor'].map(f => ({ src: `assets-src/faces/${f}.png`, key: 'f/' + f, widths: [640, 1080, 1600, 2400] })),
 ];
 // ONLY=key1,key2 rebuilds just those images and keeps the rest of the manifest

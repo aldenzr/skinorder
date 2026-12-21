@@ -1,0 +1,96 @@
+/* ───────────── Section 3 · editorial (Editorial.tsx) ─────────────
+   One container: the statement starts on its centre line, the plates
+   share its outer edges. */
+.ed {
+  --gut: clamp(10px, 1.1vw, 16px);
+  background: #fff;
+  color: var(--ink);
+  padding: 0 var(--m) clamp(96px, 9vw, 136px);
+}
+.ed-in {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.ed-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gut);
+  padding: clamp(128px, 11vw, 160px) 0 clamp(112px, 9.5vw, 140px);
+}
+.ed-copy {
+  grid-column: 2;
+  padding-left: calc(var(--gut) / 2);
+}
+.ed-h {
+  margin: 0 0 0 -0.05em; /* optical: the C's bowl sits on the column edge */
+  font-size: clamp(52px, 6.95vw, 100px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.048em;
+}
+.ed-h span {
+  display: block;
+}
+.ed-sub {
+  margin: clamp(32px, 2.8vw, 40px) 0 0;
+  font-size: clamp(16px, 1.32vw, 19px);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: #55524e;
+}
+.ed-plates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gut);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ed-plate {
+  overflow: hidden;
+  background: #ece9e4;
+}
+.ed-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* mobile: statement first, one large plate, then two side by side */
+@media (max-width: 760px) {
+  .ed {
+    padding: 0 0 72px;
+  }
+  .ed-top {
+    grid-template-columns: 1fr;
+    padding: 96px 24px 64px;
+  }
+  .ed-copy {
+    grid-column: 1;
+    padding-left: 0;
+  }
+  .ed-h {
+    font-size: clamp(50px, 14.4vw, 62px);
+  }
+  .ed-br {
+    display: none;
+  }
+  .ed-sub {
+    margin-top: 26px;
+    max-width: 22em;
+    font-size: 17px;
+  }
+  .ed-plates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ed-plate:first-child {
+    grid-column: 1 / -1;
+  }
+  .ed-plate:first-child img {
+    aspect-ratio: 4 / 5;
+    object-position: 70% 100%;
+  }
+}
