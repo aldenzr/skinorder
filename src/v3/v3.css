@@ -675,3 +675,17 @@
   object-fit: contain;
   filter: drop-shadow(0 10px 14px rgba(40, 30, 20, 0.18));
 }
+
+/* ── one heading style, site-wide ──
+   Every section heading takes the type of "A softer start to your day."
+   (.ry-head2): Figtree Light, same size, same spacing. Only the words differ.
+   Exception: Section 3's editorial headline (.ed-h, editorial.css) keeps its
+   own 100px scale after the CHARMÉ reference. */
+:root.v3 :is(.hz-h1, .ry-title, .ry-head2, .ow-title, .o-h2, .bx-sec .sh-title, .sh-title, .of-big) {
+  font-family: var(--sans);
+  font-size: clamp(36px, 3.6vw, 54px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
