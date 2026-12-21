@@ -61,3 +61,30 @@
   font-weight: 300;
   letter-spacing: -0.025em;
 }
+
+/* Consult results: on shorter desktop screens the sticky "Add my routine" bar
+   sat on the step cards' descriptions. Let the product image area give up
+   height first (210px on tall screens, down to 150px) so the description lines
+   clear the bar on the first view. Tall screens and the 1–2 column layouts are
+   unchanged. */
+@media (min-width: 1101px) {
+  .v3 .cs-prod-img {
+    height: clamp(150px, calc(100svh - 740px), 210px);
+  }
+  .v3 .cs-prod-img img {
+    max-height: calc(clamp(150px, calc(100svh - 740px), 210px) - 10px);
+  }
+}
+
+/* Keyboard focus inside the consult: keep a focused control clear of the
+   sticky top bar (76px) and the sticky "Add my routine" bar (WCAG 2.4.11).
+   Affects scroll-into-view only; nothing visual changes. */
+.v3 .cs {
+  scroll-padding-top: 88px;
+  scroll-padding-bottom: 112px;
+}
+@media (max-width: 600px) {
+  .v3 .cs {
+    scroll-padding-bottom: 84px;
+  }
+}
