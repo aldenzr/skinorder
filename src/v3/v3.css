@@ -80,10 +80,18 @@
   font-weight: 400;
   letter-spacing: -0.02em;
 }
-.v3 .lockup .serif,
-.v3 .bx-brand .serif {
+.v3 .lockup .serif {
   font-family: var(--serif);
   letter-spacing: -0.01em;
+}
+/* the wordmark printed on the 3D routine box = the site logo lockup:
+   Figtree 600 at 0.74x the symbol height (see Lockup in Logo.tsx) */
+.v3 .bx-brand .serif {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 .v3 .mono {
   font-family: var(--sans);
@@ -679,13 +687,24 @@
 /* ── one heading style, site-wide ──
    Every section heading takes the type of "A softer start to your day."
    (.ry-head2): Figtree Light, same size, same spacing. Only the words differ.
-   Exception: Section 3's editorial headline (.ed-h, editorial.css) keeps its
-   own 100px scale after the CHARMÉ reference. */
-:root.v3 :is(.hz-h1, .ry-title, .ry-head2, .ow-title, .o-h2, .bx-sec .sh-title, .sh-title, .of-big) {
+   Exceptions, larger on purpose: Section 3's editorial headline (.ed-h,
+   editorial.css, 100px) and the hero headline below (78px). */
+:root.v3 :is(.ry-title, .ry-head2, .ow-title, .o-h2, .bx-sec .sh-title, .sh-title, .of-big) {
   font-family: var(--sans);
   font-size: clamp(36px, 3.6vw, 54px);
   font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+/* hero headline: same Figtree Light, one step up the scale (78px desktop, 46px
+   phone). "routine." keeps its Instrument Serif italic (.hx-em, 1.2em). */
+:root.v3 .hz-h1 {
+  font-family: var(--sans);
+  font-size: clamp(46px, 5.42vw, 78px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-transform: none;
 }

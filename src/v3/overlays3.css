@@ -1,9 +1,15 @@
 /* Clear dress for the shared overlays (Skin Consult, quick view, bag).
    Behaviour and markup are untouched; type, edges and light follow the page. */
+/* overlay headings and display lines: Figtree Light, like every page heading */
 .v3 :is(.cs-title, .cs-build h2, .cs-res-title, .qv-name, .cs-visual-n).serif,
-.v3 .cs-step-in .serif,
-.v3 .cs-sum .serif,
 .v3 .cart .serif {
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+/* small notes that only borrowed the .serif class: unchanged */
+.v3 .cs-step-in .serif,
+.v3 .cs-sum .serif {
   font-family: var(--sans);
   font-weight: 400;
   letter-spacing: -0.025em;
@@ -40,4 +46,18 @@
 }
 .v3 .cart {
   background: #fff;
+}
+
+/* Instrument Serif is kept for the hero accent only: the quick-view quote and
+   the box extras' titles follow the page's Figtree instead. */
+.v3 .qv-quote {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+.v3 .bx-extra h3 {
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: -0.025em;
 }
