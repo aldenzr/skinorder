@@ -968,3 +968,23 @@
     --s: 0.6;
   }
 }
+
+/* footer sign-up: input and button share one 56px height on one row, phones included */
+.o-form {
+  align-items: center;
+}
+.o-form .o-pill {
+  flex: none;
+  height: 56px;
+  padding: 0 28px;
+}
+@media (max-width: 560px) {
+  .o-form input {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 20px;
+  }
+  .o-form .o-pill {
+    padding: 0 22px;
+  }
+}
