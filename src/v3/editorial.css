@@ -24,7 +24,7 @@
 .ed-h {
   margin: 0 0 0 -0.05em; /* optical: the C's bowl sits on the column edge */
   font-size: clamp(52px, 6.95vw, 100px);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 0.98;
   letter-spacing: -0.048em;
 }
