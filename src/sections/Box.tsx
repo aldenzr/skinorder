@@ -61,11 +61,11 @@ export function Box({ n = "09" }: { n?: string }) {
 
           <div className="bx-panel">
             <div className="bx-field">
-              <p className="mono bx-k">Skin concern</p>
+              {!lean && <p className="mono bx-k">Skin concern</p>}
               <ConcernPicker value={concern} onChange={setConcern} className="bx-chips" label="Box for which concern" />
             </div>
             <div className="bx-field">
-              <p className="mono bx-k">Routine</p>
+              {!lean && <p className="mono bx-k">Routine</p>}
               <div className="bx-seg" role="radiogroup" aria-label="Which half of the day">
                 {(['both', 'am', 'pm'] as Plan[]).map((p) => (
                   <button key={p} role="radio" aria-checked={plan === p} onClick={() => setPlan(p)}>
@@ -76,14 +76,16 @@ export function Box({ n = "09" }: { n?: string }) {
             </div>
 
             <div className="bx-price" aria-live="polite">
-              <div>
-                <p>
-                  {sum.count} products, in order of use
-                </p>
-                <p className="muted">
-                  Bought separately <s>{money(sum.total)}</s>
-                </p>
-              </div>
+              {!lean && (
+                <div>
+                  <p>
+                    {sum.count} products, in order of use
+                  </p>
+                  <p className="muted">
+                    Bought separately <s>{money(sum.total)}</s>
+                  </p>
+                </div>
+              )}
               <p className="bx-big">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span key={sum.box} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>
@@ -94,7 +96,8 @@ export function Box({ n = "09" }: { n?: string }) {
               </p>
             </div>
 
-            <div className="bx-field">
+            {/* v3 drops the cadence picker: the box refills every 8 weeks, shown on the cart line */}
+            {!lean && <div className="bx-field">
               <p className="mono bx-k">Refill every</p>
               <div className="bx-seg bx-cad" role="radiogroup" aria-label="Refill cadence">
                 {CADENCE.map((c) => (
@@ -103,12 +106,7 @@ export function Box({ n = "09" }: { n?: string }) {
                   </button>
                 ))}
               </div>
-              {lean && (
-                <p className="bx-note">
-                  {cadence ? <>Next box around {shipDate(cadence)}. Swap a product or skip a step anytime.</> : <>One box, no refills. Add them later anytime.</>}
-                </p>
-              )}
-              {!lean && <p className="bx-note">
+              <p className="bx-note">
                 {cadence ? (
                   <>
                     Next box ships around <b>{shipDate(cadence)}</b>. 10% off every refill. Swap a product or skip a step anytime (demo).
@@ -116,8 +114,8 @@ export function Box({ n = "09" }: { n?: string }) {
                 ) : (
                   <>One box, no refills. You can always add them later (demo).</>
                 )}
-              </p>}
-            </div>
+              </p>
+            </div>}
 
             <div className="bx-actions">
               <button className="btn" onClick={add}>
