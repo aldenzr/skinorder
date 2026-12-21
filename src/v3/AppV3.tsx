@@ -14,7 +14,7 @@ import { Footer3, Reviews3, Shelf3 } from './Sections3'
 import { HowItWorks } from './HowItWorks'
 import { Editorial } from './Editorial'
 import { OurPromise } from './Promise'
-import { BrandRows, YourRoutine } from './Brief3'
+import { YourRoutine } from './Brief3'
 import './v3.css'
 import './sections3.css'
 import './overlays3.css'
@@ -41,9 +41,7 @@ export default function AppV3() {
           <YourRoutine />
           <Editorial />
           <HowItWorks />
-          <Shelf3>
-            <BrandRows />
-          </Shelf3>
+          <Shelf3 />
           <OurPromise />
           <Box n="" />
           <Reviews3 />

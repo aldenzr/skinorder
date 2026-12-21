@@ -677,7 +677,6 @@ export function Footer3() {
         <a href="#counter">About</a>
         <a href="#routine">Routines</a>
         <a href="#shelf">Shop by step</a>
-        <a href="#line">The line</a>
         <a href="#refills">Refills</a>
       </nav>
       <details className="of-credits">
