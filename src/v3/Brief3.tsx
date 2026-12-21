@@ -146,9 +146,7 @@ export function YourRoutine() {
           <span className="ry-sign-l">
             <span className="ry-sign-t">A daily ritual, made for your skin.</span>
           </span>
-          <span className="ry-sign-n" aria-label={`${count} steps`}>
-            01 — {String(count).padStart(2, '0')}
-          </span>
+          <span className="ry-sign-n">{count} steps</span>
         </motion.footer>
       </div>
     </section>
