@@ -80,19 +80,6 @@
   font-weight: 400;
   letter-spacing: -0.02em;
 }
-.v3 .lockup .serif {
-  font-family: var(--serif);
-  letter-spacing: -0.01em;
-}
-/* the wordmark printed on the 3D routine box = the site logo lockup:
-   Figtree 600 at 0.74x the symbol height (see Lockup in Logo.tsx) */
-.v3 .bx-brand .serif {
-  font-family: var(--sans);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.025em;
-}
 .v3 .mono {
   font-family: var(--sans);
   text-transform: none;

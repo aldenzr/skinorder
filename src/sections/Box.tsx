@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useInView, useSpring, useTransform } from 'mot
 import { CONCERNS, PLAN_LABEL, STEPS, money, routineSummary, type ConcernId, type Plan } from '../data/catalog'
 import { SectionHead } from '../components/SectionHead'
 import { ConcernPicker } from '../components/ConcernPicker'
-import { Symbol } from '../components/Logo'
+import { Symbol, Wordmark } from '../components/Logo'
 import { Img } from '../lib/Img'
 import { EASE, Reveal } from '../lib/Reveal'
 import { Arrow } from '../components/icons'
@@ -237,7 +237,14 @@ function BoxStage({ lean, concern, plan, name, products }: { lean?: boolean; con
           <div className="bx-face bx-front">
             <div className="bx-brand">
               <Symbol size={30} />
-              <span className="serif">Skinorder</span>
+              {/* printed wordmark: main drawing; the box shrinks on phones, so it switches to the navbar drawing there.
+                  Scaled from 32.7 rather than 30 so the print matches the approved mockup (a touch larger than the header ratio). */}
+              <span className="bx-wm bx-wm-main">
+                <Wordmark symbolSize={32.7} version="main" title="Skinorder" />
+              </span>
+              <span className="bx-wm bx-wm-nav">
+                <Wordmark symbolSize={32.7} version="nav" title="Skinorder" />
+              </span>
             </div>
             <p className="mono bx-label">
               {name} · {PLAN_LABEL[plan]}
