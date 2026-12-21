@@ -10,7 +10,8 @@ import { HeroCard } from './HeroCard'
 
 // the earlier orbit hero stays reachable at ?orbit
 const ORBIT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('orbit')
-import { Footer3, Order, Reviews3, Shelf3 } from './Sections3'
+import { Footer3, Reviews3, Shelf3 } from './Sections3'
+import { HowItWorks } from './HowItWorks'
 import { Editorial } from './Editorial'
 import { OurPromise } from './Promise'
 import { BrandRows, YourRoutine } from './Brief3'
@@ -21,6 +22,7 @@ import './promise.css'
 import './brief3.css'
 import './editorial.css'
 import './order.css'
+import './hiw.css'
 
 /** Skinorder homepage, "Clear" direction (after Overlay's design language). */
 export default function AppV3() {
@@ -38,7 +40,7 @@ export default function AppV3() {
           {ORBIT ? <Hero3 /> : <HeroCard />}
           <YourRoutine />
           <Editorial />
-          <Order />
+          <HowItWorks />
           <Shelf3>
             <BrandRows />
           </Shelf3>
