@@ -100,7 +100,9 @@
 .o-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /* room for ascenders and the serif italic's descenders inside the reveal mask, without moving the lines */
+  padding: 0.08em 0 0.14em;
+  margin: -0.08em 0 -0.08em;
 }
 .o-line > span {
   display: block;
@@ -287,6 +289,11 @@
 }
 .o-menu {
   font-size: 16px;
+}
+/* phones: Bag and Menu get a 44px-tall tap area; the bar's layout doesn't move */
+.o-nav-m > button {
+  padding-block: 10px;
+  margin-block: -10px;
 }
 .o-sheet {
   position: fixed;

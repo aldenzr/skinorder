@@ -389,7 +389,9 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
   const note = fitNote(answers)
   const steps = buildRoutine(answers.concern, part, fit)
   const sum = routineSummary(answers.concern, answers.time, fit)
-  const key = routineKey(answers.concern, answers.time, { fit })
+  // the v3 page has no box section, so its refill set-up lives here: the box comes back every 8 weeks
+  const refill = document.documentElement.classList.contains('v3') ? { weeks: 8 } : {}
+  const key = routineKey(answers.concern, answers.time, { fit, ...refill })
   const inCart = lines.some((l) => l.key === key)
   const concernName = CONCERNS.find((c) => c.id === answers.concern)!.name
 
@@ -491,7 +493,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
             {sum.count} Skinorder products · <s><Count to={sum.total} /></s>
           </p>
           <p>
-            Skinorder routine box <b><Count to={sum.box} delay={1.1} /></b> <span className="muted">(demo, 10% off)</span>
+            Skinorder routine box <b><Count to={sum.box} delay={1.1} /></b> <span className="muted">(demo, 10% off{refill.weeks ? ', refills every 8 weeks' : ''})</span>
           </p>
         </div>
         <div className="cs-sum-actions">
@@ -509,8 +511,8 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
               </span>
             </button>
           ) : (
-            <button className="btn cs-add" onClick={() => addRoutine(answers.concern, answers.time, { fit })}>
-              Add my routine
+            <button className="btn cs-add" onClick={() => addRoutine(answers.concern, answers.time, { fit, ...refill })}>
+              {refill.weeks ? 'Set up refills' : 'Add my routine'}
               <span className="btn-dot">
                 <Arrow />
               </span>
@@ -538,7 +540,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
             goTo('help')
           }}
         >
-          Still unsure? Ask Noor's team.
+          Still unsure? Ask the Skinorder team.
         </a>
       </p>
     </motion.div>

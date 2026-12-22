@@ -51,25 +51,34 @@
   font-size: clamp(130px, 21.4vw, 380px);
   line-height: 0.86;
   letter-spacing: -0.05em;
+  /* the type's own optical centre sat this far right of the page centre; the wordmark keeps that place */
+  position: relative;
+  left: 0.031em;
   transform-origin: 50% 50%;
   will-change: transform;
 }
 .hz-br {
   display: none;
 }
+/* each letter is a glyph of the approved wordmark (HeroWord.tsx): the boxes tile edge to
+   edge, so no padding or letter-spacing between them; the mask leaves room below for the rise.
+   The top padding sets the letters where the type stood (same ascender and x-height line). */
 .hz-ch {
-  display: inline-block;
+  display: block;
   overflow: hidden;
-  padding: 0 0.01em 0.06em;
+  padding: 0.06em 0 0.06em;
 }
 .hz-ch > span {
-  display: inline-block;
-  /* each letter is lit from above and fades into the page below */
-  background: linear-gradient(180deg, #c49a83 0%, rgba(201, 160, 138, 0.72) 42%, rgba(236, 214, 200, 0.15) 86%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  display: block;
   will-change: transform, opacity;
+}
+/* the wordmark's band (ascender to overshoot) is 0.72em tall: the name keeps the width the
+   type had, at the wordmark's own proportions. Its light-to-page fade is drawn in the SVG. */
+.hz-glyph {
+  display: block;
+  height: 0.72em;
+  width: calc(0.72em * var(--gw));
+  overflow: visible;
 }
 
 /* ── her ── */
@@ -312,11 +321,18 @@
   }
 }
 
-/* ── phones: the name on two lines, her in front of it, then the words ── */
+/* ── phones: the name on two lines, her in front of it, then the words ──
+   The whole hero is one screen: the stage takes the height the words leave
+   (--hz-S, measured on the phone's smallest visible height), and every piece
+   of the stage is placed as a share of it, so the picture keeps its
+   composition and only its scale changes from phone to phone. At the
+   reference size (--hz-S = 136vw) the numbers below give the original layout. */
 @media (max-width: 800px) {
   .hz {
+    --hz-lead: 240px; /* heading + three-line description + button */
+    --hz-S: clamp(84vw, calc(100svh - var(--nav-h) - 28px - var(--hz-lead) - 28px), 136vw);
     height: auto;
-    padding-bottom: 40px;
+    padding-bottom: 28px;
     /* the same background as on desktop: no separate shade for phones */
   }
   .hz-word {
@@ -324,8 +340,23 @@
   }
   .hz-word-in {
     width: 100%;
-    font-size: 39vw;
+    font-size: calc(var(--hz-S) * 0.2868);
     line-height: 0.8;
+  }
+  /* the two lines keep the type's spacing (0.86em line to line) and its place */
+  .hz-ch {
+    padding: 0.03em 0 0.11em;
+  }
+  /* each line is centred on its letters: the boxes either side of the break hold 10 units of
+     the gap between n and o (0.72em / 156 per unit), which belongs to neither line */
+  .hz-word-in {
+    left: 0;
+  }
+  .hz-ch:nth-of-type(3) {
+    margin-right: -0.046em;
+  }
+  .hz-ch:nth-of-type(4) {
+    margin-left: -0.046em;
   }
   .hz-br {
     display: block;
@@ -335,14 +366,14 @@
   .hz-stage {
     position: relative;
     inset: auto;
-    height: calc(var(--nav-h) + 136vw);
+    height: calc(var(--nav-h) + var(--hz-S));
     overflow: visible;
   }
-  /* her face and the product centred on the phone, the photo's foot ending ~20px above the heading */
+  /* her face and the product centred on the phone, the photo's foot fading out just above the heading */
   .hz-her {
-    width: 207vw;
-    left: -74.9vw;
-    top: calc(var(--nav-h) + 23.6vw);
+    width: calc(var(--hz-S) * 1.522);
+    left: calc(50vw - var(--hz-S) * 0.9184);
+    top: calc(var(--nav-h) + var(--hz-S) * 0.1735);
     translate: none;
     -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
     mask-image: linear-gradient(180deg, #000 82%, transparent);
@@ -350,11 +381,16 @@
   .hz-card-wrap {
     right: var(--m);
     bottom: auto;
-    top: calc(var(--nav-h) + 92vw);
-    width: 34vw;
+    top: calc(var(--nav-h) + var(--hz-S) * 0.6765);
+    /* never so narrow that the routine's name runs into the bottle */
+    width: clamp(124px, var(--hz-S) * 0.27, 34vw);
   }
   .hz-card {
     border-radius: 16px;
+  }
+  /* the bottle stands a little higher, leaving two clear lines for the name and price */
+  .hz-card-st {
+    inset: 7% 0 37%;
   }
   .hz-card-n {
     font-size: 10px;
@@ -369,7 +405,7 @@
     width: auto;
     margin-top: 28px;
     padding: 0 var(--m);
-    /* on phones this block sits below the fold: you scroll to it, so it must not fade out as you do */
+    /* on phones this block is part of the first screen; it must not fade out as you scroll */
     opacity: 1 !important;
     transform: none !important;
   }
@@ -380,5 +416,8 @@
     max-width: none;
     font-size: 15px;
     text-wrap: pretty;
+  }
+  .hz-cta {
+    margin-top: 24px;
   }
 }

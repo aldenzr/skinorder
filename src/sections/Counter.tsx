@@ -12,7 +12,7 @@ const NOTES = [
   { t: 'Give it a few weeks.', b: 'Skin is slow. Judge a routine by the month, not the morning.' },
 ]
 
-/** 07 · From the counter: Noor Haddad, a fictional esthetician who frames the brand's advice. */
+/** 07 · From the counter: the Skinorder team's advice, in four steps and three notes. */
 export function Counter() {
   const { openConsult } = useStore()
   return (
@@ -26,13 +26,12 @@ export function Counter() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 id="ct-title" className="serif ct-quote">
-              Hi, I'm Noor. <span>Most routines I see at the counter have</span> too many steps, <span>in</span> the wrong order.{' '}
+              <span>Most routines we see at the counter have</span> too many steps, <span>in</span> the wrong order.{' '}
               <span>So we kept</span> four, <em>and put them in line.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.2} className="ct-sign">
-            <p className="ct-name">Noor Haddad</p>
-            <p className="mono">Esthetician · fictional character for this concept</p>
+            <p className="ct-name">The Skinorder team</p>
           </Reveal>
 
           <ol className="ct-notes">
@@ -52,7 +51,7 @@ export function Counter() {
           </ol>
 
           <Reveal className="ct-ask" delay={0.15}>
-            <p>Not sure where to start? Tell Noor what's bothering your skin.</p>
+            <p>Not sure where to start? Tell us what's bothering your skin.</p>
             <div className="ct-tags">
               {CONCERNS.map((c) => (
                 <button key={c.id} className="chip" onClick={() => openConsult({ concern: c.id })}>
@@ -73,7 +72,7 @@ export function Counter() {
           <div className="ct-photo-in">
             <Img k="s/portrait-2" sizes="(max-width: 900px) 92vw, 44vw" alt="Portrait of a woman with short dark hair and gold earrings, arms folded" />
           </div>
-          <p className="mono ct-cap">Noor is fictional · Photo: McFollis, Unsplash</p>
+          <p className="mono ct-cap">Photo: McFollis, Unsplash</p>
         </Reveal>
       </div>
     </section>

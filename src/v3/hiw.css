@@ -462,8 +462,9 @@
   .hw {
     height: 500vh;
   }
+  /* the whole word inside the page margins (it was cut at the right edge) */
   .hw-word {
-    font-size: 31vw;
+    font-size: 27vw;
     top: 44%;
   }
   .hw-prod {
@@ -490,13 +491,17 @@
   .hw-ring {
     left: 50%;
     top: calc(46% - 17vh); /* the settled tube's centre on phones */
-    width: 70vw;
+    /* on short phones the ring shrinks so its top stays clear of the bar */
+    width: min(70vw, calc(58svh - 144px));
   }
+  /* the closing block sits on the page margin, centred in the space below the
+     settled tube's ring (ring bottom = 46% - 17vh + 35vw; the block is ~200px) */
   .hw-end {
-    left: 32px;
-    right: 32px;
+    left: var(--m);
+    right: var(--m);
     top: auto;
-    bottom: 7vh;
+    bottom: max(7vh, calc(35.5vh - 17.5vw - 100px));
+    bottom: max(7svh, calc(35.5svh - 17.5vw - 100px));
     translate: none;
     width: auto;
   }

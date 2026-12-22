@@ -7,7 +7,7 @@ import { EASE } from '../lib/Reveal'
 const NAV = [
   { href: '#order', label: 'How it works' },
   { href: '#shelf', label: 'Shop' },
-  { href: '#refills', label: 'Routine box' },
+  { href: '#routine', label: 'Routines' },
 ]
 
 /** Wordmark left; quiet text links and one black pill on the right. */

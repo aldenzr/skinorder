@@ -764,6 +764,7 @@ const CREDITS = [
   ['Cream texture', 'Jocelyn Morales'],
   ['Sunscreen on skin', 'Anna Shvets'],
   ['Serum and dropper', 'Olha Ruskykh'],
+  ['From the counter portrait', 'Ron Lach'],
 ]
 export function Footer3() {
   const [email, setEmail] = useState('')
@@ -814,7 +815,9 @@ export function Footer3() {
         </div>
       </div>
       <div className="of-help" id="help">
-        <p>Not sure which routine is yours? Ask Noor's team.</p>
+        <p>
+          Not sure which routine is yours? <span className="of-help-ask">Ask the Skinorder team.</span>
+        </p>
         {HELP_HREF ? (
           <a className="o-pill" href={HELP_HREF}>
             Ask a question
@@ -829,7 +832,6 @@ export function Footer3() {
         <a href="#counter">About</a>
         <a href="#routine">Routines</a>
         <a href="#shelf">Shop by step</a>
-        <a href="#refills">Refills</a>
       </nav>
       <details className="of-credits">
         <summary className="o-fine">Photo credits</summary>

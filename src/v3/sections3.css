@@ -811,10 +811,16 @@
   color: var(--ink-3);
   font-size: 13px;
 }
+/* phones: one screen. The photo takes the height the review leaves (about 500px
+   with the bar), so the quote, the name and the arrows are seen with it. */
 @media (max-width: 760px) {
   .orv-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 28px;
+  }
+  .orv-ph {
+    aspect-ratio: auto;
+    height: clamp(170px, calc(100svh - 500px), 125vw);
   }
   .orv-tx {
     padding: 0;

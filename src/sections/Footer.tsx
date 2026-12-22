@@ -10,7 +10,7 @@ import './Footer.css'
 /** Photography credits: free licences only (Pexels License / Unsplash License). */
 const CREDITS = [
   ['Hero portrait', 'İlkin Efendiyev', 'Pexels'],
-  ['Noor portrait', 'McFollis', 'Unsplash'],
+  ['Counter portrait', 'McFollis', 'Unsplash'],
   ['Bare-skin portrait', 'Andrea Piacquadio', 'Pexels'],
   ['Applying cream', 'Pırıl Şahin', 'Pexels'],
   ['Gel texture', 'Allec Gomes', 'Pexels'],
@@ -42,7 +42,7 @@ export function Footer() {
           <div>
             <p className="mono ft-k">10 · Stay in order</p>
             <h2 id="ft-title" className="serif ft-title">
-              New routines, refills and the odd note from Noor. <em>Twice a month.</em>
+              New routines, refills and the odd note from the counter. <em>Twice a month.</em>
             </h2>
           </div>
           <form className="ft-form" onSubmit={submit} noValidate>
@@ -137,7 +137,7 @@ export function Footer() {
         <div className="ft-fine">
           <p>
             Skinorder is a concept store made for a design portfolio. Nothing here is for sale. Product names, packaging and prices belong to their brands
-            and were checked on the brands' official US sites on 15 December 2026. Noor Haddad and all reviews are fictional.
+            and were checked on the brands' official US sites on 15 December 2026. All reviews are illustrative.
           </p>
           <p className="mono">© 2026 Skinorder concept</p>
         </div>

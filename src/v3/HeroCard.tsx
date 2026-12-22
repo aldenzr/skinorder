@@ -11,6 +11,7 @@ import {
 import { CONCERNS, buildRoutine, money, routineSummary, type ConcernId } from '../data/catalog'
 import { Img } from '../lib/Img'
 import { HeroSpin, SPIN } from './HeroSpin'
+import { GLYPHS, WordGlyph } from './HeroWord'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
 import { SCROLL_SPRING } from '../lib/motion'
@@ -25,7 +26,6 @@ import './hero.css'
    different rates, so the page reads as layers in space. */
 
 const CYCLE = 5200
-const WORD = ['s', 'k', 'i', 'n', 'o', 'r', 'd', 'e', 'r']
 
 // pointer position over the hero, -1..1 on each axis, eased; still on touch screens and for reduced motion
 function usePointer(reduce: boolean | null) {
@@ -102,16 +102,17 @@ export function HeroCard() {
       {/* the name, set huge across the page behind her */}
       <motion.div className="hz-word" aria-hidden style={{ x: wordX, y: wordY }}>
         <motion.div className="hz-word-in" style={{ y: wordSY, scaleX: wordSpread }}>
-          {WORD.map((ch, i) => [
-            // phones set the name on two lines: skin / order
-            i === 4 && <i className="hz-br" key="br" />,
+          {/* the approved wordmark, one letter per glyph (HeroWord.tsx) */}
+          {GLYPHS.map((g, i) => [
+            // phones set the name on two lines: skin / order (the break falls after the joined i–n)
+            i === 3 && <i className="hz-br" key="br" />,
             <span className="hz-ch" key={i}>
               <motion.span
                 initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(8px)' }}
                 animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                transition={{ delay: 0.15 + Math.abs(i - 4) * 0.06, duration: 1.4, ease: EASE }}
+                transition={{ delay: 0.15 + Math.abs(i - 3.5) * 0.06, duration: 1.4, ease: EASE }}
               >
-                {ch}
+                <WordGlyph g={g} />
               </motion.span>
             </span>,
           ])}

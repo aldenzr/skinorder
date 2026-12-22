@@ -58,14 +58,16 @@
   object-fit: cover;
 }
 
-/* mobile: statement first, one large plate, then two side by side */
+/* mobile: statement first, one large plate, then two side by side.
+   The statement and the large plate are one screen: the plate takes the height
+   the words leave (about 366px with the bar), within sensible limits. */
 @media (max-width: 760px) {
   .ed {
     padding: 0 0 72px;
   }
   .ed-top {
     grid-template-columns: 1fr;
-    padding: 96px 24px 64px;
+    padding: 56px 24px 28px;
   }
   .ed-copy {
     grid-column: 1;
@@ -78,9 +80,10 @@
     display: none;
   }
   .ed-sub {
-    margin-top: 26px;
+    margin-top: 22px;
     max-width: 22em;
     font-size: 17px;
+    text-wrap: pretty;
   }
   .ed-plates {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -90,7 +93,8 @@
     grid-column: 1 / -1;
   }
   .ed-plate:first-child img {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: auto;
+    height: clamp(280px, calc(100svh - 366px), 125vw);
     object-position: 70% 100%;
   }
 }

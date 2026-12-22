@@ -4,14 +4,14 @@ import { StoreProvider } from '../state/store'
 import { useOffscreenPause } from '../lib/useOffscreenPause'
 import { CartDrawer } from '../components/CartDrawer'
 import { Consult } from '../components/Consult'
-import { Box } from '../sections/Box'
 import { Header3 } from './Header3'
 import { Hero3 } from './Hero3'
 import { HeroCard } from './HeroCard'
 
 // the earlier orbit hero stays reachable at ?orbit
 const ORBIT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('orbit')
-import { Footer3, Reviews3, Shelf3 } from './Sections3'
+import { Footer3, Reviews3 } from './Sections3'
+import { Shelf3 } from './Shop3'
 import { HowItWorks } from './HowItWorks'
 import { Editorial } from './Editorial'
 import { OurPromise } from './Promise'
@@ -27,6 +27,7 @@ import './hiw.css'
 // the design system goes last: tokens and one rule per role, over every section sheet
 import './system.css'
 import './motion.css'
+import './mobile.css'
 
 /** Skinorder homepage, "Clear" direction (after Overlay's design language). */
 export default function AppV3() {
@@ -48,7 +49,6 @@ export default function AppV3() {
           <HowItWorks />
           <Shelf3 />
           <OurPromise />
-          <Box n="" />
           <Reviews3 />
         </main>
         <Footer3 />

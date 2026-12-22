@@ -1,0 +1,12 @@
+/* Phone-only (≤ 560px). Section layouts on phones live in each section's own sheet. */
+@media (max-width: 560px) {
+  /* footer: the help line breaks after its question, never inside "Ask the Skinorder team." */
+  :root.v3 .of-help-ask {
+    display: inline-block;
+  }
+  /* bag: the free-shipping line lines up with the title and the items */
+  :root.v3 .cart-ship {
+    margin-inline: 32px;
+    padding-inline: 0;
+  }
+}

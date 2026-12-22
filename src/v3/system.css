@@ -228,3 +228,37 @@
     margin-bottom: var(--head-gap);
   }
 }
+
+/* ── corner radius: one restrained scale ─────────────────────────────
+   0 for editorial photography, 2px for hairline details, 6px for every
+   control, 10px for cards and product tiles, 16px for large photos,
+   dialogs and the drawer. 50% only for true circles (icon buttons,
+   dots, bubbles, the Promise oval), which keep their own rules. */
+:root.v3 {
+  --r-xs: 2px;
+  --r-control: 6px;
+  --r-card: 10px;
+  --r-panel: 16px;
+}
+/* controls: buttons, chips, tags, inputs */
+:root.v3 :is(.o-pill, .o-mini, .sp-chip, .sp-add, .hz-cta, .btn, .btn-ghost, .o-label, .of input, .skip, .sp-tile-view, .op-try) {
+  border-radius: var(--r-control);
+}
+/* hairline details and small keys */
+:root.v3 :is(.cart-bar, .cs-bar, .cs-bar i, .cs-top i) {
+  border-radius: var(--r-xs);
+}
+:root.v3 .cs-opt-k {
+  border-radius: 4px;
+}
+/* cards: text cards, answer rows, product tiles, the hero product card */
+:root.v3 :is(.op-card-in, .cs-opt, .cart-ship, .hz-card, .sp-tile) {
+  border-radius: var(--r-card);
+}
+/* panels: large photos, dialogs, the bag drawer */
+:root.v3 :is(.orv-ph, .qv, .cart, .cs-visual) {
+  border-radius: var(--r-panel);
+}
+:root.v3 .qv-media {
+  border-radius: 12px;
+}

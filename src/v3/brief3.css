@@ -223,40 +223,55 @@
     width: 34%;
   }
 }
+/* phones: one screen. Title and tabs share a row; the two photographs keep their
+   overlap but take their size from the screen's height (the words below them need
+   about 500px), so heading, pictures, copy and sign-off are seen together. */
 @media (max-width: 800px) {
+  .ry {
+    --ry-mw: clamp(150px, calc((100svh - 500px) / 1.5), 60%);
+    padding-top: 56px;
+    padding-bottom: 32px;
+  }
   .ry-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
   }
   .ry-switch {
     gap: 20px;
   }
   .ry-body {
     display: block;
-    margin-top: 48px;
+    margin-top: 28px;
   }
+  /* the portrait on the left, the detail higher and over its right edge */
   .ry-pics {
-    padding: 72px 0 0;
+    padding: calc(var(--ry-mw) * 0.25) 0 0;
   }
   .ry-main {
-    width: 66%;
+    width: var(--ry-mw);
   }
   .ry-tex {
-    left: auto;
-    right: 0;
-    width: 40%;
+    left: calc(var(--ry-mw) * 0.9);
+    right: auto;
+    width: calc(var(--ry-mw) * 0.62);
   }
   .ry-side {
-    padding-top: 64px;
+    padding-top: 28px;
   }
   .ry-seq {
     padding-right: 0;
   }
   .ry-body-t {
-    font-size: 17px;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.6;
   }
-
+  /* the sign-off stays with the copy above it */
+  .ry-sign {
+    margin-top: 28px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ry,
@@ -1201,6 +1216,18 @@
 @media (max-width: 800px) {
   .of-bottom {
     grid-template-columns: 1fr;
+  }
+  /* phones: the footer opens one section-gap below the last section, not two */
+  .of {
+    padding-top: 8px;
+  }
+  .of-base a {
+    white-space: nowrap;
+  }
+  /* footer links: a full-height tap area without moving the text */
+  .of-links a {
+    padding: 11px 0;
+    margin: -11px 0;
   }
 }
 
