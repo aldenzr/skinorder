@@ -1224,10 +1224,23 @@
   .of-base a {
     white-space: nowrap;
   }
-  /* footer links: a full-height tap area without moving the text */
+  /* footer links: a full-size tap area (at least 44px each way) without moving the text */
   .of-links a {
-    padding: 11px 0;
-    margin: -11px 0;
+    padding: 12px 4px;
+    margin: -12px -4px;
+  }
+  .of-credits summary,
+  .of-base a {
+    position: relative;
+  }
+  .of-credits summary::after,
+  .of-base a::after {
+    content: '';
+    position: absolute;
+    inset: -13px -4px;
+  }
+  .of-base a::after {
+    inset: -5px -4px;
   }
 }
 

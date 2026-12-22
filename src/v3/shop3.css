@@ -232,11 +232,11 @@
   justify-self: start;
   min-width: 64px;
 }
-/* 44px touch target around the 34px pill */
+/* 46px touch target around the 34px pill */
 .sp-meta .sp-add::after {
   content: '';
   position: absolute;
-  inset: -5px;
+  inset: -6px;
 }
 .sp-add.is-added {
   background: var(--btn);
@@ -275,8 +275,8 @@
     align-self: stretch;
     justify-content: flex-start;
     gap: 5px;
-    margin: -5px calc(var(--m) * -1);
-    padding: 5px var(--m);
+    margin: -6px calc(var(--m) * -1);
+    padding: 6px var(--m); /* room for the chips' tap areas, which the scrolling row would clip */
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-padding-inline: var(--m);
@@ -291,11 +291,11 @@
     padding: 0 11px; /* all five fit from 390px up; narrower phones scroll the row */
     min-width: 0;
   }
-  /* a 44px-tall tap area around each 34px chip */
+  /* a 46px-tall tap area around each 34px chip */
   .sp-filter .sp-chip::after {
     content: '';
     position: absolute;
-    inset: -5px -3px;
+    inset: -6px -3px;
   }
   /* one and a half cards in view, large enough to read the packs; the track runs to the screen edges so the next card peeks in */
   .sp-grid {
@@ -371,4 +371,15 @@
   .sp-desc {
     margin-top: 8px;
   }
+}
+
+/* Shop corners: the small controls (34px chips, Add, the "Quick view" tag) take 4px, the same
+   corner relative to their height as the 6px on the 48px buttons; product tiles take 8px.
+   Scoped to the Shop only. The global scale in system.css stays as it is, and this rule is
+   more specific than it, so it holds although system.css loads later. */
+:root.v3 .sp-line :is(.sp-chip, .sp-add, .sp-tile-view) {
+  border-radius: 4px;
+}
+:root.v3 .sp-line .sp-tile {
+  border-radius: 8px;
 }
