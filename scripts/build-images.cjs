@@ -19,6 +19,10 @@ const jobs = [
   ...fs.readdirSync('assets-src/faces').filter((f) => f.startsWith('hold-')).map((f) => ({ src: 'assets-src/faces/' + f, key: 'f/' + f.replace('.png', ''), widths: [240, 480] })),
   // Section 3 editorial plates: Pexels photos (20631973, 9774609, 7870751; Pexels License) with Skinorder renders composited locally.
   ...['ed-ritual', 'ed-hand', 'ed-plinth'].map(f => ({ src: `assets-src/editorial/${f}.jpg`, key: 'e/' + f, widths: [640, 1080, 1600, 2400] })),
+  // Shop editorial photo: Pexels 6954633 by Olha Ruskykh (Pexels License), unedited original 3936x2624.
+  { src: 'assets-src/stock/shop-ritual.jpg', key: 's/shop-ritual', widths: [640, 1080, 1600, 2400, 3200, 3840] },
+  // Reviews photo: Pexels 6954624 by Olha Ruskykh (Pexels License), unedited original 2624x3936.
+  { src: 'assets-src/stock/r-review.jpg', key: 's/r-review', widths: [640, 1080, 1600, 2400] },
   ...['face-front', 'face-profile', 'face-smile', 'noor'].map(f => ({ src: `assets-src/faces/${f}.png`, key: 'f/' + f, widths: [640, 1080, 1600, 2400] })),
 ];
 // ONLY=key1,key2 rebuilds just those images and keeps the rest of the manifest

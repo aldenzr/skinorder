@@ -574,26 +574,41 @@ export function Reviews3() {
   const go = (d: number) => setI((n) => (n + d + REVIEWS.length) % REVIEWS.length)
   return (
     <section className="o-sec orv" aria-labelledby="orv-title">
-      <h2 id="orv-title" className="sr-only">
-        Routines in real life: reviews
-      </h2>
-      <div className="orv-q" aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.figure key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5, ease: EASE }}>
-            <blockquote className="o-h2">“{r.quote}”</blockquote>
-            <figcaption>
-              {r.name} · {r.concern} routine
-            </figcaption>
-          </motion.figure>
-        </AnimatePresence>
-      </div>
-      <div className="orv-nav">
-        <button className="o-round" onClick={() => go(-1)} aria-label="Previous review">
-          ←
-        </button>
-        <button className="o-round" onClick={() => go(1)} aria-label="Next review">
-          →
-        </button>
+      <div className="orv-grid">
+        <figure className="orv-ph">
+          <Img k="s/r-review" sizes="(max-width: 760px) 100vw, 46vw" alt="A woman with her hair pulled back holds an amber dropper bottle of serum" />
+        </figure>
+        <div className="orv-tx">
+          <div>
+            <span className="o-label orv-label">Reviews</span>
+            <h2 id="orv-title" className="orv-title">
+              Routines in real life
+            </h2>
+          </div>
+          <div className="orv-bot" aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.figure key={i} className="orv-q" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5, ease: EASE }}>
+                <blockquote>“{r.quote}”</blockquote>
+                <figcaption className="orv-foot">
+                  <b>{r.name}</b>
+                  <span>{r.concern} routine</span>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+            <div className="orv-nav">
+              <button className="o-round orv-prev" onClick={() => go(-1)} aria-label="Previous review">
+                ←
+              </button>
+              <span className="orv-count" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+                <small> / {String(REVIEWS.length).padStart(2, '0')}</small>
+              </span>
+              <button className="o-round" onClick={() => go(1)} aria-label="Next review">
+                →
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -612,6 +627,7 @@ const CREDITS = [
   ['Serum drop', 'Jill Burrow'],
   ['Cream texture', 'Jocelyn Morales'],
   ['Sunscreen on skin', 'Anna Shvets'],
+  ['Serum and dropper', 'Olha Ruskykh'],
 ]
 export function Footer3() {
   const [email, setEmail] = useState('')

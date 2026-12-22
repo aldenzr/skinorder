@@ -988,3 +988,136 @@
     padding: 0 22px;
   }
 }
+
+/* ───────────── Reviews · photo + editorial quote ─────────────
+   Pexels photo on the left; on the right the label and a small section title
+   at the top, the testimonial as the lead headline at the bottom with its
+   attribution and controls. The quote leads; the title is secondary. */
+.orv {
+  text-align: left;
+  padding-bottom: clamp(72px, 8vw, 120px);
+}
+.orv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: stretch;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.orv-ph {
+  margin: 0;
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #efe6dc;
+}
+.orv-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  display: block;
+}
+.orv-tx {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 8px 0;
+}
+.orv .orv-label {
+  margin: 0;
+}
+.orv-title {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 24px 0 0;
+}
+.orv-bot {
+  position: relative;
+}
+.orv .orv-q {
+  display: block;
+  place-items: normal; /* the old centred layout set place-items: center, which also centres block children */
+  min-height: 0;
+  margin: 0;
+}
+.orv .orv-q blockquote {
+  margin: 0;
+  font-size: clamp(38px, 4.6vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 300;
+  max-width: 10em;
+  text-wrap: balance;
+}
+.orv .orv-foot {
+  margin: clamp(36px, 3.6vw, 52px) 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  min-height: 72px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.orv-foot b {
+  display: block;
+  font-weight: 500;
+}
+.orv-foot span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.orv .orv-nav {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  gap: 14px;
+}
+.orv .orv-prev {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+}
+.orv .orv-prev:hover {
+  background: transparent;
+  border-color: var(--ink);
+}
+.orv-count {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.orv-count small {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .orv-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .orv-tx {
+    padding: 0;
+    gap: 28px;
+  }
+  .orv-title {
+    margin-top: 20px;
+  }
+  .orv .orv-foot {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 420px) {
+  .orv .orv-nav {
+    gap: 10px;
+  }
+  .orv-count {
+    font-size: 16px;
+  }
+}
