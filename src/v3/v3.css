@@ -675,7 +675,7 @@
    Every section heading takes the type of "A softer start to your day."
    (.ry-head2): Figtree Light, same size, same spacing. Only the words differ.
    Exceptions, larger on purpose: Section 3's editorial headline (.ed-h,
-   editorial.css, 100px) and the hero headline below (62px). */
+   editorial.css, 100px) and the hero headline below (56px). */
 :root.v3 :is(.ry-title, .ry-head2, .ow-title, .o-h2, .bx-sec .sh-title, .sh-title, .of-big) {
   font-family: var(--sans);
   font-size: clamp(36px, 3.6vw, 54px);
@@ -685,11 +685,11 @@
   text-transform: none;
 }
 
-/* hero headline: same Figtree Light, one step up the scale (62px desktop, 38px
+/* hero headline: same Figtree Light, one step up the scale (56px desktop, 34px
    phone). "routine." keeps its Instrument Serif italic (.hx-em, 1.2em). */
 :root.v3 .hz-h1 {
   font-family: var(--sans);
-  font-size: clamp(38px, 4.3vw, 62px);
+  font-size: clamp(34px, 3.8vw, 56px);
   font-weight: 300;
   line-height: 1.04;
   letter-spacing: -0.035em;
