@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { Img } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
+import { SCROLL_SPRING } from '../lib/motion'
 import { LIQUID, Say } from './Sections3'
 
 /* ── Our promise ─────────────────────────────────────────────
@@ -38,7 +39,7 @@ export function OurPromise() {
   const still = !!useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   // a soft spring between scroll and motion keeps it gliding instead of stepping with the wheel
-  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
+  const p = useSpring(scrollYProgress, SCROLL_SPRING)
   const ovalRot = useTransform(p, [0, 1], still ? [-38, -38] : [-48, -30])
   const ovalScale = useTransform(p, [0, 0.45, 1], still ? [1, 1, 1] : [0.86, 1, 1.04])
   const photoRot = useTransform(ovalRot, (r) => -r)

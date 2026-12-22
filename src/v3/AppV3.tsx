@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
 import { StoreProvider } from '../state/store'
+import { useOffscreenPause } from '../lib/useOffscreenPause'
 import { CartDrawer } from '../components/CartDrawer'
 import { Consult } from '../components/Consult'
 import { Box } from '../sections/Box'
@@ -23,12 +24,16 @@ import './brief3.css'
 import './editorial.css'
 import './order.css'
 import './hiw.css'
+// the design system goes last: tokens and one rule per role, over every section sheet
+import './system.css'
+import './motion.css'
 
 /** Skinorder homepage, "Clear" direction (after Overlay's design language). */
 export default function AppV3() {
   useEffect(() => {
     document.documentElement.classList.add('v3')
   }, [])
+  useOffscreenPause()
   return (
     <MotionConfig reducedMotion="user">
       <StoreProvider>

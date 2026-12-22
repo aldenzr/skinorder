@@ -1,16 +1,18 @@
 import { useRef } from 'react'
 import { motion, useInView, type HTMLMotionProps } from 'motion/react'
 
-export const EASE = [0.22, 1, 0.36, 1] as const
+import { DUR, EASE, RISE } from './motion'
+
+export { EASE }
 
 /** Fades and lifts its children the first time they scroll into view. */
-export function Reveal({ delay = 0, y = 28, children, ...rest }: HTMLMotionProps<'div'> & { delay?: number; y?: number }) {
+export function Reveal({ delay = 0, y = RISE.l, children, ...rest }: HTMLMotionProps<'div'> & { delay?: number; y?: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
-      transition={{ delay, duration: 0.9, ease: EASE }}
+      transition={{ delay, duration: DUR.base, ease: EASE }}
       {...rest}
     >
       {children}

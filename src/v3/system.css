@@ -1,0 +1,230 @@
+/* ─────────────────────────────────────────────────────────────
+   SKINORDER · design system (loaded last, after every section sheet)
+
+   One set of tokens and one rule per role, so equivalent things look the same in
+   every section. Section sheets keep their layout; this file only settles type,
+   colour, radius, buttons and the vertical rhythm between sections.
+   Change a value here and it changes everywhere.
+   The approved Hero, Section 02 (Your routine) and the new Reviews layout are deliberately
+   left out: they keep their own values exactly.
+   ───────────────────────────────────────────────────────────── */
+:root.v3 {
+  /* colour: one warm family. ink → secondary → tertiary; hairlines stay neutral */
+  --ink: #100f0d;
+  --ink-2: #77706b; /* descriptions, captions, attributions (4.9:1 on white) */
+  --ink-3: #a8a19c; /* quiet hints, inactive tabs */
+  --btn-ink: #fbf6f2; /* text and icons on dark buttons */
+
+  /* type scale (Figtree). Display sizes (hero name, editorial statement, How it works
+     word, consult title) stay with their sections. */
+  --fs-h2: clamp(36px, 3.6vw, 54px); /* every section heading */
+  --fs-h3: 17px; /* card and item titles */
+  --fs-lead: clamp(17px, 1.32vw, 19px); /* the paragraph under a section heading */
+  --fs-body: 15px;
+  --fs-small: 13px; /* meta, captions, footnotes */
+  --fs-label: 12px; /* kickers and tabs, uppercase */
+  --fs-btn: 14px;
+  --lh-lead: 1.6;
+  --ls-label: 0.12em;
+
+  /* radius: pill for controls, card for cards, panel for large stages */
+  --r-pill: 999px;
+  --r-card: 18px; /* text cards, rows */
+  --r-panel: 24px; /* image tiles, stages, photos */
+
+  /* controls */
+  --h-btn: 44px; /* dark pills, round icon buttons */
+  --h-chip: 40px; /* filter chips */
+  --h-mini: 34px; /* small outline actions */
+  --t-ui: 0.3s var(--ease); /* colour/background/border changes on every control */
+
+  /* rhythm */
+  --sec-y: clamp(72px, 8vw, 120px); /* space above every section's content */
+  --head-gap: clamp(32px, 3.4vw, 48px); /* section heading → its content */
+}
+
+/* ── type roles ───────────────────────────────────────────── */
+
+/* lead paragraphs under a section heading */
+:root.v3 .ed-sub {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+/* kickers and tabs: one small uppercase label */
+:root.v3 :is(.op-label, .hw-kicker, .hw-eyebrow, .cs-eyebrow) {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+:root.v3 .op-label {
+  color: var(--ink-2);
+}
+/* How it works keeps its own mint-tinted grey, for both of its kickers */
+:root.v3 :is(.hw-kicker, .hw-eyebrow) {
+  color: #7d8882;
+  opacity: 1;
+}
+
+/* small text */
+:root.v3 :is(.o-fine:not(.op-label), .hw-fact-d) {
+  font-size: var(--fs-small);
+}
+
+/* the Promise quote's attribution: body size, like the review's
+   (Reviews, redesigned 2026-12-22, keeps its own footer styles) */
+:root.v3 .op-who {
+  margin-top: 20px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* product meta in the shop: name and price at body size, the rest small */
+:root.v3 .os-meta {
+  font-size: var(--fs-body);
+}
+:root.v3 .os-meta span {
+  font-size: var(--fs-small);
+}
+
+/* numbers set in the page's own sans, never a second typeface */
+:root.v3 :is(.bx-card li span, .cs-stack-n, .cs-step-n) {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+/* the price figure takes the headings' Light weight */
+:root.v3 :is(.bx-big, .bx-big span) {
+  font-weight: 300;
+}
+
+/* ── buttons ──────────────────────────────────────────────── */
+
+/* dark pills: one height, type, text colour and hover, wherever they are */
+:root.v3 :is(.o-pill-dark, .btn) {
+  height: var(--h-btn);
+  font: 500 var(--fs-btn) / 1 var(--sans);
+  letter-spacing: -0.005em;
+  color: var(--btn-ink);
+  transition:
+    background-color var(--t-ui),
+    color var(--t-ui),
+    transform 0.25s var(--ease);
+}
+:root.v3 :is(.o-pill-dark, .btn):hover {
+  background-color: var(--btn-hover);
+  transform: none;
+}
+:root.v3 .o-form .o-pill-dark {
+  height: 56px; /* the footer sign-up pairs with its 56px field */
+}
+/* the arrow disc inside a dark pill moves the same way everywhere */
+:root.v3 .btn:hover .btn-dot {
+  transform: translateX(3px);
+}
+
+/* small outline action (Add to routine): sentence case, like every other button */
+:root.v3 .o-mini {
+  height: var(--h-mini);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  transition:
+    background-color var(--t-ui),
+    border-color var(--t-ui),
+    color var(--t-ui);
+}
+
+/* filter chips: the shop's step filter and the box's concern chips are one control */
+:root.v3 :is(.os-filter .o-mini, .bx-chips .chip) {
+  height: var(--h-chip);
+  padding: 0 18px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-btn);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  transition:
+    background-color var(--t-ui),
+    border-color var(--t-ui),
+    color var(--t-ui);
+}
+:root.v3 .bx-chips .chip {
+  background: #fff;
+}
+:root.v3 .os-filter .o-mini[aria-pressed='true'] {
+  color: var(--btn-ink);
+}
+:root.v3 .bx-chips .chip:is([aria-pressed='true'], [aria-checked='true']) {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btn-ink);
+}
+:root.v3 .os-filter .o-mini.os-step[aria-pressed='true'] {
+  border-color: transparent;
+}
+
+/* round icon buttons: 44px everywhere */
+:root.v3 :is(.o-round, .cs-close, .cart-x) {
+  width: var(--h-btn);
+  height: var(--h-btn);
+}
+:root.v3 .o-round {
+  transition: background-color var(--t-ui);
+}
+
+/* ── radius ───────────────────────────────────────────────── */
+/* two steps, by what the box holds: text cards and rows take the card radius,
+   image tiles and stages the larger panel radius (as the Reviews photo does) */
+:root.v3 :is(.op-card-in, .cs-opt, .cs-stack-row, .cart-ship) {
+  border-radius: var(--r-card);
+}
+:root.v3 :is(.os-card, .bx-stage) {
+  border-radius: var(--r-panel);
+}
+
+/* ── rhythm ───────────────────────────────────────────────── */
+
+/* every content section opens with the same space above it */
+:root.v3 :is(.o-sec, .bx-sec) {
+  padding-top: var(--sec-y);
+}
+/* and none adds its own space below, except where a tinted section follows */
+:root.v3 .op {
+  padding-bottom: 0;
+}
+:root.v3 .ed {
+  padding-bottom: var(--sec-y);
+}
+/* section heading → content */
+:root.v3 .os-filter {
+  margin-top: var(--head-gap);
+}
+:root.v3 .bx-sec .sh {
+  margin-bottom: var(--head-gap);
+}
+
+@media (max-width: 760px) {
+  /* phones: the editorial statement uses the page margin, like every other section */
+  :root.v3 .ed-top {
+    padding-left: var(--m);
+    padding-right: var(--m);
+  }
+  :root.v3 .ed {
+    padding-bottom: var(--sec-y);
+  }
+}
+@media (max-width: 560px) {
+  :root.v3 .bx-sec {
+    padding-top: var(--sec-y);
+  }
+  :root.v3 .bx-sec .sh {
+    margin-bottom: var(--head-gap);
+  }
+}

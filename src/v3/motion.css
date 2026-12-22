@@ -1,0 +1,36 @@
+/* Motion system, CSS side. Pairs with src/lib/motion.ts. */
+:root.v3 {
+  --dur-fast: 0.4s;
+  --dur-base: 0.9s;
+  --dur-slow: 1.15s;
+}
+
+/* Sections out of view hold their looping animations where they are.
+ * Nothing changes on screen: the class is only set once no part of the section is in view,
+ * and a paused loop resumes from the frame it stopped on. Only the loops are named, so
+ * toggling the class restyles a handful of elements, not the whole section. */
+:root.v3 .is-off :is(
+    .oh-light-band,
+    .hx-arm-idle,
+    .hx-bob,
+    .hx-contact,
+    .hx-glint > i,
+    .ow-float img,
+    .ow-shadow,
+    .hw-prod,
+    .hw-ring-in,
+    .hw-bub,
+    .os-card picture,
+    .op-bob
+  ),
+:root.v3 .is-off .os-card::after {
+  animation-play-state: paused !important;
+}
+
+/* Shop row: the glide (Sections3) moves it and lands it on a card, so the browser's
+ * snap stays out of the way, and sideways swipes come to the glide while up-and-down
+ * swipes still scroll the page. */
+:root.v3 .os-row.is-smooth {
+  scroll-snap-type: none;
+  touch-action: pan-y;
+}

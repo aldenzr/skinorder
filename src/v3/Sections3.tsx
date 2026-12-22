@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { CONCERNS, PRODUCTS, STEPS, brandById, money, stepById, type Product, type StepId } from '../data/catalog'
 import { QuickView, type FlyFrom } from '../sections/Shop'
 import { Img, isSquat } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
+import { DUR, GLIDE, VIEW, SCROLL_SPRING } from '../lib/motion'
 import { useStore } from '../state/store'
 import { createPortal } from 'react-dom'
 import { HELP_HREF } from '../data/help'
@@ -11,7 +12,7 @@ import { HELP_HREF } from '../data/help'
 /* ── shared bits ─────────────────────────────────────────── */
 export function Label({ children }: { children: React.ReactNode }) {
   return (
-    <motion.p className="o-label" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.8 }} transition={{ duration: 0.7, ease: EASE }}>
+    <motion.p className="o-label" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={VIEW} transition={{ duration: DUR.base, ease: EASE }}>
       {children}
     </motion.p>
   )
@@ -89,7 +90,7 @@ export function Order() {
             className="ow-title"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.8 }}
+            viewport={VIEW}
             transition={{ duration: 0.9, ease: EASE }}
           >
             We choose the products. You apply them in order.
@@ -98,7 +99,7 @@ export function Order() {
             className="ow-sub"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.8 }}
+            viewport={VIEW}
             transition={{ duration: 0.9, delay: 0.08, ease: EASE }}
           >
             Why the order matters: thin to thick. Sunscreen last.
@@ -113,8 +114,8 @@ export function Order() {
                   className={'ow-step' + (on ? ' is-on' : '')}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.8 }}
-                  transition={{ duration: 0.8, delay: 0.1 + n * 0.07, ease: EASE }}
+                  viewport={VIEW}
+                  transition={{ duration: DUR.base, delay: 0.1 + n * 0.07, ease: EASE }}
                 >
                   <button className="ow-head" onClick={() => go(n)} aria-expanded={on} aria-controls={'ow-rows-' + x.id}>
                     <span className="ow-n">0{x.n}</span>
@@ -401,7 +402,7 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
   // one smoothed scroll value drives every card's depth drift
   const sec = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start end', 'end start'] })
-  const depth = scrollYProgress
+  const depth = useSpring(scrollYProgress, SCROLL_SPRING)
   const list = PRODUCTS.filter((p) => (shop.step === 'all' || p.step === shop.step) && (shop.brand === 'all' || p.brand === shop.brand))
   // a new filter starts the row from its first product
   useEffect(() => {
@@ -424,15 +425,18 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
       const box = r.getBoundingClientRect()
       const mid = box.left + box.width / 2
       const half = box.width / 2 || 1
-      for (const el of r.querySelectorAll<HTMLElement>('.os-item')) {
-        const arc = el.querySelector<HTMLElement>('.os-arc')
+      // every position is read before any card is turned: one layout pass, not one per card
+      const cards = Array.from(r.querySelectorAll<HTMLElement>('.os-item'), (el) => {
+        const b = el.getBoundingClientRect()
+        return { arc: el.querySelector<HTMLElement>('.os-arc'), c: b.left + b.width / 2 }
+      })
+      for (const { arc, c } of cards) {
         if (!arc) continue
         if (reduce) {
           arc.style.transform = ''
           continue
         }
-        const b = el.getBoundingClientRect()
-        const d = Math.max(-1.3, Math.min(1.3, (b.left + b.width / 2 - mid) / half))
+        const d = Math.max(-1.3, Math.min(1.3, (c - mid) / half))
         arc.style.transform = `perspective(1100px) rotateY(${(-d * 16).toFixed(2)}deg) translateZ(${(-Math.abs(d) * 60).toFixed(1)}px)`
       }
     }
@@ -446,13 +450,113 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
     r.addEventListener('scroll', queue, { passive: true })
     window.addEventListener('resize', queue)
 
-    // mouse users can drag the row sideways; touch and trackpads scroll natively
-    let down: { x: number; left: number; id: number } | null = null
+    // ── the glide ──
+    // Every way of moving the row (wheel, trackpad, drag, swipe) sets a target; one
+    // critically damped spring carries the row there. It eases in from rest, keeps the
+    // hand's speed on release, and lands on a card without overshoot or a snap jump.
+    const smooth = !reduce
+    if (smooth) r.classList.add('is-smooth')
+    let x = r.scrollLeft // where the spring is
+    let v = 0 // its speed, px/s
+    let target = x
+    let w: number = GLIDE.wheel // spring rate, 1/s: higher follows tighter
+    let glide = 0
+    let last = 0
+    let settleT = 0
+    let origin: number | null = null // where the current wheel gesture began
+    const max = () => r.scrollWidth - r.clientWidth
+    const clamp = (n: number) => Math.max(0, Math.min(max(), n))
+    // the resting places: each card centred, plus both ends of the row. Given where the
+    // gesture began, it lands on the nearest place in the direction of travel, so even a
+    // small push moves on by one card instead of springing back.
+    const nearest = (to: number, from?: number) => {
+      const rr = r.getBoundingClientRect()
+      const mid = rr.left + rr.width / 2
+      let best = clamp(to)
+      let d = Infinity
+      const spots = [0, max()]
+      for (const el of r.querySelectorAll<HTMLElement>('.os-item')) {
+        const b = el.getBoundingClientRect()
+        spots.push(clamp(r.scrollLeft + b.left + b.width / 2 - mid))
+      }
+      const dir = from === undefined || Math.abs(to - from) < GLIDE.nudge ? 0 : Math.sign(to - from)
+      for (const sp of spots) {
+        if (dir && (sp - from!) * dir < 1) continue
+        if (Math.abs(sp - to) < d) (d = Math.abs(sp - to)), (best = sp)
+      }
+      return best
+    }
+    const step = (t: number) => {
+      const dt = Math.min(0.032, (t - last) / 1000 || 0.016)
+      last = t
+      // two half-steps keep the spring stable on slow frames
+      for (let k = 0; k < 2; k++) {
+        const h = dt / 2
+        v += (w * w * (target - x) - 2 * w * v) * h
+        x += v * h
+      }
+      if (Math.abs(target - x) < 0.4 && Math.abs(v) < 8) {
+        x = target
+        v = 0
+      }
+      r.scrollLeft = x
+      bend()
+      glide = x === target ? 0 : requestAnimationFrame(step)
+    }
+    const go = (to: number, rate: number) => {
+      target = clamp(to)
+      w = rate
+      if (!glide) {
+        // pick up from wherever the row really is (a filter or resize may have moved it)
+        if (Math.abs(r.scrollLeft - x) > 1) (x = r.scrollLeft), (v = 0)
+        last = performance.now()
+        glide = requestAnimationFrame(step)
+      }
+    }
+    const halt = () => {
+      cancelAnimationFrame(glide)
+      glide = 0
+      window.clearTimeout(settleT)
+      origin = null
+      x = r.scrollLeft
+      v = 0
+    }
+
+    // wheel and trackpad: sideways intent only (or shift + wheel); vertical goes to the page
+    const wheel = (e: WheelEvent) => {
+      if (!smooth) return
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY) || (e.shiftKey && e.deltaY !== 0)
+      if (!sideways) return
+      const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? r.clientWidth : 1
+      const from = glide ? target : r.scrollLeft
+      const to = clamp(from + raw * unit * GLIDE.wheelGain)
+      // at an end, let the gesture go (no trapped wheel)
+      if (to === from && !glide) return
+      e.preventDefault()
+      if (!glide) (x = r.scrollLeft), (v = 0)
+      if (origin === null) origin = from
+      go(to, GLIDE.wheel)
+      // once the hand stops, ease onto the next card along
+      window.clearTimeout(settleT)
+      settleT = window.setTimeout(() => {
+        go(nearest(target, origin ?? undefined), GLIDE.settle)
+        origin = null
+      }, GLIDE.settleAfter)
+    }
+
+    // drag: mouse and touch alike. The row follows the hand 1:1, then glides on.
+    // Vertical swipes stay with the page (touch-action: pan-y).
+    let down: { x: number; left: number; id: number; touch: boolean } | null = null
     let dragged = false
+    let trail: [number, number][] = []
     const pd = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return
-      down = { x: e.clientX, left: r.scrollLeft, id: e.pointerId }
+      if (!smooth && e.pointerType !== 'mouse') return
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      halt()
+      down = { x: e.clientX, left: r.scrollLeft, id: e.pointerId, touch: e.pointerType !== 'mouse' }
       dragged = false
+      trail = [[e.timeStamp, e.clientX]]
     }
     const pm = (e: PointerEvent) => {
       if (!down || e.pointerId !== down.id) return
@@ -463,11 +567,36 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
         // a drag is not a press-and-hold: let the bottle go
         r.dispatchEvent(new CustomEvent('os-drag'))
       }
-      if (dragged) r.scrollLeft = down.left - dx
+      if (!dragged) return
+      x = clamp(down.left - dx)
+      r.scrollLeft = x
+      trail.push([e.timeStamp, e.clientX])
+      if (trail.length > 8) trail.shift()
     }
-    const pu = () => {
+    const pu = (e: PointerEvent) => {
+      if (!down || e.pointerId !== down.id) return
+      const was = dragged
+      const start = down.left
       down = null
       r.classList.remove('is-drag')
+      if (!was || !smooth) return
+      // release speed over the last ~100ms of movement
+      const now = e.timeStamp
+      const recent = trail.filter(([t]) => now - t < 100)
+      const [t0, x0] = recent[0] ?? trail[0]
+      const [t1, x1] = trail[trail.length - 1]
+      const vel = t1 > t0 ? (-(x1 - x0) / (t1 - t0)) * 1000 : 0 // px/s, row direction
+      // the throw carries a measured distance, at most most of a screen
+      const reach = Math.max(-r.clientWidth * 0.8, Math.min(r.clientWidth * 0.8, vel * GLIDE.throw))
+      x = r.scrollLeft
+      v = vel
+      go(nearest(x + reach, start), GLIDE.settle)
+    }
+    const cancel = (e: PointerEvent) => {
+      if (down && e.pointerId === down.id) {
+        down = null
+        r.classList.remove('is-drag')
+      }
     }
     // swallow the click that ends a drag so it doesn't open the quick view
     const click = (e: MouseEvent) => {
@@ -477,12 +606,19 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
         dragged = false
       }
     }
+    r.addEventListener('wheel', wheel, { passive: false })
     r.addEventListener('pointerdown', pd)
     window.addEventListener('pointermove', pm)
     window.addEventListener('pointerup', pu)
+    window.addEventListener('pointercancel', cancel)
     r.addEventListener('click', click, true)
     return () => {
       cancelAnimationFrame(raf)
+      cancelAnimationFrame(glide)
+      window.clearTimeout(settleT)
+      r.classList.remove('is-smooth')
+      r.removeEventListener('wheel', wheel)
+      window.removeEventListener('pointercancel', cancel)
       window.clearInterval(follow)
       window.clearTimeout(stopFollow)
       r.removeEventListener('scroll', queue)

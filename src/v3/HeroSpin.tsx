@@ -75,11 +75,18 @@ export function HeroSpin({ id, alt, reduce }: { id: string; alt: string; reduce:
       last = t
       if (!drag && !reduce && seen) ph += (dt / PERIOD) * 2 * Math.PI
       draw()
-      raf = requestAnimationFrame(tick)
+      // the loop stops while the hero is scrolled away and nobody is dragging
+      raf = seen || drag ? requestAnimationFrame(tick) : 0
     }
     raf = requestAnimationFrame(tick)
     // no work while the hero is scrolled away
-    const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting))
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting
+      if (seen && !raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(tick)
+      }
+    })
     io.observe(area)
 
     const down = (e: PointerEvent) => {

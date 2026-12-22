@@ -13,6 +13,7 @@ import { Img } from '../lib/Img'
 import { HeroSpin, SPIN } from './HeroSpin'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
+import { SCROLL_SPRING } from '../lib/motion'
 import './hero.css'
 
 /* ── Hero: the campaign ───────────────────────────────────
@@ -71,7 +72,9 @@ export function HeroCard() {
   const cardRX = useTransform(p.y, (n) => n * -6)
 
   const sec = useRef<HTMLElement>(null)
-  const { scrollYProgress: s } = useScroll({ target: sec, offset: ['start start', 'end start'] })
+  const { scrollYProgress: raw } = useScroll({ target: sec, offset: ['start start', 'end start'] })
+  // the parallax glides with the page instead of stepping with each wheel notch
+  const s = useSpring(raw, SCROLL_SPRING)
   const still = reduce ? 0 : 1
   const wordSY = useTransform(s, [0, 1], ['0%', `${-34 * still}%`])
   // the name opens out as she comes forward (a transform, so the text never re-lays out while scrolling)
