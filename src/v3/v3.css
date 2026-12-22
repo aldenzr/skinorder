@@ -39,7 +39,9 @@
   --shadow-soft: 0 1px 2px rgba(16, 15, 13, 0.04), 0 18px 40px -22px rgba(16, 15, 13, 0.18);
 
   --m: clamp(16px, 2.8vw, 40px);
-  --nav-h: 104px;
+  --nav-h: 104px; /* the room the page leaves for the bar (hero layout, sections) */
+  --nav-bar: 84px; /* the bar itself, at the top of the page */
+  --nav-bar-s: 64px; /* the bar once scrolled */
   --promo-h: 0px;
 
   --l1: #cbbcff;
@@ -214,7 +216,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--nav-h);
+  height: var(--nav-bar);
   padding: 0 var(--m);
   transition:
     height 0.4s var(--ease),
@@ -222,12 +224,15 @@
     box-shadow 0.4s;
 }
 .o-nav.is-scrolled {
-  height: 76px;
+  height: var(--nav-bar-s);
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 var(--line);
 }
+/* a flex box, so the link is exactly the logo's height (no empty text line under it) and sits on the bar's centre */
 .o-logo {
+  display: flex;
+  align-items: center;
   color: var(--ink);
 }
 .o-links {
@@ -329,6 +334,8 @@
   }
   :root.v3 {
     --nav-h: 84px;
+    --nav-bar: 68px;
+    --nav-bar-s: 60px;
   }
 }
 
