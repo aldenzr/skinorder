@@ -29,6 +29,8 @@ import './hiw.css'
 import './system.css'
 import './motion.css'
 import './mobile.css'
+// square corners everywhere: last, over every section's own radius
+import './square.css'
 
 /** Skinorder homepage, "Clear" direction (after Overlay's design language). */
 export default function AppV3() {

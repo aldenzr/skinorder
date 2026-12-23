@@ -137,11 +137,8 @@
   overflow: hidden;
   color: var(--hz-ink);
   background: radial-gradient(90% 70% at 50% 34%, #fffefc 0%, #faf6f2 60%, #f3ede7 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 0 0 1px rgba(92, 52, 32, 0.04),
-    0 36px 52px -32px rgba(92, 52, 32, 0.34),
-    0 10px 20px -12px rgba(92, 52, 32, 0.16);
+  /* no shadow: only the hairline edge that outlines the card */
+  box-shadow: 0 0 0 1px rgba(92, 52, 32, 0.04);
   transform-style: preserve-3d;
   will-change: transform;
 }

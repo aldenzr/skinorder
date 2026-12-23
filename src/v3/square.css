@@ -1,0 +1,21 @@
+/* ── square corners: every photo, image, button and panel is square (0px), on every screen size.
+   Loaded last so it wins over each section's own radius (and its breakpoints). True circles keep
+   their shape: round icon buttons, close buttons, the bag count, arrow discs, dots, the How it works
+   bubbles and the Promise oval. ── */
+:root.v3 {
+  --r-xs: 0px;
+  --r-control: 0px;
+  --r-card: 0px;
+  --r-panel: 0px;
+}
+:root.v3 :is(
+    /* buttons, chips, tags, fields */
+    .skip, .hz-cta, .o-pill, .o-mini, .sp-chip, .sp-add, .sp-tile-view, .btn, .btn-ghost, .cart-checkout,
+    .o-menu, .cs-opt, .cs-opt-k, .hw-buy, .o-label, .op-try, .of input, .qty,
+    /* photos, product images and the cards that hold them */
+    .sp-tile, .hz-card, .orv-ph, .ry-main, .ry-tex, .qv-media, .line-thumb, .cs-visual,
+    /* panels, text cards and hairline bars */
+    .qv, .cart, .op-card-in, .cart-ship, .cart-bar, .cs-bar, .cs-bar i, .cs-top i
+  ) {
+  border-radius: 0 !important;
+}
