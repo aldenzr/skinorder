@@ -43,7 +43,7 @@ export function Header3() {
     <>
       <header className={'o-nav' + (scrolled ? ' is-scrolled' : '')}>
         <a href="#top" className="o-logo" aria-label="Skinorder home">
-          <Lockup size={26} />
+          <Lockup size={30} />
         </a>
         <nav className="o-links" aria-label="Main">
           {NAV.map((n) => (
@@ -78,7 +78,7 @@ export function Header3() {
             transition={{ duration: 0.3, ease: EASE }}
           >
             <div className="o-sheet-top">
-              <Lockup size={26} />
+              <Lockup size={30} />
               <button className="o-menu" onClick={() => setOpen(false)} autoFocus>
                 Close
               </button>
