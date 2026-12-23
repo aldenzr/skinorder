@@ -281,14 +281,14 @@
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: flex-start;
-    gap: 20px; /* heading → chips */
-    margin-bottom: 24px; /* chips → cards */
+    gap: 28px; /* heading → chips */
+    margin-bottom: 32px; /* chips → cards */
   }
   /* one row; it scrolls sideways edge to edge if the screen is too narrow */
   .sp-filter {
     align-self: stretch;
     justify-content: flex-start;
-    gap: 5px;
+    gap: 4px;
     margin: -6px calc(var(--m) * -1);
     padding: 6px var(--m); /* room for the chips' tap areas, which the scrolling row would clip */
     overflow-x: auto;
@@ -302,7 +302,7 @@
   .sp-filter .sp-chip {
     position: relative;
     height: 34px;
-    padding: 0 11px; /* all five fit from 390px up; narrower phones scroll the row */
+    padding: 0 9px; /* all five fit inside the 24px margins from 375px up; narrower phones scroll the row */
     min-width: 0;
   }
   /* a 46px-tall tap area around each 34px chip */
@@ -337,8 +337,8 @@
      top-aligned, so a name on two lines doesn't push its Add out of line with the others */
   .sp-meta {
     align-items: start;
-    gap: 10px;
-    padding-top: 14px;
+    gap: 12px;
+    padding-top: 18px;
   }
   /* one card per swipe, however hard the fling */
   .sp-item {
@@ -358,7 +358,7 @@
     gap: 4px;
   }
   .sp-filter .sp-chip {
-    padding: 0 10px;
+    padding: 0 8px;
   }
 }
 
@@ -374,7 +374,7 @@
 
 /* the line's one-line description: body size, secondary ink, under the heading */
 .sp-desc {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   max-width: 34em;
   color: var(--ink-2);
   font-size: var(--fs-body);
@@ -383,7 +383,7 @@
 }
 @media (max-width: 800px) {
   .sp-desc {
-    margin-top: 8px;
+    margin-top: 12px;
   }
 }
 
@@ -396,4 +396,17 @@
 }
 :root.v3 .sp-line .sp-tile {
   border-radius: 8px;
+}
+
+/* tablets: four across left the names wrapping beside a squeezed Add; fewer, larger
+   cards in view keep each pack and its line readable, and the next card peeks in */
+@media (min-width: 601px) and (max-width: 900px) {
+  .sp-grid {
+    --sp-in-view: 2.6;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .sp-grid {
+    --sp-in-view: 3.3;
+  }
 }

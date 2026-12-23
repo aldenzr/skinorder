@@ -129,7 +129,7 @@ export function HeroCard() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.6, ease: EASE }}
           >
-            <Img k="f/hero-after-thumb2" sizes="(max-width: 800px) 207vw, max(100vw, 178svh)" alt="A woman holding Skinorder Brightening Serum up beside her face" priority />
+            <Img k="f/hero-after-thumb2" sizes="(max-width: 800px) 207vw, (max-width: 1100px) and (orientation: portrait) 160vw, max(100vw, 178svh)" alt="A woman holding Skinorder Brightening Serum up beside her face" priority />
           </motion.div>
         </motion.div>
       </motion.div>

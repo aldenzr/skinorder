@@ -39,8 +39,11 @@
   --t-ui: 0.3s var(--ease); /* colour/background/border changes on every control */
 
   /* rhythm */
-  --sec-y: clamp(72px, 8vw, 120px); /* space above every section's content */
-  --head-gap: clamp(32px, 3.4vw, 48px); /* section heading → its content */
+  /* generous, one scale for the whole page: sections breathe, headings stand clear of what follows */
+  --sec-y: clamp(112px, 10.5vw, 168px); /* space above every section's content */
+  --head-gap: clamp(40px, 4vw, 64px); /* section heading → its content */
+  /* page margin: never tighter than 24px on a phone, up to 64px on wide screens */
+  --m: clamp(24px, 4vw, 64px);
 }
 
 /* ── type roles ───────────────────────────────────────────── */

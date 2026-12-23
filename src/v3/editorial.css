@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gut);
-  padding: clamp(128px, 11vw, 160px) 0 clamp(112px, 9.5vw, 140px);
+  padding: clamp(128px, 11vw, 168px) 0 clamp(96px, 8vw, 128px);
 }
 .ed-copy {
   grid-column: 2;
@@ -33,6 +33,8 @@
 }
 .ed-sub {
   margin: clamp(32px, 2.8vw, 40px) 0 0;
+  max-width: 34em;
+  text-wrap: pretty;
   font-size: clamp(16px, 1.32vw, 19px);
   line-height: 1.5;
   letter-spacing: -0.012em;
@@ -61,13 +63,20 @@
 /* mobile: statement first, one large plate, then two side by side.
    The statement and the large plate are one screen: the plate takes the height
    the words leave (about 366px with the bar), within sensible limits. */
+/* the set break ("healthy- / looking") only reads right at full width; narrower, the line wraps on its own */
+@media (max-width: 1279px) {
+  .ed-br {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .ed {
     padding: 0 0 72px;
   }
   .ed-top {
     grid-template-columns: 1fr;
-    padding: 56px 24px 28px;
+    padding: 64px 24px 48px;
   }
   .ed-copy {
     grid-column: 1;
@@ -80,14 +89,14 @@
     display: none;
   }
   .ed-sub {
-    margin-top: 22px;
+    margin-top: 28px;
     max-width: 22em;
     font-size: 17px;
     text-wrap: pretty;
   }
   .ed-plates {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
   }
   .ed-plate:first-child {
     grid-column: 1 / -1;

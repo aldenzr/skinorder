@@ -9,7 +9,7 @@
   --ry-fg: var(--ink);
   --ry-2: #7d7570;
   --ry-3: #b3aba5;
-  padding: clamp(96px, 11vw, 176px) var(--m) clamp(40px, 4vw, 64px);
+  padding: clamp(112px, 11vw, 176px) var(--m) clamp(40px, 4vw, 64px);
   background: #fff;
   color: var(--ry-fg);
   overflow-x: clip;
@@ -191,7 +191,7 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-top: clamp(88px, 9vw, 140px);
+  margin-top: clamp(64px, 6vw, 96px);
 }
 .ry-sign-l {
   display: grid;
@@ -234,8 +234,8 @@
 @media (max-width: 800px) {
   .ry {
     --ry-mw: clamp(150px, calc((100svh - 500px) / 1.5), 60%);
-    padding-top: 56px;
-    padding-bottom: 32px;
+    padding-top: 104px;
+    padding-bottom: 40px;
   }
   .ry-head {
     flex-direction: row;
@@ -248,7 +248,7 @@
   }
   .ry-body {
     display: block;
-    margin-top: 28px;
+    margin-top: 40px;
   }
   /* the portrait on the left, the detail higher and over its right edge */
   .ry-pics {
@@ -263,19 +263,19 @@
     width: calc(var(--ry-mw) * 0.62);
   }
   .ry-side {
-    padding-top: 28px;
+    padding-top: 40px;
   }
   .ry-seq {
     padding-right: 0;
   }
   .ry-body-t {
-    margin-top: 14px;
+    margin-top: 18px;
     font-size: 16px;
     line-height: 1.6;
   }
   /* the sign-off stays with the copy above it */
   .ry-sign {
-    margin-top: 28px;
+    margin-top: 48px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
