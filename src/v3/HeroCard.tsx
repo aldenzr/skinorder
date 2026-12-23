@@ -49,7 +49,8 @@ export function HeroCard() {
   const { picked, openConsult } = useStore()
   const reduce = useReducedMotion()
   // after the opening sequence, everything but her waits for the hand-over, then comes in
-  const show: ConcernId = picked ?? CONCERNS[0].id
+  // until a concern is picked the card opens on dullness, whose Treat is the Brightening Serum in her hand
+  const show: ConcernId = picked ?? 'dullness'
   const idx = CONCERNS.findIndex((c) => c.id === show)
   const name = CONCERNS[idx].name
   const routine = buildRoutine(show, 'am')

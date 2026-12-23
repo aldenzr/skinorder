@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
    Smoothness: every frame is decoded before the turn starts, and it is drawn on a canvas that blends the two
    nearest frames, so the motion is continuous between the rendered angles and no frame is decoded mid-turn. */
 // products with turntable frames in public/img/spin/<id>/ (and how many); the rest show their still photo for now
-export const SPIN: Record<string, number> = { 'so-exfoliant': 65 }
+export const SPIN: Record<string, number> = { 'so-exfoliant': 65, 'so-brightening': 65 }
 const PERIOD = 9000
 const DRAG_PX = 120 // pixels of drag for the full sway
 
