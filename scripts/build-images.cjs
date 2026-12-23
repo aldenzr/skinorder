@@ -17,7 +17,7 @@ const jobs = [
   { src: 'assets-src/faces/hero-after-thumb2.png', key: 'f/hero-after-thumb2', widths: [640, 1080, 1600, 2400, 2880, 3840] },
   // The hand region of the same canvas holding each Skinorder product (crop rect lives in src/v3/heroHold.ts).
   ...fs.readdirSync('assets-src/faces').filter((f) => f.startsWith('hold-')).map((f) => ({ src: 'assets-src/faces/' + f, key: 'f/' + f.replace('.png', ''), widths: [240, 480] })),
-  // Section 3 editorial plates: Pexels photos (20631973, 9774609, 7870751; Pexels License) with Skinorder renders composited locally.
+  // Section 3 editorial plates: Skinorder products in a plaster studio set, rendered locally in Blender (no photos, no AI).
   ...['ed-ritual', 'ed-hand', 'ed-plinth'].map(f => ({ src: `assets-src/editorial/${f}.jpg`, key: 'e/' + f, widths: [640, 1080, 1600, 2400] })),
   // Shop editorial photo: Pexels 6954633 by Olha Ruskykh (Pexels License), unedited original 3936x2624.
   { src: 'assets-src/stock/shop-ritual.jpg', key: 's/shop-ritual', widths: [640, 1080, 1600, 2400, 3200, 3840] },
