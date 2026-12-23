@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
-import { BRANDS, CONCERNS, PRODUCTS, STEPS, brandById, money, stepById, type Product } from '../data/catalog'
+import { BRANDS, PRODUCTS, STEPS, brandById, money, stepById, type Product } from '../data/catalog'
 import { SectionHead } from '../components/SectionHead'
-import { Img } from '../lib/Img'
+import { Img, isSquat } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
 import { Arrow, Close, Plus } from '../components/icons'
 import { useStore } from '../state/store'
@@ -167,9 +167,18 @@ function Card({ p, n, onQuick }: { p: Product; n: number; onQuick: () => void })
 }
 
 /** Box of the product image on the card that opened the quick view; the bottle flies from it. */
-export type FlyFrom = { left: number; top: number; width: number; height: number }
+export type FlyFrom = { left: number; top: number; width: number; height: number; src?: string }
 
 const FLY = [0.65, 0, 0.35, 1] as const
+/** the bottle's glide: eases off the shelf and settles softly, one continuous curve */
+const GLIDE = [0.45, 0, 0.15, 1] as const
+
+const ARC_REST = 'perspective(900px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotate(0deg)'
+/** the top of the arc: a lift above the straight path plus a gentle tilt (dir -1 on the way out, 1 on the way back) */
+function arc(f: { y: number; s: number }, narrow: boolean, dir: number) {
+  const lift = ((narrow ? 80 : 120) + Math.max(0, f.y) / 2) / ((1 + f.s) / 2) // in the layer's own, scaled space
+  return `perspective(900px) translate3d(0px, ${-lift}px, 0px) rotateX(6deg) rotateY(${dir * 14}deg) rotate(${dir * 8}deg)`
+}
 
 export function QuickView({ p, onClose, from }: { p: Product; onClose: () => void; from?: FlyFrom }) {
   const { addProduct, openConsult } = useStore()
@@ -189,7 +198,6 @@ export function QuickView({ p, onClose, from }: { p: Product; onClose: () => voi
   const [added, setAdded] = useState(false)
   const step = stepById(p.step)
   const brand = brandById(p.brand)
-  const concern = p.concern ? CONCERNS.find((c) => c.id === p.concern) : null
 
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null
@@ -253,38 +261,23 @@ export function QuickView({ p, onClose, from }: { p: Product; onClose: () => voi
               ? { initial: false, animate: { opacity: landed ? 1 : 0 }, exit: { opacity: 0, transition: { duration: 0 } }, transition: { duration: 0 } }
               : { initial: { y: -30, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { delay: 0.15, type: 'spring', stiffness: 160, damping: 18 } })}
           >
-            <Img k={p.img} sizes="(max-width: 800px) 60vw, 320px" alt={`${brand.name} ${p.name}`} />
+            <Img k={p.img} sizes="(max-width: 800px) 60vw, 320px" alt={`${brand.name} ${p.name}`} loading="eager" className={isSquat(p.img) ? 'is-squat' : undefined} />
           </motion.div>
-          <span className="mono qv-step">
-            0{step.n} · {step.name} · {step.when}
-          </span>
         </div>
         <div className="qv-body">
           <button className="qv-close round-btn" onClick={onClose} aria-label="Close quick view">
             <Close />
           </button>
-          <p className="mono qv-brand">{brand.name}</p>
           <h3 id="qv-title" className="serif qv-name">
             {p.name}
           </h3>
           <p className="qv-meta">
             {p.size} · <b>{money(p.price)}</b>
           </p>
-          <blockquote className="qv-quote">
-            “{p.quote}”<cite className="mono">In {brand.name}'s words</cite>
-          </blockquote>
-          <dl className="qv-facts">
-            <div>
-              <dt className="mono">Best for</dt>
-              <dd>{concern ? concern.name : p.forLine}</dd>
-            </div>
-            <div>
-              <dt className="mono">Where it goes</dt>
-              <dd>
-                Step {step.n} of 4{p.slot ? (p.slot === 'am' ? ', mornings' : ', nights') : ''}
-              </dd>
-            </div>
-          </dl>
+          <p className="qv-desc">{p.quote}.</p>
+          <p className="qv-routine">
+            Step {step.n} of 4 · {p.slot ? (p.slot === 'am' ? 'Morning' : 'Night') : step.when}
+          </p>
           <div className="qv-actions">
             <button
               className="btn"
@@ -293,7 +286,13 @@ export function QuickView({ p, onClose, from }: { p: Product; onClose: () => voi
                 setAdded(true)
               }}
             >
-              {added ? 'Added to cart' : `Add to cart · ${money(p.price)}`}
+              {added ? (
+                'Added to cart'
+              ) : (
+                <span>
+                  Add to cart<span className="qv-btn-more"> · {money(p.price)}</span>
+                </span>
+              )}
               <span className="btn-dot">
                 <Arrow />
               </span>
@@ -305,44 +304,40 @@ export function QuickView({ p, onClose, from }: { p: Product; onClose: () => voi
                 openConsult(p.concern ? { concern: p.concern, product: p.id } : { product: p.id })
               }}
             >
-              Build a routine around it
+              Build a routine
             </button>
           </div>
-          <a className="qv-link" href={p.url} target="_blank" rel="noreferrer">
-            See it on {brand.name}'s site ↗
-          </a>
         </div>
       </motion.div>
     </motion.div>
     {from && fly && (
-      // the bottle itself: lifts off the shelf, arcs over with a full turn, and lands in the dialog
+      // the bottle itself: lifts off the shelf, arcs over with a gentle turn, and lands in the dialog.
+      // The outer layer glides (position and scale), the inner one adds the arc and the turn; both
+      // animate a single transform, so the browser runs them on the compositor, clear of the main thread.
       <motion.div
         className="qv-fly"
         aria-hidden="true"
-        style={{ left: from.left, top: from.top, width: from.width, height: from.height, transformPerspective: 900, visibility: landed ? 'hidden' : 'visible' }}
-        initial={{ x: 0, y: 0, scale: 1, rotateY: 0, rotateX: 0, rotate: 0 }}
-        animate={{
-          x: [0, fly.x * 0.45, fly.x],
-          y: [0, Math.min(0, fly.y) * 0.5 - 140, fly.y],
-          scale: [1, Math.max(1.15, fly.s * 0.8), fly.s],
-          rotateY: [0, -32, 0],
-          rotateX: [0, 14, 0],
-          rotate: [0, -14, 0],
-        }}
-        transition={{ duration: 1.05, ease: FLY }}
+        style={{ left: from.left, top: from.top, width: from.width, height: from.height, visibility: landed ? 'hidden' : 'visible', ['--fs' as string]: fly.s }}
+        initial={{ transform: 'translate3d(0px, 0px, 0px) scale(1)' }}
+        animate={{ transform: `translate3d(${fly.x}px, ${fly.y}px, 0px) scale(${fly.s})` }}
+        transition={{ duration: 1, ease: GLIDE }}
         onAnimationComplete={() => setLanded(true)}
         exit={{
-          x: [fly.x, fly.x * 0.45, 0],
-          y: [fly.y, Math.min(0, fly.y) * 0.5 - 100, 0],
-          scale: [fly.s, Math.max(1.1, fly.s * 0.8), 1],
-          rotateY: [0, 28, 0],
-          rotateX: [0, 12, 0],
-          rotate: [0, 12, 0],
+          transform: 'translate3d(0px, 0px, 0px) scale(1)',
           visibility: 'visible',
-          transition: { duration: 0.85, ease: FLY, visibility: { duration: 0 } },
+          transition: { duration: 0.8, ease: GLIDE, visibility: { duration: 0 } },
         }}
       >
-        <Img k={p.img} sizes="320px" alt="" />
+        <motion.div
+          className="qv-fly-arc"
+          initial={{ transform: ARC_REST }}
+          animate={{ transform: [ARC_REST, arc(fly, narrow, -1), ARC_REST] }}
+          transition={{ duration: 1, ease: ['easeOut', 'easeIn'] }}
+          exit={{ transform: [ARC_REST, arc(fly, narrow, 1), ARC_REST], transition: { duration: 0.8, ease: ['easeOut', 'easeIn'] } }}
+        >
+          {from.src && <img className="qv-fly-base" src={from.src} alt="" draggable={false} />}
+          <Img k={p.img} sizes="320px" alt="" loading="eager" />
+        </motion.div>
       </motion.div>
     )}
     </>

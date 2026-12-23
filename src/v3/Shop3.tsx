@@ -23,13 +23,16 @@ function imageBox(card: HTMLElement): FlyFrom | undefined {
   const ar = (im.naturalWidth || im.width) / (im.naturalHeight || im.height) || 1
   const fw = r.width / r.height > ar ? r.height * ar : r.width
   const fh = r.width / r.height > ar ? r.height : r.width / ar
-  return { left: r.left + (r.width - fw) / 2, top: r.top + (r.height - fh) / 2, width: fw, height: fh }
+  // the tile's already-loaded image travels with the flight, so the bottle never blanks while the larger file loads
+  return { left: r.left + (r.width - fw) / 2, top: r.top + (r.height - fh) / 2, width: fw, height: fh, src: im.currentSrc || im.src }
 }
 
 export function Shelf3() {
   const { shop, setShop, addProduct } = useStore()
   const still = !!useReducedMotion()
   const [qv, setQv] = useState<{ p: Product; from?: FlyFrom } | null>(null)
+  // the tile stays empty until the bottle has flown back into it, so it is never shown twice
+  const [out, setOut] = useState<string | null>(null)
   const [added, setAdded] = useState<string | null>(null)
   const list = PRODUCTS.filter((p) => shop.step === 'all' || p.step === shop.step)
 
@@ -38,7 +41,10 @@ export function Shelf3() {
     setAdded(p.id)
     window.setTimeout(() => setAdded((x) => (x === p.id ? null : x)), 1600)
   }
-  const open = (p: Product, el?: HTMLElement) => setQv({ p, from: el && !still ? imageBox(el) : undefined })
+  const open = (p: Product, el?: HTMLElement) => {
+    setOut(p.id)
+    setQv({ p, from: el && !still ? imageBox(el) : undefined })
+  }
   /* the line is a carousel: four in view on desktop, the rest a scroll (or swipe) away */
   const track = useRef<HTMLUListElement>(null)
   const [ends, setEnds] = useState({ start: true, end: true })
@@ -97,7 +103,7 @@ export function Shelf3() {
                 <motion.li key={p.id} layout={!still} className="sp-item" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}>
                   <button
                     type="button"
-                    className={'sp-tile' + (isSquat(p.img) ? ' is-squat' : '') + (qv?.p.id === p.id ? ' is-out' : '')}
+                    className={'sp-tile' + (isSquat(p.img) ? ' is-squat' : '') + (qv?.p.id === p.id || out === p.id ? ' is-out' : '')}
                     onClick={(e) => open(p, e.currentTarget)}
                     aria-label={`${p.name}, ${money(p.price)}. Quick view`}
                   >
@@ -129,7 +135,7 @@ export function Shelf3() {
 
       </div>
 
-      {createPortal(<AnimatePresence>{qv && <QuickView key={qv.p.id} p={qv.p} from={qv.from} onClose={() => setQv(null)} />}</AnimatePresence>, document.body)}
+      {createPortal(<AnimatePresence onExitComplete={() => setOut(null)}>{qv && <QuickView key={qv.p.id} p={qv.p} from={qv.from} onClose={() => setQv(null)} />}</AnimatePresence>, document.body)}
     </section>
   )
 }

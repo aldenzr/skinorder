@@ -611,13 +611,59 @@
   pointer-events: none;
   will-change: transform;
 }
+/* the arc layer carries the shadow: soft and light, with a fine contact line; divided by the flight's
+   scale (--fs), so on landing it is exactly the shadow of the product in the dialog, with no jump */
+.qv-fly-arc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  filter: drop-shadow(0 calc(1px / var(--fs, 1)) calc(1.5px / var(--fs, 1)) rgba(0, 0, 0, 0.07))
+    drop-shadow(0 calc(var(--qv-sy) / var(--fs, 1)) calc(var(--qv-sb) / var(--fs, 1)) rgba(0, 0, 0, 0.06));
+}
+.qv-fly-arc > * {
+  position: absolute;
+  inset: 0;
+}
 .qv-fly picture,
 .qv-fly img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 26px 22px rgba(40, 30, 60, 0.22));
+}
+/* the product in the dialog: slightly enlarged (12%, 10% on phones) in place, so the stage, text and
+   buttons don't move; the flight measures the enlarged box and lands on it. The same soft shadow,
+   its lengths divided by the zoom so it stays the size and strength of the flight's. */
+:root.v3 {
+  --qv-zoom: 1.12;
+  --qv-sy: 10px;
+  --qv-sb: 14px;
+}
+@media (max-width: 800px) {
+  /* a tighter shadow on phones, where the stage has less room under the product */
+  :root.v3 {
+    --qv-zoom: 1.1;
+    --qv-sy: 6px;
+    --qv-sb: 9px;
+  }
+}
+.v3 .qv-media img {
+  transform: scale(var(--qv-zoom));
+  filter: drop-shadow(0 calc(1px / var(--qv-zoom)) calc(1.5px / var(--qv-zoom)) rgba(0, 0, 0, 0.07))
+    drop-shadow(0 calc(var(--qv-sy) / var(--qv-zoom)) calc(var(--qv-sb) / var(--qv-zoom)) rgba(0, 0, 0, 0.06));
+}
+/* the jars keep the size they have beside the bottles on the shelf (0.6 of a bottle's height, 0.68 on
+   phones) instead of filling the stage; the margin keeps the stage the same height for every product */
+.v3 .qv-media img.is-squat {
+  max-height: 204px;
+  margin-block: 68px;
+}
+@media (max-width: 800px) {
+  .v3 .qv-media img.is-squat {
+    max-height: 150px;
+    margin-block: 35px;
+  }
 }
 .qv-bloom {
   position: absolute;
@@ -1274,4 +1320,76 @@
   padding-bottom: 70px;
   margin-top: calc(clamp(56px, 6vw, 90px) - 40px);
   margin-bottom: -50px;
+}
+
+/* ───────────── Quick view: the short version ─────────────
+   name, size and price; one line of description and the routine step; the two buttons.
+   Three groups with clear air between them, centred against the product image. */
+.v3 .qv-body {
+  justify-content: center;
+  padding: 56px 48px;
+}
+.v3 .qv-name {
+  margin: 0 0 12px;
+}
+.v3 .qv-desc {
+  margin: 40px 0 0;
+  max-width: 26em;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.v3 .qv-routine {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+/* both buttons the same 44px height, padding and type, on one line */
+.v3 .qv-actions {
+  align-items: center;
+  margin-top: 44px;
+}
+.v3 .qv-actions .btn-ghost {
+  height: 44px;
+  padding: 0 20px;
+  font: 500 14px/1 var(--sans);
+  letter-spacing: -0.005em;
+}
+@media (max-width: 800px) {
+  /* the step label no longer sits above the product, so it centres in its stage (same total height) */
+  .v3 .qv-media {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+  .v3 .qv-body {
+    padding: 32px 22px 26px;
+  }
+  .v3 .qv-desc {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 1000px) {
+  .v3 .qv-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  /* side by side on phones and small tablets: equal halves, short labels (the price is just above) */
+  .v3 .qv-actions > * {
+    width: 100%;
+    min-width: 0;
+  }
+  .v3 .qv-actions .btn {
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 5px 0 14px;
+  }
+  .v3 .qv-actions .btn-ghost {
+    justify-content: center;
+    padding: 0 12px;
+  }
+  .v3 .qv-btn-more {
+    display: none;
+  }
 }
