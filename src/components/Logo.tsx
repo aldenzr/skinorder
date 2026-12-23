@@ -70,15 +70,13 @@ export function Wordmark({
   )
 }
 
+/** The site's brand placement: the wordmark alone (the symbol was retired from the site on 2026-12-23).
+    `size` is still the old symbol height, so the wordmark keeps exactly the size it had in the lockup. */
 export function Lockup({ size = 34, version = 'nav' }: { size?: number; version?: 'main' | 'nav' }) {
   return (
-    <span className="lockup" style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.3 }}>
-      <Symbol size={size} />
-      {/* kept in a span: the consult bar hides `.lockup > span:last-child` on small screens */}
-      <span>
-        {/* named like the old text was; inside a labelled link the link's label still wins */}
-        <Wordmark symbolSize={size} version={version} title="Skinorder" />
-      </span>
+    <span className="lockup" style={{ display: 'inline-flex', alignItems: 'center' }}>
+      {/* named like the old text was; inside a labelled link the link's label still wins */}
+      <Wordmark symbolSize={size} version={version} title="Skinorder" />
     </span>
   )
 }

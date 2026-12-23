@@ -654,9 +654,6 @@
     grid-template-columns: auto 1fr auto;
     gap: 16px;
   }
-  .cs-top .lockup > span:last-child {
-    display: none;
-  }
   .cs-q {
     grid-template-columns: 1fr;
     gap: 0;
