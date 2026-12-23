@@ -95,6 +95,6 @@
   .ed-plate:first-child img {
     aspect-ratio: auto;
     height: clamp(280px, calc(100svh - 366px), 125vw);
-    object-position: 70% 100%;
+    object-position: 70% 0%;
   }
 }
