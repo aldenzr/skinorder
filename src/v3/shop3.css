@@ -2,10 +2,10 @@
    Scoped to .sp (the #shelf section); nothing here reaches another section.
    Skinorder's own system throughout: Figtree only, the shared heading style
    (.o-h2), small pill buttons (.o-mini), 18px cards (--r-card), ink and grey
-   text, on warm beige tiles. */
+   text, on quiet neutral-grey tiles against the white page (after BASALT's storefront). */
 .sp {
-  --sp-tile: #efe9e1;
-  --sp-tile-h: #e9e2d9;
+  --sp-tile: #f3f3f3;
+  --sp-tile-h: #eeeeee;
 }
 .sp-in {
   max-width: 1360px;
@@ -117,7 +117,7 @@
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-/* one warm stage for every product: same tile, same floor line, same scale */
+/* one neutral stage for every product: same tile, same floor line, same scale */
 .sp-tile {
   position: relative;
   display: block;
@@ -131,10 +131,11 @@
   cursor: pointer;
   transition: background-color 0.45s ease;
 }
+/* the product at about half the tile's height, centred both ways, with grey all round (after BASALT) */
 .sp-tile-img {
   position: absolute;
-  top: 13%;
-  bottom: 15%;
+  top: 25%;
+  bottom: 25%;
   left: 0;
   right: 0;
   display: flex;
@@ -154,7 +155,8 @@
   width: auto;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* floor shadow sized to each product: a soft spread plus a tight contact line */
+/* floor shadow sized to each product, as in a photograph: a soft cast shadow falling to the right along the
+   floor, fading out, plus a fine contact line under the base */
 .sp-obj::before,
 .sp-obj::after {
   content: '';
@@ -164,23 +166,27 @@
   transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sp-obj::before {
-  left: -22%;
-  right: -22%;
-  bottom: -10px;
-  height: 20px;
-  background: radial-gradient(closest-side, rgba(84, 60, 40, 0.13), transparent);
+  left: 50%;
+  right: -95%;
+  bottom: -2px;
+  height: 12px;
+  border-radius: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.05) 45%, transparent);
+  filter: blur(2.5px);
+  transform-origin: left bottom;
+  transform: skewX(-58deg) scaleY(0.9);
 }
 .sp-obj::after {
-  left: 4%;
-  right: 4%;
-  bottom: -3px;
-  height: 7px;
-  background: radial-gradient(closest-side, rgba(60, 42, 28, 0.22), transparent);
+  left: 8%;
+  right: 8%;
+  bottom: -2px;
+  height: 5px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent);
 }
 .sp-tile.is-squat .sp-tile-img {
-  top: auto;
-  left: 24%;
-  right: 24%;
+  left: 32%;
+  right: 32%;
+  align-items: center;
 }
 .sp-tile.is-squat .sp-obj {
   height: auto;
@@ -255,6 +261,9 @@
     opacity: 0.6;
     transform: scaleX(0.88);
   }
+  .sp-tile:hover .sp-obj::before {
+    transform: skewX(-58deg) scaleY(0.9) scaleX(0.88);
+  }
   .sp-tile:hover .sp-tile-view {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -309,12 +318,12 @@
     display: none;
   }
   .sp-tile-img {
-    top: 14%;
-    bottom: 16%;
+    top: 25%;
+    bottom: 25%;
   }
   .sp-tile.is-squat .sp-tile-img {
-    left: 21%;
-    right: 21%;
+    left: 30%;
+    right: 30%;
   }
   .sp-tile-view {
     display: none;
