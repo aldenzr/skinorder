@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'motion/react'
 import { StoreProvider } from '../state/store'
 import { useOffscreenPause } from '../lib/useOffscreenPause'
+import { useSmoothScroll } from '../lib/smoothScroll'
 import { CartDrawer } from '../components/CartDrawer'
 import { Consult } from '../components/Consult'
 import { Header3 } from './Header3'
@@ -35,6 +36,7 @@ export default function AppV3() {
     document.documentElement.classList.add('v3')
   }, [])
   useOffscreenPause()
+  useSmoothScroll()
   return (
     <MotionConfig reducedMotion="user">
       <StoreProvider>
