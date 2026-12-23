@@ -110,6 +110,11 @@
 .ry-is-pm .ry-tex {
   background: #070504;
 }
+/* subtle corners on both photographs (all states) */
+.ry-main,
+.ry-tex {
+  border-radius: 6px;
+}
 .ry-side {
   grid-column: 3;
   display: flex;
