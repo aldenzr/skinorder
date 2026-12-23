@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
-import { PRODUCTS, STEPS, brandById, money } from '../data/catalog'
+import { PRODUCTS, STEPS } from '../data/catalog'
 import { Img } from '../lib/Img'
-import { useStore } from '../state/store'
 
 /* ── How it works · review prototype (Cleanse only) ─────────────────────────
    One continuous, scroll-driven shot. The product's path is not hand-tuned: the jar in the
@@ -11,8 +10,7 @@ import { useStore } from '../state/store'
    ref 0.3–0.5 s  the gel drops sink away; the word fades to a tint
    ref 0.4–1.1 s  the cap rises, the tube comes down; they meet, and the product settles
    ref 1.8–2.4 s  the tube rises and draws back to 0.68; four facts come out from behind it
-   ref 3.2–4.1 s  the facts blur away; the tube slides right and shrinks into a pale circle
-                  while the four steps rise in on the left
+   The section ends on the facts, where the closing scene (steps, circle, Add to bag) used to begin.
    Transform, opacity and small-element filter only. */
 
 const N = 73 // body frames: the tube turns -45° → +20°, cap rendered once
@@ -50,16 +48,14 @@ function curve(keys: Key[]) {
 }
 /* progress profiles measured from the reference (time share → distance share) */
 const PROF_B: Key[] = [[0, 0], [0.07, 0.08], [0.21, 0.24], [0.36, 0.48], [0.5, 0.73], [0.64, 0.84], [0.79, 0.94], [1, 1]]
-const PROF_F: Key[] = [[0, 0], [0.1, 0.08], [0.22, 0.24], [0.34, 0.51], [0.46, 0.67], [0.58, 0.82], [0.7, 0.9], [1, 1]]
 /** keys for a move from v0 to v1 between p0 and p1 that follows a measured profile */
 const seg = (p0: number, p1: number, v0: number, v1: number, prof: Key[]): Key[] =>
   prof.map(([t, d]) => [p0 + (p1 - p0) * t, v0 + (v1 - v0) * d])
 /* scene windows (scroll share): ref seconds mapped 1:1, 0.1 s → 0, 4.8 s → 1 */
 const B0 = 0.35, B1 = 0.5 // benefits
-/* the resting scene: on from 0.8 (the circle has landed, the tube is in its last few px), off below 0.77 */
-const REST_ON = 0.8, REST_OFF = 0.77
-const CIRCLE_X = 20 // vw from centre: where the circle and the settled tube share a centre (desktop)
-const F0 = 0.665, F1 = 0.84 // final
+/* the section ends here, the share of the scroll where the closing scene used to begin; the section's
+   height (hiw.css) is cut in the same proportion, so the opening and the facts keep their pace */
+const END = 0.665
 
 /** The same as a number (for the frame index). */
 function useKeysN(p: MotionValue<number>, keys: Key[], still?: number) {
@@ -212,27 +208,6 @@ function Fact({ p, i, phone, still }: { p: MotionValue<number>; i: number; phone
   )
 }
 
-/* ── final: the four steps with a picture bubble each, alternating sides as in the reference;
-   ref 3.53–3.95 s the list rises from below the fold, the lower items further behind, and opens out as it settles ── */
-const STEP_PIC = ['s/hands', 's/tex-serum', 's/tex-cream', 's/d-leaf']
-function Step({ p, i, still }: { p: MotionValue<number>; i: number; still: boolean }) {
-  const a = 0.72 + i * 0.006
-  const e = 0.81 + i * 0.008
-  const y = useKeys(p, seg(a, e, 58 + i * 14, 0, PROF_F), 'vh', still ? 0 : undefined)
-  const o = useKeys(p, [[a, 0], [a + 0.03, 1]], '', still ? 1 : undefined)
-  const f = useBlur(p, [[a, 10], [e - 0.025, 0]], still)
-  const st = STEPS[i]
-  return (
-    <motion.li className={(i === 0 ? 'is-on' : '') + (i % 2 ? ' is-flip' : '')} style={{ y, opacity: o, filter: f }}>
-      <Bubble k={STEP_PIC[i]} cls="is-sm" />
-      <span className="hw-step-tx">
-        <span className="hw-step-n">0{st.n}</span>
-        <span className="hw-step-t">{st.name}</span>
-      </span>
-    </motion.li>
-  )
-}
-
 /* gel drops: [image, left %, top %, width vw, depth]; depth < 1 behind the word, > 1 in front */
 const DROPS: [number, number, number, number, number][] = [
   [0, 15, 24, 8, 0.55],
@@ -268,8 +243,6 @@ function Drop({ p, d, i, still }: { p: MotionValue<number>; d: (typeof DROPS)[nu
 export function HowItWorks() {
   const sec = useRef<HTMLElement>(null)
   const still = !!useReducedMotion()
-  const { addProduct } = useStore()
-  const [added, setAdded] = useState(false)
   const [phone, setPhone] = useState(false)
   useEffect(() => {
     const m = window.matchMedia('(max-width: 800px)')
@@ -280,15 +253,15 @@ export function HowItWorks() {
   }, [])
   const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
   // heavier and slower than a UI spring: wheel steps melt into one glide, nothing overshoots
-  const p = useSpring(scrollYProgress, { stiffness: 60, damping: 22, mass: 0.7 })
+  const glide = useSpring(scrollYProgress, { stiffness: 60, damping: 22, mass: 0.7 })
+  const p = useTransform(glide, (v) => v * END)
   const S0 = still ? 1 : undefined
   const desk = !phone
 
-  /* opening: ref 0–0.3 s the word holds; 0.45–0.9 s it fades to a tint behind the product; gone as the final arrives */
-  const wordO = useKeys(p, [[0, 0.95], [0.07, 0.95], [0.17, 0.1], [0.68, 0.1], [0.73, 0]], '', still ? 0.08 : undefined)
+  /* opening: ref 0–0.3 s the word holds; 0.45–0.9 s it fades to a tint behind the product */
+  const wordO = useKeys(p, [[0, 0.95], [0.07, 0.95], [0.17, 0.1], [END, 0.1]], '', still ? 0.08 : undefined)
   const wordY = useKeys(p, [[0, 0], [0.17, 1.5]], 'vh', still ? 0 : undefined)
   const wordX = useKeys(p, [[0, 1.5], [0.73, -2.5]], 'vw', still ? 0 : undefined)
-  const kickO = useKeys(p, [[0, 1], [0.035, 1], [0.07, 0]], '', still ? 0 : undefined)
 
   // ref 0.4–0.9 s: the two parts arrive fast and soft, hang a moment just apart, then close slowly
   const capY = useKeys(p, [[0.055, 78], [0.1, 9], [0.128, 4.5], [0.17, 0]], 'vh', still ? 0 : undefined)
@@ -296,55 +269,27 @@ export function HowItWorks() {
   const capF = useBlur(p, [[0.055, 0], [0.075, 4], [0.11, 0]], still)
   const bodyF = useBlur(p, [[0.06, 0], [0.08, 4], [0.115, 0]], still)
   // body frame (0 = -45°, 72 = +20°): side-on as it comes in, label to you as it settles, then a slow turn on
-  const turn = useKeysN(p, [[0.06, 72], [0.17, 43], [0.22, 41], [B0, 39], [B1, 33], [F0, 31], [F1, 22], [1, 20]], still ? 30 : undefined)
+  const turn = useKeysN(p, [[0.06, 72], [0.17, 43], [0.22, 41], [B0, 39], [B1, 33], [END, 31]], still ? 30 : undefined)
 
-  /* the product's whole path; ref 0.5–1.1 s it rises into place and settles, then the measured benefit and final moves */
+  /* the product's whole path; ref 0.5–1.1 s it rises into place and settles, then the measured benefit move */
   const ty = desk ? TUBE_Y.desk : TUBE_Y.phone
   const sB = desk ? 0.68 : 0.6 // benefits size (ref 0.68)
-  const sF = desk ? 0.5 : 0.46 // final size (ref 0.27; a tall tube reads smaller, so a little larger)
-  const yF = desk ? 0 : -17 // the circle's centre: the tube sits exactly in it
-  const prodS = useKeys(p, [[0.06, 1.1], [0.21, 1], ...seg(B0, B1, 1, sB, PROF_B), ...seg(F0, F1, sB, sF, PROF_F), [1, sF]], '', S0)
-  const prodY = useKeys(p, [[0.06, 10], [0.128, 2.5], [0.21, 0], ...seg(B0, B1, 0, ty, PROF_B), ...seg(F0, F1, ty, yF, PROF_F), [1, yF]], 'vh', still ? 0 : undefined)
-  const prodX = useKeys(p, desk ? [...seg(F0, F1, 0, CIRCLE_X, PROF_F), [1, CIRCLE_X]] : [[0, 0], [1, 0]], 'vw', still ? 0 : undefined)
+  // reduced motion: the still frame is the facts scene, the tube where it stands while they are out
+  const prodS = useKeys(p, [[0.06, 1.1], [0.21, 1], ...seg(B0, B1, 1, sB, PROF_B), [END, sB]], '', still ? sB : undefined)
+  const prodY = useKeys(p, [[0.06, 10], [0.128, 2.5], [0.21, 0], ...seg(B0, B1, 0, ty, PROF_B), [END, ty]], 'vh', still ? ty : undefined)
   // a slight lean into each move, back upright as it lands
-  const prodR = useKeys(p, [[0.06, -5], [0.13, -1.5], [0.2, 0], [B0, 0], [0.4, -1.2], [B1, 0], [F0, 0], [0.73, desk ? 3.5 : 0], [0.8, -0.6], [F1, 0], [1, 0]], 'deg', still ? 0 : undefined)
+  const prodR = useKeys(p, [[0.06, -5], [0.13, -1.5], [0.2, 0], [B0, 0], [0.4, -1.2], [B1, 0], [END, 0]], 'deg', still ? 0 : undefined)
   const floorO = useKeys(p, [[0.15, 0], [0.21, 1], [B0, 1], [0.39, 0]], '', S0)
 
-  /* final: ref 3.55–3.9 s the circle swells in behind the tube */
-  // ref 3.5–3.9 s: the big circle rises from below the fold, soft at first, and becomes the stage the tube lands on
-  const ringY = useKeys(p, [...seg(0.715, 0.815, 62, 0, PROF_F)], 'vh', still ? 0 : undefined)
-  const ringS = useKeys(p, [...seg(0.715, 0.815, 0.86, 1, PROF_F)], '', S0)
-  const ringO = useKeys(p, [[0.715, 0], [0.765, 1]], '', S0)
-  const ringF = useBlur(p, [[0.715, 14], [0.79, 0]], still)
-  const eyeO = useKeys(p, [[0.74, 0], [0.8, 1]], '', S0)
-  /* resting scene: once the final scene has arrived, the section gets .is-resting and CSS keyframe loops
-     (hiw.css, "resting scene") take over on layers of their own; nothing here drives them frame by frame */
-  const [resting, setResting] = useState(false)
-  useMotionValueEvent(p, 'change', (v) => {
-    if (v >= REST_ON) setResting(true)
-    else if (v < REST_OFF) setResting(false)
-  })
-  useEffect(() => {
-    if (p.get() >= REST_ON) setResting(true)
-  }, [p])
-  const buyO = useKeys(p, [[0.8, 0], [0.86, 1]], '', S0)
-  const buyY = useKeys(p, [[0.8, 1.5], [0.87, 0]], 'vh', still ? 0 : undefined)
 
   return (
-    <section ref={sec} className={'hw' + (still ? ' is-still' : '') + (resting && !still ? ' is-resting' : '')} id="order" aria-labelledby="hw-title">
+    <section ref={sec} className={'hw' + (still ? ' is-still' : '')} id="order" aria-label={`${S.name}: ${P.name}`}>
       <div className="hw-stage">
         {DROPS.map((d, i) => (d[4] < 1 ? <Drop key={i} p={p} d={d} i={i} still={still} /> : null))}
 
         <motion.p className="hw-word" aria-hidden style={{ opacity: wordO, x: wordX, y: wordY }}>
           {S.name}
         </motion.p>
-        <motion.p className="hw-kicker" style={{ opacity: kickO }} aria-hidden>
-          How it works
-        </motion.p>
-
-        <motion.span className="hw-ring" aria-hidden style={{ opacity: ringO, scale: ringS, y: ringY, filter: ringF }}>
-          <span className="hw-ring-in" />
-        </motion.span>
 
         <div className="hw-facts">
           {FACTS.map((_, i) => (
@@ -352,49 +297,18 @@ export function HowItWorks() {
           ))}
         </div>
 
-        <motion.div className="hw-prod" style={{ x: prodX, y: prodY, scale: prodS, rotate: prodR }}>
+        <motion.div className="hw-prod" style={{ y: prodY, scale: prodS, rotate: prodR }}>
           <motion.span className="hw-floor" aria-hidden style={{ opacity: floorO }} />
-          {/* resting: a soft shadow under the floating tube (CSS) */}
-          <span className="hw-shadow" aria-hidden />
           {/* hw-rig: the resting float (CSS keyframes); the scroll moves its parent and its children, never it */}
           <div className="hw-layer hw-rig">
             <motion.img className="hw-layer hw-cap" src={`${BASE}cap.webp`} alt="" aria-hidden style={{ y: capY, filter: capF }} />
             <motion.div className="hw-layer" style={{ y: bodyY, filter: bodyF }}>
               <Body pos={turn} />
             </motion.div>
-            {/* light on the tube while it rests: a soft highlight and shade, masked to its silhouette */}
-            <span
-              className="hw-layer hw-light"
-              aria-hidden
-              style={{ WebkitMaskImage: `url(${BASE}cap.webp), url(${frame(21)})`, maskImage: `url(${BASE}cap.webp), url(${frame(21)})` }}
-            />
           </div>
         </motion.div>
 
         {DROPS.map((d, i) => (d[4] > 1 ? <Drop key={i} p={p} d={d} i={i} still={still} /> : null))}
-
-        <div className="hw-end">
-          <motion.h2 id="hw-title" className="hw-eyebrow" style={{ opacity: eyeO }}>
-            How it works
-          </motion.h2>
-          <ol className="hw-steps">
-            {STEPS.map((_, i) => (
-              <Step key={i} p={p} i={i} still={still} />
-            ))}
-          </ol>
-          <motion.button
-            className="o-pill o-pill-dark hw-buy"
-            style={{ opacity: buyO, y: buyY }}
-            onClick={() => {
-              addProduct(P.id)
-              setAdded(true)
-              window.setTimeout(() => setAdded(false), 1600)
-            }}
-            aria-label={`Add ${brandById(P.brand).name} ${P.name} to bag, ${money(P.price)}`}
-          >
-            {added ? 'Added' : `Add to bag · ${money(P.price)}`}
-          </motion.button>
-        </div>
       </div>
     </section>
   )

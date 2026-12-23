@@ -5,7 +5,6 @@ import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
 
 const NAV = [
-  { href: '#order', label: 'How it works' },
   { href: '#shelf', label: 'Shop' },
   { href: '#routine', label: 'Routines' },
 ]
