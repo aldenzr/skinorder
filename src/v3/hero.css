@@ -10,7 +10,7 @@
   position: relative;
   height: max(720px, 100svh);
   overflow: hidden;
-  isolation: isolate;
+  /* no isolation: the name's bar window (.hz-wl-bar) has to stack above the bar */
   color: var(--hz-ink);
   /* a plain studio sweep: soft key light from the upper left, the paper falling a touch
      warmer and deeper toward the floor. No glow behind her */
@@ -31,6 +31,37 @@
 }
 
 /* ── the name ── */
+/* two fixed windows on the screen, meeting at the bar's lower edge (the bar once scrolled):
+   below it the name sits behind her as always; inside it, above the bar, so the name stays
+   clear on its way into the bar's wordmark (heroMerge.ts). At the top of the page the name
+   lies wholly in the lower window, exactly where it always stood */
+.hz-wl {
+  position: fixed;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hz-wl-below {
+  top: var(--nav-bar-s);
+  bottom: 0;
+  z-index: 0;
+}
+.hz-wl-below > .hz-word {
+  margin-top: calc(-1 * var(--nav-bar-s));
+}
+.hz-wl-bar {
+  top: 0;
+  height: var(--nav-bar-s);
+  z-index: 41;
+}
+/* reduced motion: no merge; the name scrolls with the page as before */
+.hz-wl.is-still {
+  position: absolute;
+}
+.hz-wl-bar.is-still {
+  display: none;
+}
 .hz-word {
   position: absolute;
   left: 0;

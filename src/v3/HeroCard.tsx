@@ -15,6 +15,7 @@ import { GLYPHS, WordGlyph } from './HeroWord'
 import { useStore } from '../state/store'
 import { EASE } from '../lib/Reveal'
 import { SCROLL_SPRING } from '../lib/motion'
+import { mergeEase, useGlyphMerge, useWordMerge } from './heroMerge'
 import './hero.css'
 
 /* ── Hero: the campaign ───────────────────────────────────
@@ -64,8 +65,6 @@ export function HeroCard() {
 
   /* depth: the name sits furthest back, she is in the middle, the card is nearest */
   const p = usePointer(reduce)
-  const wordX = useTransform(p.x, (n) => n * -16)
-  const wordY = useTransform(p.y, (n) => n * -8)
   const herX = useTransform(p.x, (n) => n * 7)
   const cardX = useTransform(p.x, (n) => n * 18)
   const cardY = useTransform(p.y, (n) => n * 12)
@@ -77,9 +76,12 @@ export function HeroCard() {
   // the parallax glides with the page instead of stepping with each wheel notch
   const s = useSpring(raw, SCROLL_SPRING)
   const still = reduce ? 0 : 1
-  const wordSY = useTransform(s, [0, 1], ['0%', `${-34 * still}%`])
-  // the name opens out as she comes forward (a transform, so the text never re-lays out while scrolling)
-  const wordSpread = useTransform(s, [0, 1], [1, 1 + 0.06 * still])
+  // the name rises toward the bar's wordmark as the page scrolls (heroMerge.ts); its pointer
+  // depth eases off on the way
+  const merge = useWordMerge(sec, reduce)
+  const wordX = useTransform([p.x, merge.progress], ([n, q]: number[]) => n * -16 * (1 - mergeEase(q)))
+  const wordY = useTransform([p.y, merge.progress], ([n, q]: number[]) => n * -8 * (1 - mergeEase(q)))
+  const wordFade = merge.fade
   const herSY = useTransform(s, [0, 1], ['0%', `${10 * still}%`])
   const herScale = useTransform(s, [0, 1], [1, 1 + 0.05 * still])
   const cardSY = useTransform(s, [0, 1], ['0%', `${-60 * still}%`])
@@ -100,25 +102,32 @@ export function HeroCard() {
 
   return (
     <section ref={sec} className="hz" id="top" aria-labelledby="hx-title" style={{ ['--cycle' as string]: `${CYCLE}ms` }}>
-      {/* the name, set huge across the page behind her */}
-      <motion.div className="hz-word" aria-hidden style={{ x: wordX, y: wordY }}>
-        <motion.div className="hz-word-in" style={{ y: wordSY, scaleX: wordSpread }}>
-          {/* the approved wordmark, one letter per glyph (HeroWord.tsx) */}
-          {GLYPHS.map((g, i) => [
-            // phones set the name on two lines: skin / order (the break falls after the joined i–n)
-            i === 3 && <i className="hz-br" key="br" />,
-            <span className="hz-ch" key={i}>
-              <motion.span
-                initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(8px)' }}
-                animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                transition={{ delay: 0.15 + Math.abs(i - 3.5) * 0.06, duration: 1.4, ease: EASE }}
-              >
-                <WordGlyph g={g} />
-              </motion.span>
-            </span>,
-          ])}
-        </motion.div>
-      </motion.div>
+      {/* the name, set huge across the page behind her. It is drawn in two windows on the screen
+          that meet at the bar's lower edge: below it, behind her as always; inside the bar, above
+          the bar, so on its way into the bar's wordmark it is never veiled by the bar (heroMerge.ts).
+          The windows never overlap, so the name is only ever seen once */}
+      {(['below', 'bar'] as const).map((layer) => (
+        <div key={layer} className={`hz-wl hz-wl-${layer}` + (reduce ? ' is-still' : '')} aria-hidden>
+          <motion.div className="hz-word" style={{ x: wordX, y: wordY }}>
+            <motion.div className="hz-word-in" style={{ opacity: wordFade }}>
+              {/* the approved wordmark, one letter per glyph (HeroWord.tsx) */}
+              {GLYPHS.map((g, i) => [
+                // phones set the name on two lines: skin / order (the break falls after the joined i–n)
+                i === 3 && <i className="hz-br" key="br" />,
+                <MergeChar key={i} i={i} merge={merge} reduce={reduce}>
+                  <motion.span
+                    initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(8px)' }}
+                    animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                    transition={{ delay: 0.15 + Math.abs(i - 3.5) * 0.06, duration: 1.4, ease: EASE }}
+                  >
+                    <WordGlyph g={g} />
+                  </motion.span>
+                </MergeChar>,
+              ])}
+            </motion.div>
+          </motion.div>
+        </div>
+      ))}
 
       {/* her, in the middle, in front of the name */}
       <motion.div className="hz-stage" style={{ x: herX }}>
@@ -204,5 +213,25 @@ export function HeroCard() {
       </motion.div>
 
     </section>
+  )
+}
+
+/** one letter's box of the hero name: carries the letter's part of the merge into the bar */
+function MergeChar({
+  i,
+  merge,
+  reduce,
+  children,
+}: {
+  i: number
+  merge: ReturnType<typeof useWordMerge>
+  reduce: boolean | null
+  children: React.ReactNode
+}) {
+  const t = useGlyphMerge(i, merge, reduce)
+  return (
+    <motion.span className="hz-ch" style={{ x: t.x, y: t.y, scale: t.scale, transformOrigin: '0 0' }}>
+      {children}
+    </motion.span>
   )
 }
