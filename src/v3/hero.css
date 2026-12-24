@@ -328,6 +328,11 @@
   .hz {
     --hz-lead: 256px; /* heading + three-line description + button */
     --hz-S: clamp(84vw, calc(100svh - var(--nav-h) - 28px - var(--hz-lead) - 28px), 136vw);
+    /* the product card: its width, and its height, which on short phones gives up some of the
+       empty tile around the bottle so the card ends at least 6px above the heading's box */
+    --hz-cw: clamp(124px, var(--hz-S) * 0.27, 34vw);
+    --hz-ch: min(calc(var(--hz-cw) * 1.25), calc(var(--hz-S) * 0.3235 + 22px));
+    --hz-cd: calc(var(--hz-cw) * 1.25 - var(--hz-ch));
     /* exactly one screen, never short of it: the words sit at the foot and any height
        the stage formula leaves over opens between her and the heading */
     height: auto;
@@ -386,14 +391,19 @@
     bottom: auto;
     top: calc(var(--nav-h) + var(--hz-S) * 0.6765);
     /* never so narrow that the routine's name runs into the bottle */
-    width: clamp(124px, var(--hz-S) * 0.27, 34vw);
+    width: var(--hz-cw);
   }
   .hz-card {
     border-radius: 16px;
+    aspect-ratio: auto;
+    height: var(--hz-ch);
   }
-  /* the bottle stands a little higher, leaving two clear lines for the name and price */
+  /* the bottle stands a little higher, leaving two clear lines for the name and price;
+     a shortened card keeps the bottle at (almost) its full size: it trims the gap under it
+     and lets the card's edge crop the empty top of the product image instead */
   .hz-card-st {
-    inset: 7% 0 37%;
+    inset: auto 0 max(48px, calc(37% - var(--hz-cd)));
+    height: calc(var(--hz-cw) * 0.7 - min(3px, var(--hz-cd)));
   }
   .hz-card-n {
     font-size: 10px;
