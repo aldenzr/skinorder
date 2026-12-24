@@ -98,6 +98,9 @@
   display: block;
   overflow: hidden;
   padding: 0.06em 0 0.06em;
+  /* each letter keeps its own layer while it shrinks into the bar, so the scroll only moves and
+     scales it on the GPU instead of redrawing its masked strokes every frame */
+  will-change: transform;
 }
 .hz-ch > span {
   display: block;

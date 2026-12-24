@@ -117,7 +117,8 @@ export function HeroCard() {
                 <MergeChar key={i} i={i} merge={merge} reduce={reduce}>
                   <motion.span
                     initial={reduce ? false : { y: '62%', opacity: 0, filter: 'blur(8px)' }}
-                    animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                    // the blur is cleared once the letter is in, so it is not redrawn through a filter while it merges
+                    animate={{ y: '0%', opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
                     transition={{ delay: 0.15 + Math.abs(i - 3.5) * 0.06, duration: 1.4, ease: EASE }}
                   >
                     <WordGlyph g={g} />

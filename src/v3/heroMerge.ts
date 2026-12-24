@@ -1,14 +1,14 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { useMotionValue, useScroll, useTransform, type MotionValue } from 'motion/react'
+import { useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { GLYPHS } from './HeroWord'
 
 /* ── The name merging into the navbar wordmark ──────────────
    As the page scrolls, the hero's huge "skinorder" shrinks and rises toward the wordmark in
-   the bar (which never changes). While it is still much larger it waits just under the bar's
-   wordmark, so a big name never sits over a small one; once the two are close in size it rises
-   onto it, letter for letter, and dissolves into it as it lands.
-   Every value is a pure function of the scroll position (no springs, timers or state),
-   so scrolling back retraces the same path and at the top every transform is zero.
+   the bar (which never changes), on one straight, even glide: it closes the distance in step
+   with its size, so it reaches the bar's wordmark only once the two are close in size (a big
+   name never sits over a small one), and it dissolves into the wordmark as it lands on it.
+   Every value is a function of the scroll position, read through a short, soft spring so a mouse wheel's notches glide instead of stepping; scrolling back retraces
+   the same path and at the top every transform is zero.
    Only transform and opacity change: the page never re-lays out while scrolling.
    The name is drawn in fixed windows (HeroCard.tsx, .hz-wl), so it holds its place on screen
    while the page moves under it and needs no correction for the scroll: nothing to lag behind.
@@ -22,19 +22,16 @@ const NAV_VB_Y = -145
 const NAV_VB_H = 190
 const GLYPH_Y0 = -141 // the band each hero glyph shows (HeroWord.tsx)
 const GLYPH_BOX = 156
-const BAND = GLYPH_BOX
 const NAV_SHIFT = 7 // letters after the i–n sit this much further right in the nav drawing
-const INK_TOP = 3 // the hero glyphs' ink starts this many units below their band (ascenders at -138)
-const NAV_INK_BOTTOM = 12 // the bar wordmark's lowest ink (round letters' overshoot), in units
-const GAP = 6 // px of clear space kept between the bar's wordmark and the name's top
-const SOFT = 18 // px over which the stop is eased in
-// max(x, 0) with the corner rounded over ±SOFT; exactly x (or 0) outside it, so nothing moves at the top of the page
-// how close in size to the bar's wordmark (ratio) the name has to be before it may rise into it
-const LAND_FROM = 1.8
-// the name dissolves into the bar's wordmark over the last part of the landing (size ratio 1 + this)
-const FADE_OVER = 0.45
+// the name dissolves into the bar's wordmark from this size ratio down to 1, which is where it
+// first reaches the wordmark on its glide
+const FADE_OVER = 0.8
+// the glide on the scroll position: critically damped (no overshoot), about 0.35s to settle, so
+// it smooths a wheel's notches without trailing behind the page
+const MERGE_SPRING = { stiffness: 130, damping: 14.4, mass: 0.4, restDelta: 0.01 } as const
 const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t))
-const softFloor = (x: number) => (x >= SOFT ? x : x <= -SOFT ? 0 : ((x + SOFT) * (x + SOFT)) / (4 * SOFT))
+// the merge's pace: nearly even over the whole scroll, only a touch softer as it starts and as it lands
+const pace = (p: number) => p + 0.35 * (smooth(p) - p)
 
 type Glyph = { L: number; T: number; pad: number; line: number }
 type Line = { first: number; last: number; svgTop: number }
@@ -67,7 +64,9 @@ function pageOffset(el: HTMLElement) {
 }
 
 export function useWordMerge(sec: RefObject<HTMLElement | null>, reduce: boolean | null) {
-  const { scrollY } = useScroll()
+  const { scrollY: rawY } = useScroll()
+  // the scroll position, glided: wheel notches and flicks become one continuous motion
+  const scrollY = useSpring(rawY, MERGE_SPRING)
   const geo = useRef<Geo | null>(null)
   const tick = useMotionValue(0)
 
@@ -127,14 +126,17 @@ export function useWordMerge(sec: RefObject<HTMLElement | null>, reduce: boolean
     const g = geo.current
     return !g || reduce ? 0 : clamp01(y / g.D)
   })
-  // the name's opacity: full while it travels and rises, then it dissolves into the bar's
-  // wordmark over the last stretch, reaching zero exactly as it lands on it (same size, same place)
+  // the name's opacity: full while it travels, then it dissolves into the bar's wordmark from the
+  // moment it reaches it, reaching zero exactly as it lands on it (same size, same place)
   const fade = useTransform([scrollY, tick], ([y]: number[]) => {
     const g = geo.current
     if (!g || reduce) return 1
-    const q = clamp01(y / g.D)
+    const q = pace(clamp01(y / g.D))
     const r = Math.pow(g.un / g.u, q - 1) // the name's size over the bar wordmark's
-    return smooth((r - 1) / FADE_OVER)
+    // eases out of full strength as it reaches the wordmark, then thins steadily to nothing at the
+    // landing, so the name is still seen arriving and never blinks out short of it
+    const t = clamp01((r - 1) / FADE_OVER)
+    return t * (2 - t)
   })
   return { progress, scrollY, tick, geo, fade }
 }
@@ -145,10 +147,19 @@ export function useGlyphMerge(
   m: { scrollY: MotionValue<number>; tick: MotionValue<number>; geo: RefObject<Geo | null> },
   reduce: boolean | null,
 ) {
+  let lastY = NaN
+  let last: { x: number; y: number; s: number } | null = null
   const at = (y: number) => {
+    // one calculation per frame for this letter's x, y and scale together
+    if (y === lastY) return last
+    lastY = y
+    last = calc(y)
+    return last
+  }
+  const calc = (y: number) => {
     const g = m.geo.current
     if (!g || reduce) return null
-    const p = clamp01(y / g.D)
+    const p = pace(clamp01(y / g.D))
     if (p === 0) return null
     const gl = g.glyphs[i]
     const line = g.lines[gl.line]
@@ -157,52 +168,22 @@ export function useGlyphMerge(
     // the size shrinks at an even pace in perceived size
     const sc = Math.pow(k, p)
     const s = g.u * sc
-    // the line closes in on its place in the bar's wordmark in step with the size, so the
-    // name gathers itself onto the bar's wordmark and lands on it instead of arriving beside it
-    const gc = Math.pow((sc - k) / (1 - k), 1.35)
-    const half = BAND / 2
-    const cy0 = line.svgTop + half * g.u
-    const cy1 = g.navT + (GLYPH_Y0 + half - NAV_VB_Y) * g.un
-    if (g.phone) {
-      // phones: each line keeps its left edge on the way from where it stood to its place in the
-      // bar's wordmark, so the name never reaches past the bar's left margin or the screen; it
-      // rests just under the bar's wordmark while it is much larger, then rises onto it and lands
-      const lx = g.navL + (navX(line.first) - NAV_VB_X) * g.un
-      const x0 = f.L
-      const ty1 = g.navT + (GLYPH_Y0 - NAV_VB_Y) * g.un
-      const lineX = lx + (x0 - lx) * gc
-      const lineT = ty1 + (line.svgTop - ty1) * gc
-      const topT = ty1 + (g.lines[0].svgTop - ty1) * gc + INK_TOP * s
-      const floor = g.navT + (NAV_INK_BOTTOM - NAV_VB_Y) * g.un + GAP
-      const r = sc / k
-      const hold = 1 - smooth((LAND_FROM - r) / (LAND_FROM - 1))
-      const lift = (softFloor(topT - floor) - (topT - floor)) * hold
-      const e = mergeEase(p)
-      const off0 = (gl.L - f.L) / g.u
-      const off1 = navX(i) - navX(line.first)
-      const off = off0 + (off1 - off0) * e
-      return { x: lineX + off * s - gl.L, y: lineT + lift - gl.pad * sc - gl.T, s: sc }
-    }
-    // the name's left edge travels straight to the bar wordmark's left edge while it shrinks,
-    // so it never swings out past the wordmark and back on its way in
+    // how much of the way is left: 1 at the start, 0 at the bar's wordmark, at the same pace as the
+    // size. Each line's top-left corner and each letter's spacing follow it, so every letter travels
+    // on a straight line at an even speed; the name is still below the bar's wordmark until the two
+    // are close in size (about 2x), then it glides onto it
+    const left = 1 - p
+    // where this line sits in the bar's wordmark: its left edge, and the top of the glyph band
     const lx = g.navL + (navX(line.first) - NAV_VB_X) * g.un
-    const leftX = lx + (f.L - lx) * gc
-    let cy = cy1 + (cy0 - cy1) * gc
-    // while it is much larger than the bar's wordmark its top eases to a stop just under it; as
-    // the sizes meet, that stop lets go smoothly and the name rises onto the wordmark and lands
-    const top = g.lines[0]
-    const cyTop = g.navT + (GLYPH_Y0 + half - NAV_VB_Y) * g.un
-    const topPath = cyTop + (top.svgTop + half * g.u - cyTop) * gc - half * s + INK_TOP * s
-    const floor = g.navT + (NAV_INK_BOTTOM - NAV_VB_Y) * g.un + GAP
-    const hold = 1 - smooth((LAND_FROM - sc / k) / (LAND_FROM - 1))
-    cy += (softFloor(topPath - floor) - (topPath - floor)) * hold
-    // this letter's place from the line's centre, in wordmark units: the hero's spacing at the
-    // start, the bar drawing's at the end
-    const e = mergeEase(p)
+    const ty = g.navT + (GLYPH_Y0 - NAV_VB_Y) * g.un
+    const lineX = lx + (f.L - lx) * left
+    const lineT = ty + (line.svgTop - ty) * left
+    // this letter's place from the line's first letter, in wordmark units: the hero's spacing at
+    // the start, the bar drawing's at the end
     const off0 = (gl.L - f.L) / g.u
     const off1 = navX(i) - navX(line.first)
-    const off = off0 + (off1 - off0) * e
-    return { x: leftX + off * s - gl.L, y: cy - half * s - gl.pad * sc - gl.T, s: sc }
+    const off = off1 + (off0 - off1) * left
+    return { x: lineX + off * s - gl.L, y: lineT - gl.pad * sc - gl.T, s: sc }
   }
   const x = useTransform([m.scrollY, m.tick], ([y]: number[]) => at(y)?.x ?? 0)
   const y = useTransform([m.scrollY, m.tick], ([y]: number[]) => at(y)?.y ?? 0)
