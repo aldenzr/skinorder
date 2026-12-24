@@ -36,21 +36,41 @@
    button still ends 28px above the toolbar and nothing new needs scrolling.
    Top: Safari tints the status bar from a fixed element touching the top edge (else the
    white page). At the top of the page the bar gets the hero's background colour for Safari
-   to read, painted over with the hero's own gradient so it looks exactly as before; once
+   to read, painted over with the hero's own gradient so it looks exactly as before. The
+   tint fades out over the first 8px of scrolling (--so-tint, a scroll-linked animation),
+   before the big name can rise under the bar, so it never covers the name's letters; once
    scrolled the bar keeps its white glass, so the status bar turns white with it. */
+@property --so-tint {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@keyframes so-tint-out {
+  to {
+    --so-tint: 0;
+  }
+}
 @media (max-width: 800px) {
   :root.v3 .hz {
     min-height: 100lvh;
     padding-bottom: calc(28px + 100lvh - 100svh);
   }
   :root.v3 .o-nav:not(.is-scrolled) {
-    background-color: #f3ebe4;
+    background-color: rgb(243 235 228 / var(--so-tint));
     background-image:
-      radial-gradient(120% 100% at 18% -10%, rgba(255, 252, 248, 0.75) 0%, rgba(255, 252, 248, 0) 62%),
-      linear-gradient(180deg, #f3ebe4 0%, #efe5dc 58%, #e9ddd2 100%);
+      radial-gradient(120% 100% at 18% -10%, rgb(255 252 248 / calc(0.75 * var(--so-tint))) 0%, rgb(255 252 248 / 0) 62%),
+      linear-gradient(
+        180deg,
+        rgb(243 235 228 / var(--so-tint)) 0%,
+        rgb(239 229 220 / var(--so-tint)) 58%,
+        rgb(233 221 210 / var(--so-tint)) 100%
+      );
     background-size: 100% 100lvh; /* the hero's own box, so the two meet without a seam */
     background-position: 0 0;
     background-repeat: no-repeat;
+    animation: so-tint-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 8px;
   }
   /* the hero's film grain, carried into the bar */
   :root.v3 .o-nav:not(.is-scrolled)::before {
@@ -59,7 +79,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.2;
+    opacity: calc(0.2 * var(--so-tint));
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
