@@ -10,3 +10,56 @@
     padding-inline: 0;
   }
 }
+
+/* Hero, phones: always exactly one screen (100svh), CTA included.
+   The stage scales with --hz-S (hero.css); its old floor of 84vw kept the stage too tall
+   on shorter phones, so the hero ran past the screen. A floor of 76vw (chosen 2026-12-24 so
+   the photo stays prominent: the two shortest phones, 360x640 and 390x664, run 2-3px past
+   the screen with the button fully visible; every taller phone fits exactly) lets the picture
+   (name, her, card) scale down as one, keeping its composition; --hz-lead is the words'
+   measured height (heading, description, button), so no space is lost to an estimate. */
+@media (max-width: 800px) {
+  :root.v3 .hz {
+    --hz-lead: 250px;
+    --hz-S: clamp(76vw, calc(100svh - var(--nav-h) - 28px - var(--hz-lead) - 28px), 136vw);
+  }
+}
+@media (max-width: 800px) and (max-height: 700px) {
+  :root.v3 .hz {
+    --hz-lead: 234px; /* the short-phone spacing in hero.css tightens the words */
+  }
+}
+
+/* Hero, phones: no white bands from Safari's bars (iOS 26 Safari).
+   Bottom: the floating toolbar sits over the page, below 100svh; the hero now runs on under
+   it (100lvh) in its own colour, while its padding keeps the words where they were, so the
+   button still ends 28px above the toolbar and nothing new needs scrolling.
+   Top: Safari tints the status bar from a fixed element touching the top edge (else the
+   white page). At the top of the page the bar gets the hero's background colour for Safari
+   to read, painted over with the hero's own gradient so it looks exactly as before; once
+   scrolled the bar keeps its white glass, so the status bar turns white with it. */
+@media (max-width: 800px) {
+  :root.v3 .hz {
+    min-height: 100lvh;
+    padding-bottom: calc(28px + 100lvh - 100svh);
+  }
+  :root.v3 .o-nav:not(.is-scrolled) {
+    background-color: #f3ebe4;
+    background-image:
+      radial-gradient(120% 100% at 18% -10%, rgba(255, 252, 248, 0.75) 0%, rgba(255, 252, 248, 0) 62%),
+      linear-gradient(180deg, #f3ebe4 0%, #efe5dc 58%, #e9ddd2 100%);
+    background-size: 100% 100lvh; /* the hero's own box, so the two meet without a seam */
+    background-position: 0 0;
+    background-repeat: no-repeat;
+  }
+  /* the hero's film grain, carried into the bar */
+  :root.v3 .o-nav:not(.is-scrolled)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
