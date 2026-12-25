@@ -410,3 +410,39 @@
     --sp-in-view: 3.3;
   }
 }
+
+/* the row follows a mouse drag: no snapping or text selection until it lets go */
+.sp-grid.is-dragging,
+.sp-grid.is-gliding {
+  scroll-snap-type: none;
+}
+.sp-grid.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.sp-grid.is-dragging .sp-tile {
+  cursor: grabbing;
+}
+.sp-grid img {
+  -webkit-user-drag: none;
+}
+
+/* the one-line title over the row: Skinorder's heading face at a medium size, in proportion
+   to the cards rather than a section headline; never wraps */
+:root.v3 .sp .o-h2.sp-title-one {
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  margin-bottom: 0;
+}
+/* the title and the carousel's one arrow share a line: title left, arrow at the row's right
+   edge (in line with the last card), the same gap to the cards below as before */
+.sp-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(24px, 2.2vw, 32px);
+}

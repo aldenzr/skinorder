@@ -48,10 +48,10 @@ export default function AppV3() {
         <Header3 />
         <main id="main">
           {ORBIT ? <Hero3 /> : <HeroCard />}
+          <Shelf3 />
           <YourRoutine />
           <Editorial />
           <HowItWorks />
-          <Shelf3 />
           <OurPromise />
           <Reviews3 />
         </main>
