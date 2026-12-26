@@ -268,16 +268,23 @@ export function QuickView({ p, onClose, from }: { p: Product; onClose: () => voi
           <button className="qv-close round-btn" onClick={onClose} aria-label="Close quick view">
             <Close />
           </button>
+          <p className="qv-kicker">Skin routine system</p>
+          <span className="qv-num" aria-hidden="true">
+            {String(step.n).padStart(2, '0')}
+          </span>
+          <i className="qv-rule" aria-hidden="true" />
           <h3 id="qv-title" className="serif qv-name">
             {p.name}
           </h3>
-          <p className="qv-meta">
-            {p.size} · <b>{money(p.price)}</b>
-          </p>
           <p className="qv-desc">{p.quote}.</p>
-          <p className="qv-routine">
-            Step {step.n} of 4 · {p.slot ? (p.slot === 'am' ? 'Morning' : 'Night') : step.when}
-          </p>
+          <div className="qv-row">
+            <p className="qv-routine">
+              Step {step.n} of 4 · {p.slot ? (p.slot === 'am' ? 'Morning' : 'Night') : step.when}
+            </p>
+            <p className="qv-meta">
+              {p.size} · <b>{money(p.price)}</b>
+            </p>
+          </div>
           <div className="qv-actions">
             <button
               className="btn"

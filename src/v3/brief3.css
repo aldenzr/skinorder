@@ -1322,74 +1322,230 @@
   margin-bottom: -50px;
 }
 
-/* ───────────── Quick view: the short version ─────────────
-   name, size and price; one line of description and the routine step; the two buttons.
-   Three groups with clear air between them, centred against the product image. */
-.v3 .qv-body {
-  justify-content: center;
-  padding: 56px 48px;
+/* ───────────── Quick view: an editorial product page in a dialog ─────────────
+   Two equal halves. Left: the product in its light stage. Right: one column with a top and a bottom:
+     top     the "Skin routine system" kicker, the step number, a short rule, the name, the description
+     bottom  one row (routine step left, size and price right), then the two buttons across the column
+   The type is the page's own: the kicker style for the label, the light heading face for the number
+   and the name, body text for the rest. Phones: a sheet from the bottom edge, buttons pinned. */
+:root.v3 .qv {
+  position: relative;
+  width: min(960px, 100%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: min(560px, calc(100svh - 40px));
 }
-.v3 .qv-name {
-  margin: 0 0 12px;
+:root.v3 .qv-media {
+  padding: 48px;
+  min-height: 0;
 }
-.v3 .qv-desc {
-  margin: 40px 0 0;
-  max-width: 26em;
-  font-size: 17px;
-  line-height: 1.45;
+:root.v3 .qv-media img {
+  max-height: 384px;
+}
+/* the jars keep 0.6 of a bottle's height, centred in the same stage */
+:root.v3 .qv-media img.is-squat {
+  max-height: 230px;
+  margin-block: 77px;
+}
+:root.v3 .qv-body {
+  position: static;
+  justify-content: flex-start;
+  padding: 52px clamp(40px, 5vw, 56px) clamp(40px, 5vw, 56px);
+}
+:root.v3 .qv-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-color: color-mix(in srgb, currentColor 14%, transparent);
+  background: #fff;
+}
+/* top group */
+:root.v3 .qv-kicker {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
   color: var(--ink-2);
 }
-.v3 .qv-routine {
-  margin: 12px 0 0;
-  font-size: 14px;
+:root.v3 .qv-num {
+  display: block;
+  margin-top: 20px;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(56px, 5.4vw, 72px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-3);
 }
-/* both buttons the same 44px height, padding and type, on one line */
-.v3 .qv-actions {
-  align-items: center;
-  margin-top: 44px;
+:root.v3 .qv-rule {
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin-top: 24px;
+  background: var(--ink-3);
 }
-.v3 .qv-actions .btn-ghost {
-  height: 44px;
-  padding: 0 20px;
-  font: 500 14px/1 var(--sans);
+:root.v3 .qv-name {
+  margin: 24px 0 0;
+  padding-right: 0;
+  max-width: 14em;
+  font-size: clamp(28px, 2.6vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+}
+:root.v3 .qv-desc {
+  margin: 10px 0 0;
+  max-width: 30em;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3d3d3d;
+}
+/* bottom group: pushed to the foot of the panel */
+:root.v3 .qv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 40px;
+}
+:root.v3 .qv-routine {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+}
+:root.v3 .qv-meta {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:root.v3 .qv-meta b {
+  font-weight: 500;
+  color: var(--ink);
+}
+/* the buttons span the column: one row, one height, the filled one takes the larger share */
+:root.v3 .qv-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+:root.v3 .qv .qv-actions > * {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+}
+:root.v3 .qv .qv-actions .btn {
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 7px 0 20px;
+}
+:root.v3 .qv-actions .btn-ghost {
+  justify-content: center;
+  padding: 0 16px;
+  height: 48px;
+  font: 500 14.5px/1 var(--sans);
   letter-spacing: -0.005em;
 }
-@media (max-width: 800px) {
-  /* the step label no longer sits above the product, so it centres in its stage (same total height) */
-  .v3 .qv-media {
-    padding-top: 36px;
-    padding-bottom: 36px;
+:root.v3 .qv .qv-actions .btn {
+  font-size: 14.5px;
+}
+:root.v3 .qv-actions .btn-ghost:hover {
+  border-color: var(--ink);
+  background: transparent;
+}
+:root.v3 .qv-actions .btn-ghost {
+  border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+:root.v3 .qv-btn-more {
+  display: inline;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+/* small laptops and tablets: still two halves, a little tighter */
+@media (max-width: 1000px) {
+  :root.v3 .qv {
+    min-height: min(520px, calc(100svh - 40px));
   }
-  .v3 .qv-body {
-    padding: 32px 22px 26px;
+  :root.v3 .qv-media img {
+    max-height: 340px;
   }
-  .v3 .qv-desc {
-    margin-top: 28px;
+  :root.v3 .qv-media img.is-squat {
+    max-height: 204px;
+    margin-block: 68px;
+  }
+  :root.v3 .qv-body {
+    padding: 44px 32px 32px;
+  }
+  :root.v3 .qv-btn-more {
+    display: none;
   }
 }
-@media (max-width: 1000px) {
-  .v3 .qv-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 32px;
+
+/* phones: a bottom sheet. A shorter stage, the same column under it with tighter steps,
+   and the buttons pinned to the bottom of the sheet while the rest scrolls. */
+@media (max-width: 800px) {
+  :root.v3 .qv-scrim {
+    align-items: end;
+    padding: 0;
   }
-  /* side by side on phones and small tablets: equal halves, short labels (the price is just above) */
-  .v3 .qv-actions > * {
+  :root.v3 .qv {
     width: 100%;
-    min-width: 0;
+    min-height: 0;
+    max-height: calc(100svh - 32px);
+    grid-template-columns: 1fr;
   }
-  .v3 .qv-actions .btn {
-    justify-content: space-between;
-    gap: 8px;
-    padding: 0 5px 0 14px;
+  :root.v3 .qv-media {
+    padding: 24px;
+    height: clamp(220px, 34svh, 300px);
   }
-  .v3 .qv-actions .btn-ghost {
-    justify-content: center;
-    padding: 0 12px;
+  :root.v3 .qv-media img {
+    max-height: calc(clamp(220px, 34svh, 300px) - 64px);
   }
-  .v3 .qv-btn-more {
-    display: none;
+  :root.v3 .qv-media img.is-squat {
+    max-height: calc((clamp(220px, 34svh, 300px) - 64px) * 0.62);
+    margin-block: 0;
+  }
+  :root.v3 .qv-close {
+    top: 14px;
+    right: 14px;
+  }
+  :root.v3 .qv-body {
+    padding: 24px 22px 0;
+  }
+  :root.v3 .qv-num {
+    margin-top: 12px;
+    font-size: 44px;
+  }
+  :root.v3 .qv-rule {
+    margin-top: 16px;
+  }
+  :root.v3 .qv-name {
+    margin-top: 16px;
+    font-size: 26px;
+  }
+  :root.v3 .qv-desc {
+    margin-top: 6px;
+  }
+  :root.v3 .qv-row {
+    margin-top: 0;
+    padding-top: 24px;
+  }
+  :root.v3 .qv-actions {
+    position: sticky;
+    bottom: 0;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    margin: 0 -22px;
+    padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
+    background: #fff;
   }
 }
