@@ -281,14 +281,14 @@
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: flex-start;
-    gap: 28px; /* heading → chips */
-    margin-bottom: 32px; /* chips → cards */
+    gap: 20px; /* heading → chips */
+    margin-bottom: 24px; /* chips → cards */
   }
   /* one row; it scrolls sideways edge to edge if the screen is too narrow */
   .sp-filter {
     align-self: stretch;
     justify-content: flex-start;
-    gap: 4px;
+    gap: 5px;
     margin: -6px calc(var(--m) * -1);
     padding: 6px var(--m); /* room for the chips' tap areas, which the scrolling row would clip */
     overflow-x: auto;
@@ -302,7 +302,7 @@
   .sp-filter .sp-chip {
     position: relative;
     height: 34px;
-    padding: 0 9px; /* all five fit inside the 24px margins from 375px up; narrower phones scroll the row */
+    padding: 0 11px; /* all five fit from 390px up; narrower phones scroll the row */
     min-width: 0;
   }
   /* a 46px-tall tap area around each 34px chip */
@@ -337,8 +337,8 @@
      top-aligned, so a name on two lines doesn't push its Add out of line with the others */
   .sp-meta {
     align-items: start;
-    gap: 12px;
-    padding-top: 18px;
+    gap: 10px;
+    padding-top: 14px;
   }
   /* one card per swipe, however hard the fling */
   .sp-item {
@@ -358,7 +358,7 @@
     gap: 4px;
   }
   .sp-filter .sp-chip {
-    padding: 0 8px;
+    padding: 0 10px;
   }
 }
 
@@ -374,7 +374,7 @@
 
 /* the line's one-line description: body size, secondary ink, under the heading */
 .sp-desc {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   max-width: 34em;
   color: var(--ink-2);
   font-size: var(--fs-body);
@@ -383,7 +383,7 @@
 }
 @media (max-width: 800px) {
   .sp-desc {
-    margin-top: 12px;
+    margin-top: 8px;
   }
 }
 
@@ -396,53 +396,4 @@
 }
 :root.v3 .sp-line .sp-tile {
   border-radius: 8px;
-}
-
-/* tablets: four across left the names wrapping beside a squeezed Add; fewer, larger
-   cards in view keep each pack and its line readable, and the next card peeks in */
-@media (min-width: 601px) and (max-width: 900px) {
-  .sp-grid {
-    --sp-in-view: 2.6;
-  }
-}
-@media (min-width: 901px) and (max-width: 1100px) {
-  .sp-grid {
-    --sp-in-view: 3.3;
-  }
-}
-
-/* the row follows a mouse drag: no snapping or text selection until it lets go */
-.sp-grid.is-dragging,
-.sp-grid.is-gliding {
-  scroll-snap-type: none;
-}
-.sp-grid.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-.sp-grid.is-dragging .sp-tile {
-  cursor: grabbing;
-}
-.sp-grid img {
-  -webkit-user-drag: none;
-}
-
-/* the one-line title over the row: Skinorder's heading face at a medium size, in proportion
-   to the cards rather than a section headline; never wraps */
-:root.v3 .sp .o-h2.sp-title-one {
-  font-size: clamp(28px, 2.5vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  text-wrap: nowrap;
-  margin-bottom: 0;
-}
-/* the title and the carousel's one arrow share a line: title left, arrow at the row's right
-   edge (in line with the last card), the same gap to the cards below as before */
-.sp-head-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(24px, 2.2vw, 32px);
 }

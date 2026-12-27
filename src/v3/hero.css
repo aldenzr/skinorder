@@ -10,7 +10,7 @@
   position: relative;
   height: max(720px, 100svh);
   overflow: hidden;
-  /* no isolation: the name's bar window (.hz-wl-bar) has to stack above the bar */
+  isolation: isolate;
   color: var(--hz-ink);
   /* a plain studio sweep: soft key light from the upper left, the paper falling a touch
      warmer and deeper toward the floor. No glow behind her */
@@ -31,37 +31,6 @@
 }
 
 /* ── the name ── */
-/* two fixed windows on the screen, meeting at the bar's lower edge (the bar once scrolled):
-   below it the name sits behind her as always; inside it, above the bar, so the name stays
-   clear on its way into the bar's wordmark (heroMerge.ts). At the top of the page the name
-   lies wholly in the lower window, exactly where it always stood */
-.hz-wl {
-  position: fixed;
-  left: 0;
-  right: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.hz-wl-below {
-  top: var(--nav-bar-s);
-  bottom: 0;
-  z-index: 0;
-}
-.hz-wl-below > .hz-word {
-  margin-top: calc(-1 * var(--nav-bar-s));
-}
-.hz-wl-bar {
-  top: 0;
-  height: var(--nav-bar-s);
-  z-index: 41;
-}
-/* reduced motion: no merge; the name scrolls with the page as before */
-.hz-wl.is-still {
-  position: absolute;
-}
-.hz-wl-bar.is-still {
-  display: none;
-}
 .hz-word {
   position: absolute;
   left: 0;
@@ -98,9 +67,6 @@
   display: block;
   overflow: hidden;
   padding: 0.06em 0 0.06em;
-  /* each letter keeps its own layer while it shrinks into the bar, so the scroll only moves and
-     scales it on the GPU instead of redrawing its masked strokes every frame */
-  will-change: transform;
 }
 .hz-ch > span {
   display: block;
@@ -358,16 +324,11 @@
    of the stage is placed as a share of it, so the picture keeps its
    composition and only its scale changes from phone to phone. At the
    reference size (--hz-S = 136vw) the numbers below give the original layout. */
-@media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
+@media (max-width: 800px) {
   .hz {
-    --hz-lead: 256px; /* heading + three-line description + button */
+    --hz-lead: 240px; /* heading + three-line description + button */
     --hz-S: clamp(84vw, calc(100svh - var(--nav-h) - 28px - var(--hz-lead) - 28px), 136vw);
-    /* exactly one screen, never short of it: the words sit at the foot and any height
-       the stage formula leaves over opens between her and the heading */
     height: auto;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
     padding-bottom: 28px;
     /* the same background as on desktop: no separate shade for phones */
   }
@@ -402,7 +363,6 @@
   .hz-stage {
     position: relative;
     inset: auto;
-    flex: none;
     height: calc(var(--nav-h) + var(--hz-S));
     overflow: visible;
   }
@@ -440,15 +400,14 @@
     left: auto;
     bottom: auto;
     width: auto;
-    margin-top: auto;
-    padding: 28px var(--m) 0;
+    margin-top: 28px;
+    padding: 0 var(--m);
     /* on phones this block is part of the first screen; it must not fade out as you scroll */
     opacity: 1 !important;
     transform: none !important;
   }
   .hz-sub {
     min-height: 0;
-    margin-top: 20px;
   }
   .hz-sub p {
     max-width: none;
@@ -456,30 +415,6 @@
     text-wrap: pretty;
   }
   .hz-cta {
-    margin-top: 32px;
-  }
-}
-
-/* portrait tablets take the phone composition (above); the words keep a readable measure */
-@media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) {
-  .hz-lead {
-    max-width: 640px;
-  }
-  .hz-h1 {
-    font-size: clamp(40px, 5.2vw, 52px);
-  }
-  .hz-sub p {
-    max-width: 30em;
-    font-size: 17px;
-  }
-}
-
-/* short phones (iPhone SE and similar): the words tighten a step so the button stays on the first screen */
-@media (max-width: 800px) and (max-height: 700px) {
-  .hz-sub {
-    margin-top: 14px;
-  }
-  .hz-cta {
-    margin-top: 22px;
+    margin-top: 24px;
   }
 }
