@@ -1,0 +1,400 @@
+/* ───────────── Footer (Footer3.tsx) ─────────────
+   The page's last section, in the site's own system: white like the page, the content width
+   every section uses (1360px between the page margins) with one hairline across its top in the
+   site's line colour, and the shared type roles: the section heading (--fs-h2, Figtree Light),
+   15px body for links and the help line, 13px for the small print. The button espresso
+   (--btn) is the one accent: Join the list, the field's line on focus, hovers, the wordmark.
+
+   One 12-column grid, gutters as wide as the page margin's rhythm:
+     top band     sign-up 1-6 | links 7-8 | help line 9-12, all starting on one line
+     bottom band  credits, back to top, legal line 1-8 | wordmark 11-12, on one baseline
+   The wordmark is the navbar's own mark, as wide as two columns: at that size its stroke is
+   close to the heading's, so it reads as the same family closing the page.
+   Phones: two columns. The sign-up across both; the three links in one row, the help line
+   under them; the small print; the wordmark in the right column, closing the page. */
+:root.v3 .sf {
+  --sf-fg: var(--ink, #100f0d);
+  --sf-acc: var(--btn, #2a211c);
+  --sf-2: #6b625b; /* secondary text, 6:1 on white */
+  --sf-line: rgba(42, 33, 28, 0.2); /* the field's underline */
+  --sf-g: clamp(20px, 2.2vw, 32px); /* one gutter for every column */
+  padding: 0 var(--m);
+  background: #fff;
+  color: var(--sf-fg);
+}
+/* the content width, with the hairline across exactly that width. Reviews ends in its own white
+   space, so the line sits right after it, with as much room below it as above */
+.sf-in {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: clamp(72px, 6.6vw, 96px) 0 clamp(32px, 2.8vw, 40px);
+  border-top: 1px solid var(--line, #e3e3e3);
+}
+:root.v3 .sf a,
+:root.v3 .sf button {
+  color: inherit;
+}
+:root.v3 .sf :focus-visible {
+  outline: 1px solid var(--sf-acc);
+  outline-offset: 4px;
+}
+
+/* ── the grid, shared by both bands ── */
+.sf-top,
+.sf-end {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--sf-g);
+}
+.sf-sign {
+  grid-column: 1 / 7;
+  max-width: 600px;
+}
+/* the right half: the same tracks, so links and help line sit on the page's columns */
+.sf-cols {
+  grid-column: 7 / 13;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--sf-g);
+  /* the first link's and the help line's x-height on the heading's cap line */
+  padding-top: clamp(6px, 0.7vw, 10px);
+}
+.sf-cols > nav {
+  grid-column: 1 / 3;
+}
+.sf-help {
+  grid-column: 3 / 7;
+}
+
+/* ── sign-up ── */
+.sf-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--fs-h2, clamp(36px, 3.6vw, 54px));
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--sf-fg);
+}
+.sf-form {
+  margin-top: clamp(32px, 3.4vw, 48px);
+}
+.sf-field {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--sf-line);
+  transition: border-color var(--t-ui, 0.3s);
+}
+.sf-field:focus-within {
+  border-bottom-color: var(--sf-acc);
+}
+.sf-form:has(input[aria-invalid='true']) .sf-field {
+  border-bottom-color: #b3261e;
+}
+:root.v3 .sf-field input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sf-fg);
+  font: 300 clamp(19px, 1.5vw, 22px) / 1 var(--sans);
+  letter-spacing: -0.015em;
+}
+:root.v3 .sf-field input::placeholder {
+  color: var(--sf-2);
+}
+:root.v3 .sf-field input:focus {
+  outline: none;
+}
+:root.v3 .sf-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--sf-fg);
+  transition: background-color 9999s;
+}
+/* the one espresso word in the sign-up */
+.sf-join {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--h-btn, 44px);
+  font: 500 var(--fs-btn, 14px) / 1 var(--sans);
+  letter-spacing: -0.005em;
+}
+:root.v3 .sf .sf-join {
+  color: var(--sf-acc);
+}
+.sf-note {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-size: var(--fs-small, 13px);
+  line-height: 1.5;
+  color: var(--sf-2);
+}
+.sf-note:empty {
+  min-height: 0;
+  margin: 0;
+}
+.sf-note.is-err {
+  color: #b3261e;
+}
+.sf-done {
+  margin: clamp(32px, 3.4vw, 48px) 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.sf-done:focus {
+  outline: none; /* focus is moved here for screen readers and the keyboard; the line itself is the cue */
+}
+
+/* ── links and the help line: body size, the header's hover ── */
+:where(.sf) :is(a, button) {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color var(--t-ui, 0.3s);
+}
+.sf-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.sf-col a {
+  display: inline-block;
+  font: 400 var(--fs-body, 15px) / 1.5 var(--sans);
+}
+/* a hairline drawn from the left on hover, like the header's links */
+.sf-col a::after,
+.sf-small :is(a, button)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease, ease);
+}
+:root.v3 .sf :is(.sf-col a, .sf-small a, .sf-small button):hover,
+:root.v3 .sf .sf-small button[aria-expanded='true'] {
+  color: var(--sf-acc);
+}
+.sf :is(.sf-col a, .sf-small a, .sf-small button):hover::after,
+.sf-small button[aria-expanded='true']::after {
+  transform: scaleX(1);
+}
+.sf-ask {
+  margin: 0;
+  max-width: 300px;
+  font-size: var(--fs-body, 15px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+/* the answer opens the Skin Consult: underlined like a link, espresso on hover */
+.sf-ask .sf-ask-go {
+  display: inline-block; /* breaks after the question, never inside the answer */
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--sf-line);
+}
+:root.v3 .sf .sf-ask-go:hover {
+  color: var(--sf-acc);
+  text-decoration-color: currentColor;
+}
+.sf-cta {
+  display: inline-block;
+  margin: 12px 0 0;
+  font: 500 var(--fs-small, 13px) / 1.5 var(--sans);
+}
+:root.v3 .sf .sf-cta {
+  color: var(--sf-acc);
+}
+/* the arrow on Join the list and Ask a question leans forward on hover, like the hero's */
+.sf-join span,
+.sf-cta span {
+  display: inline-block;
+  transition: transform 0.45s var(--ease, ease);
+}
+.sf-join:hover span,
+.sf-cta:hover span {
+  transform: translateX(4px);
+}
+
+/* ── credits: open into the space between the bands, three columns (5 / 4 / 4) ── */
+.sf-credits {
+  overflow: hidden;
+}
+.sf-credits ul {
+  list-style: none;
+  margin: 0;
+  padding: clamp(48px, 5vw, 72px) 0 0;
+  columns: 3 240px;
+  column-gap: var(--sf-g);
+  font-size: var(--fs-small, 13px);
+  line-height: 1.9;
+}
+.sf-credits li span {
+  color: var(--sf-2);
+}
+
+/* ── bottom band: the small print and the wordmark on one baseline ── */
+.sf-end {
+  margin-top: clamp(72px, 7vw, 112px);
+  align-items: end;
+}
+.sf-legal {
+  grid-column: 1 / 9;
+}
+.sf-small {
+  display: flex;
+  gap: 28px;
+  margin: 0 0 10px;
+  font-size: var(--fs-small, 13px);
+  line-height: 1.5;
+}
+:root.v3 .sf .sf-small :is(a, button) {
+  color: var(--sf-fg);
+}
+.sf-copy {
+  margin: 0 0 -4px; /* its baseline on the wordmark's baseline */
+  font-size: var(--fs-small, 13px);
+  line-height: 1.5;
+  color: var(--sf-2);
+  text-wrap: pretty;
+}
+/* the wordmark: a little over two columns wide (118% of them), ending on the content edge. Its
+   box runs down to the round letters' overshoot; the negative bottom margin (12 of the drawing's
+   811.6 units, as a share of the columns' width) puts the baseline itself on the band's bottom line */
+.sf-mark {
+  grid-column: 11 / 13;
+  width: 118%;
+  margin-left: -18%;
+  overflow: hidden;
+  margin-bottom: -1.75%;
+}
+.sf-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--sf-acc);
+}
+
+/* ── tablets: the sign-up over the columns, on the same 12-column grid ── */
+@media (max-width: 1000px) {
+  .sf-top {
+    row-gap: 56px;
+  }
+  .sf-sign {
+    grid-column: 1 / -1;
+  }
+  .sf-cols {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-top: 0;
+  }
+  .sf-cols > nav {
+    grid-column: 1 / 5;
+  }
+  .sf-help {
+    grid-column: 5 / 11;
+  }
+  .sf-legal {
+    grid-column: 1 / 10;
+  }
+  .sf-mark {
+    grid-column: 10 / 13;
+  }
+}
+
+/* ── phones: two columns, designed for the width ── */
+@media (max-width: 800px) {
+  .sf-in {
+    padding: 64px 0 28px;
+  }
+  .sf-top,
+  .sf-end {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+  .sf-top {
+    row-gap: 40px;
+  }
+  .sf-form {
+    margin-top: 24px;
+  }
+  :root.v3 .sf-field input {
+    height: 52px;
+    font-size: 19px;
+  }
+  .sf-join {
+    font-size: var(--fs-small, 13px);
+  }
+  /* the three links in one row, then the help line across the width in two lines */
+  .sf-cols {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+  .sf-cols > nav,
+  .sf-help {
+    grid-column: 1;
+  }
+  .sf-col ul {
+    display: flex;
+    gap: 32px;
+    margin-top: -12px; /* the links' text, not their tap rows, on the band's line */
+  }
+  /* every link a full 44px tap row */
+  .sf-col a,
+  .sf-small :is(a, button),
+  .sf-ask .sf-ask-go {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .sf-ask {
+    max-width: none;
+  }
+  .sf-col a::after,
+  .sf-small :is(a, button)::after {
+    bottom: 11px;
+  }
+  .sf-ask .sf-ask-go {
+    margin-top: -10px; /* the tap row's extra height, not more space under the question */
+  }
+  .sf-credits ul {
+    columns: 1;
+    padding-top: 32px;
+  }
+  /* the small print across both columns; the wordmark in the right column, closing the page */
+  .sf-end {
+    row-gap: 28px;
+    margin-top: 48px;
+  }
+  .sf-legal {
+    grid-column: 1 / -1;
+  }
+  .sf-small {
+    margin-bottom: 2px;
+  }
+  .sf-copy {
+    margin-bottom: 0;
+  }
+  .sf-mark {
+    grid-column: 2;
+    margin-bottom: 0;
+  }
+}
