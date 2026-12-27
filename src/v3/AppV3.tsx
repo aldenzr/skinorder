@@ -11,8 +11,7 @@ import { HeroCard } from './HeroCard'
 
 // the earlier orbit hero stays reachable at ?orbit
 const ORBIT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('orbit')
-import { Reviews3 } from './Sections3'
-import { Footer3 } from './Footer3'
+import { Footer3, Reviews3 } from './Sections3'
 import { Shelf3 } from './Shop3'
 import { HowItWorks } from './HowItWorks'
 import { Editorial } from './Editorial'
