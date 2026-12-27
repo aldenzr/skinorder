@@ -182,7 +182,7 @@
   .op {
     /* the oval is tilted: it shows about 1.06x its width in height, a quarter of its
        width above and below its own box */
-    --ov: clamp(56vw, calc((100svh - 476px) / 1.06), 104vw);
+    --ov: clamp(56vw, calc((100svh - 500px) / 1.06), 104vw);
   }
   .op-stage {
     height: auto;
@@ -213,14 +213,19 @@
     bottom: auto;
     height: calc(var(--ov) * 0.24);
   }
+  /* the four promises as a quiet two-by-two list under hairlines, clear of the oval:
+     no grey boxes competing with the portrait */
   .op-cards {
     position: relative;
     z-index: 2;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 18px 20px;
     width: 100%;
-    margin-top: 0; /* the first row covers the oval's foot (the oval's own margin leaves 40px under it) */
+    max-width: 560px;
+    margin-top: 40px; /* the oval's own margin leaves 40px under it: this keeps the list clear of its foot */
+    /* the section clips its overflow: room below, so each row rising into place is seen (and revealed) */
+    padding-bottom: 40px;
   }
   .op-card {
     position: relative;
@@ -229,15 +234,21 @@
     transform: none !important; /* no parallax once the cards are stacked */
   }
   .op-card-in {
-    display: grid;
-    place-items: center;
+    display: block;
     height: 100%;
-    min-height: 68px;
-    padding: 14px 14px;
+    padding: 12px 0 0;
+    background: none;
+    border-top: 1px solid rgba(26, 24, 22, 0.16);
+    text-align: left;
+  }
+  .op-card-in:hover {
+    transform: none;
+    background: none;
   }
   .op-card h3 {
     font-size: 15px;
-    line-height: 1.25;
+    line-height: 1.3;
+    text-wrap: balance;
   }
 }
 @media (max-width: 380px) {
