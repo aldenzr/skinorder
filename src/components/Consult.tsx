@@ -11,6 +11,8 @@ import './Consult.css'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 type Stage = number | 'building' | 'results'
+/** The current (v3) site dresses the consult in its quieter result-screen language (result3.css, consult3.css). */
+const isV3 = () => document.documentElement.classList.contains('v3')
 
 /** The Skin Consult: a guided, four-question routine finder that ends in a shoppable routine. */
 export function Consult() {
@@ -224,14 +226,17 @@ function Visual({ index, drip }: { index: number; drip?: Product }) {
         </motion.div>
       </AnimatePresence>
       <AnimatePresence>{drip && <SkinDrops key={drip.id} p={drip} />}</AnimatePresence>
-      <div className="cs-visual-cap">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.p key={q.id} className="serif cs-visual-n" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: 0.7, ease: EASE }}>
-            0{index + 1}
-          </motion.p>
-        </AnimatePresence>
-        <p className="mono">{q.eyebrow}</p>
-      </div>
+      {/* v3 (consult3.css): the photo carries no numeral; the question says which step it is */}
+      {!isV3() && (
+        <div className="cs-visual-cap">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.p key={q.id} className="serif cs-visual-n" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: 0.7, ease: EASE }}>
+              0{index + 1}
+            </motion.p>
+          </AnimatePresence>
+          <p className="mono">{q.eyebrow}</p>
+        </div>
+      )}
     </div>
   )
 }
@@ -273,7 +278,7 @@ function QuestionView({ index, dir, answers, onPick }: { index: number; dir: num
       transition={{ duration: 0.5, ease: EASE }}
     >
       <p className="mono cs-eyebrow">
-        <span className="cs-step-dot" /> Question {index + 1} of {QUESTIONS.length} · {q.eyebrow}
+        {!isV3() && <span className="cs-step-dot" />} Question {index + 1} of {QUESTIONS.length} · {q.eyebrow}
       </p>
       <h2 className="serif cs-title" id={`cs-title-${q.id}`}>
         {q.title.split(' ').map((w, i) => (

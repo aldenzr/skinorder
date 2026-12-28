@@ -1,0 +1,365 @@
+/* Skin Consult questions (v3): the same quiet editorial language as the result screen (result3.css).
+   White ground, hairline rules instead of boxes, colour only in the photograph.
+   Desktop: the result screen's 4-column grid; photo in columns 1–2, the question in 3–4.
+   Phones: a short photo band, then the question and one ruled list; Back and Continue in a slim sticky line.
+   Type: heading (--fs-h2, Light), 15 answers, 14 buttons, 13 answer notes, 12 labels.
+   Buttons: the result screen's dark 44px (primary) and outline 44px (secondary).
+   Spacing steps: 8 / 16 / 24 / 32 / 48 / 64. The top bar is shared with the result screen and unchanged,
+   except the progress bars, which now read as on the result screen: one ink line on a hairline track. */
+
+/* ───────── progress: ink on a hairline track, as on the result screen ───────── */
+:root.v3 .cs .cs-bar {
+  background: var(--line);
+}
+:root.v3 .cs .cs-bar i {
+  background: var(--ink);
+}
+
+/* ───────── question layout ───────── */
+:root.v3 .cs-q {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 8px var(--gutter) var(--gutter);
+}
+/* the photo: square, no tint, no numeral, no fade */
+:root.v3 .cs-q .cs-visual {
+  background: #f5f2ee;
+}
+:root.v3 .cs-q .cs-visual::after {
+  display: none;
+}
+
+:root.v3 .cs-q .cs-q-main {
+  max-width: none;
+  padding-block: 0;
+}
+/* every question starts at the same place, and Back / Continue end at the same place:
+   the title, the list and the buttons don't jump as the questions change */
+:root.v3 .cs-q .cs-question {
+  justify-content: flex-start;
+}
+:root.v3 .cs-q .cs-eyebrow {
+  gap: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+:root.v3 .cs-q .cs-title {
+  max-width: 15ch;
+  margin: 16px 0 40px;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* ───────── answers: one ruled list, the same row for every question ───────── */
+:root.v3 .cs-q .cs-options,
+:root.v3 .cs-q .cs-options.n3 {
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+:root.v3 .cs-q .cs-opt {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 0 16px;
+  width: 100%;
+  min-height: 0;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+:root.v3 .cs-q .cs-opt:hover {
+  border-color: var(--line);
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+:root.v3 .cs-q .cs-opt:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+:root.v3 .cs-q .cs-opt[aria-checked='true'] {
+  border-color: var(--line);
+  background: none;
+}
+:root.v3 .cs-q .cs-opt-k {
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  justify-items: start;
+  font: 400 12px / 20px var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+:root.v3 .cs-q .cs-opt[aria-checked='true'] .cs-opt-k {
+  background: none;
+  color: var(--ink);
+}
+:root.v3 .cs-q .cs-opt-text {
+  gap: 2px;
+}
+:root.v3 .cs-q .cs-opt-label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+:root.v3 .cs-q .cs-opt-sub {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+/* "Fits your answer" / "Your pick": a quiet note, not a badge */
+:root.v3 .cs-q .cs-opt-tag {
+  position: static;
+  grid-column: 3;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: 400 12px / 20px var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+/* the selection mark: a thin ring that fills with ink */
+:root.v3 .cs-q .cs-check {
+  grid-column: 4;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line-2);
+  transition:
+    background-color var(--t-fast, 0.2s) ease,
+    border-color var(--t-fast, 0.2s) ease;
+}
+:root.v3 .cs-q .cs-opt:hover .cs-check {
+  border-color: var(--ink);
+}
+:root.v3 .cs-q .cs-opt[aria-checked='true'] .cs-check {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+:root.v3 .cs-q .cs-check svg {
+  width: 12px;
+  height: 12px;
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+
+/* ───────── navigation: Back (outline) and Continue (dark), as the result screen's buttons ───────── */
+:root.v3 .cs-q .cs-foot {
+  gap: 24px;
+  min-height: var(--h-btn);
+  margin-top: auto;
+  padding-top: 32px;
+}
+:root.v3 .cs-q .cs-back {
+  justify-content: center;
+  gap: 8px;
+  min-width: 120px;
+  height: var(--h-btn);
+  padding: 0 20px 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: #fff;
+  font: 500 var(--fs-btn) / 1 var(--sans);
+  color: var(--ink);
+}
+:root.v3 .cs-q .cs-back:hover {
+  border-color: var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+:root.v3 .cs-q .cs-back svg {
+  width: 14px;
+  height: 14px;
+}
+:root.v3 .cs-q .cs-hint {
+  font: 400 12px / 20px var(--sans);
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+:root.v3 .cs-q .cs-next {
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 200px;
+  height: var(--h-btn);
+  padding: 0 20px;
+  border: 1px solid var(--btn);
+  border-radius: 0;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font: 500 var(--fs-btn) / 1 var(--sans);
+}
+:root.v3 .cs-q .cs-next:hover {
+  transform: none;
+  background: var(--btn-hover, var(--btn));
+}
+:root.v3 .cs-q .cs-next .btn-dot {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+:root.v3 .cs-q .cs-next .btn-dot svg {
+  width: 14px;
+  height: 14px;
+}
+/* earlier answers: plain text links to go back and change one */
+:root.v3 .cs-q .cs-rail {
+  gap: 4px 20px;
+}
+:root.v3 .cs-q .cs-rail button {
+  height: 24px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+}
+:root.v3 .cs-q .cs-rail button:hover {
+  box-shadow: none;
+  text-decoration-color: var(--ink);
+}
+:root.v3 .cs-q .cs-rail .mono {
+  margin-right: 4px;
+  font: 400 12px / 1 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+
+/* ───────── "Putting it in order": the routine as a ruled list ───────── */
+:root.v3 .cs-build {
+  gap: 32px;
+}
+:root.v3 .cs-build > .mono {
+  font: 500 12px / 20px var(--sans);
+  letter-spacing: var(--ls-label, 0.12em);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+:root.v3 .cs-build h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+/* as the result heading's second line: upright, in the grey */
+:root.v3 .cs-build h2 em {
+  font-style: normal;
+  color: var(--ink-2);
+}
+:root.v3 .cs-build .cs-stack {
+  gap: 0;
+  width: min(440px, 100%);
+  border-top: 1px solid var(--ink);
+}
+:root.v3 .cs-build .cs-stack-row {
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+:root.v3 .cs-build .cs-stack-n {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  justify-items: start;
+  font: 400 12px / 20px var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+:root.v3 .cs-build .cs-stack-name {
+  font-size: 15px;
+  font-weight: 500;
+}
+:root.v3 .cs-build .cs-stack-prod {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ───────── desktop and tablet: photo in columns 1–2, question in 3–4 ───────── */
+@media (min-width: 901px) {
+  :root.v3 .cs-q {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+  :root.v3 .cs-q .cs-visual {
+    grid-column: 1 / 3;
+  }
+  :root.v3 .cs-q .cs-q-main {
+    grid-column: 3 / 5;
+  }
+}
+
+/* ───────── tablets and phones: a photo band above the question ───────── */
+@media (max-width: 900px) {
+  :root.v3 .cs-q {
+    grid-template-rows: auto 1fr;
+  }
+  :root.v3 .cs-q .cs-visual {
+    height: clamp(104px, 15svh, 200px);
+    min-height: 0;
+  }
+  :root.v3 .cs-q .cs-q-main {
+    padding-block: 24px 0;
+  }
+  :root.v3 .cs-q .cs-title {
+    max-width: none;
+    margin: 8px 0 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root.v3 .cs-q {
+    padding: 0 24px;
+  }
+  :root.v3 .cs-q .cs-opt {
+    padding: 12px 0;
+  }
+  /* the "Fits your answer" note goes under the answer, so the answer's note keeps one line */
+  :root.v3 .cs-q .cs-opt-tag {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 2px;
+  }
+  :root.v3 .cs-q .cs-check {
+    grid-row: 1 / span 2;
+  }
+  :root.v3 .cs-q .cs-opt-k {
+    grid-row: 1 / span 2;
+  }
+  /* one slim sticky line, as the result screen's: Back left, Continue right */
+  :root.v3 .cs-q .cs-foot {
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 -24px;
+    padding: 12px 24px max(12px, env(safe-area-inset-bottom));
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root.v3 .cs-q .cs-foot:has(.cs-back, .cs-next) {
+    box-shadow: 0 -1px 0 var(--line);
+  }
+  :root.v3 .cs-q .cs-back {
+    min-width: 0;
+  }
+  :root.v3 .cs-q .cs-next {
+    min-width: 0;
+    flex: 0 1 200px;
+  }
+}

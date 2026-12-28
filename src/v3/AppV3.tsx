@@ -32,6 +32,8 @@ import './motion.css'
 import './mobile.css'
 // Skin Consult result: after the system sheet so its one button system applies there too
 import './result3.css'
+// Skin Consult questions: the same language as the result screen
+import './consult3.css'
 // square corners everywhere: last, over every section's own radius
 import './square.css'
 
