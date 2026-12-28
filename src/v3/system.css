@@ -19,12 +19,12 @@
      word, consult title) stay with their sections. */
   --fs-h2: clamp(36px, 3.6vw, 54px); /* every section heading */
   --fs-h3: 17px; /* card and item titles */
-  --fs-lead: clamp(17px, 1.32vw, 19px); /* the paragraph under a section heading */
+  --fs-lead: 16px; /* the paragraph under a section heading: the site's description size (as Your routine's text) */
   --fs-body: 15px;
   --fs-small: 13px; /* meta, captions, footnotes */
   --fs-label: 12px; /* kickers and tabs, uppercase */
   --fs-btn: 14px;
-  --lh-lead: 1.6;
+  --lh-lead: 1.7;
   --ls-label: 0.12em;
 
   /* radius: pill for controls, card for cards, panel for large stages */
@@ -48,12 +48,20 @@
 
 /* ── type roles ───────────────────────────────────────────── */
 
-/* lead paragraphs under a section heading */
+/* lead paragraphs under a section heading: the same size, weight, line height and grey
+   as the site's other descriptions (Your routine), one step smaller on phones */
 :root.v3 .ed-sub {
   font-size: var(--fs-lead);
+  font-weight: 400;
   line-height: var(--lh-lead);
-  letter-spacing: 0;
+  letter-spacing: inherit;
   color: var(--ink-2);
+}
+@media (max-width: 760px) {
+  :root.v3 {
+    --fs-lead: 15px;
+    --lh-lead: 1.6;
+  }
 }
 
 /* kickers and tabs: one small uppercase label */

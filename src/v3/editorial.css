@@ -21,15 +21,20 @@
   grid-column: 2;
   padding-left: calc(var(--gut) / 2);
 }
+/* the site's section-heading type (system.css --fs-h2, Figtree Light), not a display size */
 .ed-h {
-  margin: 0 0 0 -0.05em; /* optical: the C's bowl sits on the column edge */
-  font-size: clamp(52px, 6.95vw, 100px);
+  margin: 0 0 0 -0.04em; /* optical: the C's bowl sits on the column edge */
+  font-size: var(--fs-h2, clamp(36px, 3.6vw, 54px));
   font-weight: 300;
-  line-height: 0.98;
-  letter-spacing: -0.048em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 .ed-h span {
   display: block;
+}
+/* the shorter phone wording is hidden from 761px up */
+.ed-sub-short {
+  display: none;
 }
 .ed-sub {
   margin: clamp(32px, 2.8vw, 40px) 0 0;
@@ -76,23 +81,26 @@
   }
   .ed-top {
     grid-template-columns: 1fr;
-    padding: 64px 24px 48px;
+    /* the page's section rhythm above the heading; the heading-to-content gap below the text */
+    padding: var(--sec-y) 24px var(--head-gap);
   }
   .ed-copy {
     grid-column: 1;
     padding-left: 0;
   }
-  .ed-h {
-    font-size: clamp(50px, 14.4vw, 62px);
-  }
   .ed-br {
     display: none;
   }
+  .ed-sub-full {
+    display: none;
+  }
+  .ed-sub-short {
+    display: inline;
+  }
   .ed-sub {
-    margin-top: 28px;
+    margin-top: 20px; /* heading → its text, as Shop's heading → its row on phones */
     max-width: 22em;
-    font-size: 17px;
-    text-wrap: pretty;
+    text-wrap: balance; /* the short wording: two even lines */
   }
   .ed-plates {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -105,5 +113,56 @@
     aspect-ratio: auto;
     height: clamp(280px, calc(100svh - 366px), 125vw);
     object-position: 70% 0%;
+  }
+}
+
+/* desktop: the whole section is one screen. The statement keeps its place; the plates
+   take the height that is left: never taller than their 3:4, and never cropped past
+   10:11 (shorter screens let the section run a little past one screen rather than cut
+   into the products). Each plate is framed so its products stay whole. */
+@media (min-width: 761px) {
+  :root.v3 section.ed {
+    --ed-pt: calc(64px + clamp(32px, 5.5svh, 64px)); /* the 64px nav, then air */
+    --ed-gap: var(--head-gap); /* the site's heading → content gap */
+    --ed-pb: clamp(36px, 5.5svh, 72px);
+    --ed-sub-m: clamp(20px, 2vw, 28px);
+    --ed-lines: 2; /* the paragraph's lines (set as two from 1280px) */
+    /* everything in the section but the plates */
+    --ed-rest: calc(
+      var(--ed-pt) + 2.2 * var(--fs-h2) + var(--ed-sub-m) + var(--ed-lines) *
+        var(--lh-lead) * var(--fs-lead) + var(--ed-gap) + var(--ed-pb)
+    );
+    padding-bottom: var(--ed-pb);
+  }
+  .ed-top {
+    padding: var(--ed-pt) 0 var(--ed-gap);
+  }
+  .ed-sub {
+    margin-top: var(--ed-sub-m);
+  }
+  .ed-plate {
+    container-type: inline-size;
+  }
+  .ed-plate img {
+    aspect-ratio: auto;
+    height: clamp(
+      calc(100cqw * 1.1),
+      calc(100svh - var(--ed-rest)),
+      calc(100cqw * 4 / 3)
+    );
+  }
+  .ed-plate:nth-child(1) img {
+    object-position: 50% 30%;
+  }
+  .ed-plate:nth-child(2) img {
+    object-position: 50% 55%;
+  }
+  .ed-plate:nth-child(3) img {
+    object-position: 50% 60%;
+  }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+  :root.v3 section.ed {
+    --ed-lines: 3;
   }
 }

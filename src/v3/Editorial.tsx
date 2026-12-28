@@ -23,9 +23,13 @@ export function Editorial() {
               <span>kept in order.</span>
             </h2>
             <p className="ed-sub">
-              Thoughtfully designed skincare essentials for balanced, healthy-
-              <br className="ed-br" />
-              looking skin. Everything you need for a simpler daily routine.
+              <span className="ed-sub-full">
+                Thoughtfully designed skincare essentials for balanced, healthy-
+                <br className="ed-br" />
+                looking skin. Everything you need for a simpler daily routine.
+              </span>
+              {/* phones: the same words, shortened to two lines */}
+              <span className="ed-sub-short">Thoughtfully designed essentials for balanced, healthy-looking skin.</span>
             </p>
           </div>
         </div>
