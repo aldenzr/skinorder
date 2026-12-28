@@ -8,18 +8,14 @@
   color: var(--ink);
 }
 
-/* the title runs up the left edge, its first letter on the shared baseline */
-.rss-title {
-  margin: 0;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  align-self: end;
-  font: 300 var(--rss-t) / 1 var(--sans);
-  letter-spacing: -0.035em;
-  white-space: nowrap;
+/* the rotated title is gone; its column stays as space, so the strip keeps its place
+   (the column was one line of the title: --rss-t wide) */
+.rss {
+  grid-template-columns: var(--rss-t) minmax(0, 1fr);
 }
 
 .rss-body {
+  grid-column: 2;
   min-width: 0;
 }
 .rss-stage {
@@ -212,12 +208,6 @@
   outline-offset: 3px;
 }
 
-.rss-title {
-  margin-bottom: 31px; /* the photo note's line under the strip: the title still starts on the frames' baseline */
-}
-.rss.nav-below .rss-title {
-  margin-bottom: 103px; /* 28px gap + 44px buttons: the title still starts on the frames' baseline */
-}
 .rss-nav.is-below {
   position: static;
   justify-content: flex-end;
@@ -226,8 +216,7 @@
 
 /* ── tablet: the stacked phone layout, kept to a comfortable width ── */
 @media (min-width: 761px) and (max-width: 900px) {
-  .rss-body,
-  .rss-title {
+  .rss-body {
     max-width: 560px;
   }
 }
@@ -238,13 +227,9 @@
     display: block;
     padding: var(--sec-y) var(--m) clamp(72px, 18vw, 96px);
   }
-  .rss-title {
-    writing-mode: horizontal-tb;
-    transform: none;
-    margin-bottom: 24px;
-    font-size: clamp(28px, 7.8vw, 32px);
-    line-height: 1.05;
-    white-space: normal;
+  /* the title's line and its gap above the portraits stay as space, so nothing below moves */
+  .rss-body {
+    padding-top: calc(clamp(28px, 7.8vw, 32px) * 1.05 + 24px);
   }
   .rss-text.is-phone {
     position: static;

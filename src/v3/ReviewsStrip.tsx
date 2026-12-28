@@ -204,8 +204,9 @@ export function ReviewsStrip() {
 
   return (
     <section id="reviews" className={'rss' + (geo?.navBelow && !geo.phone ? ' nav-below' : '')} aria-labelledby="rss-title" aria-roledescription="carousel" onKeyDown={onKey}>
-      <h2 id="rss-title" className="rss-title">
-        <span>In real life</span>
+      {/* no visible title: the section is named for screen readers only */}
+      <h2 id="rss-title" className="sr-only">
+        Reviews
       </h2>
 
       <div className="rss-body">
