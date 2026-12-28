@@ -261,7 +261,9 @@ export function HowItWorks() {
   /* opening: ref 0–0.3 s the word holds; 0.45–0.9 s it fades to a tint behind the product */
   const wordO = useKeys(p, [[0, 0.95], [0.07, 0.95], [0.17, 0.1], [END, 0.1]], '', still ? 0.08 : undefined)
   const wordY = useKeys(p, [[0, 0], [0.17, 1.5]], 'vh', still ? 0 : undefined)
-  const wordX = useKeys(p, [[0, 1.5], [0.73, -2.5]], 'vw', still ? 0 : undefined)
+  // phones: the word nearly fills the screen, so any sideways drift leaves it visibly off-centre and the
+  // centred tube reads as off-centre against it; there it holds the centre. Desktop keeps its slow drift.
+  const wordX = useKeys(p, [[0, 1.5], [0.73, -2.5]], 'vw', still || phone ? 0 : undefined)
 
   // ref 0.4–0.9 s: the two parts arrive fast and soft, hang a moment just apart, then close slowly
   const capY = useKeys(p, [[0.055, 78], [0.1, 9], [0.128, 4.5], [0.17, 0]], 'vh', still ? 0 : undefined)
