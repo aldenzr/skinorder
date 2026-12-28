@@ -365,6 +365,89 @@
     height: 190px;
   }
 }
+/* one screen: the whole section is one viewport tall (100svh, so phone toolbars never hide
+   it) and is built for that height. The fixed bar (64px, 60px on phones) sits over the top of
+   the section when a link lands on it, so the top padding carries the bar's height. Padding
+   and gaps scale with the screen's height; the photographs take the rest of the height and
+   keep their proportions (and widths follow), so a shorter screen gets a smaller pair, not
+   tighter type. On tall screens the photographs stop at 640px and the group sits centred. */
+@media (min-width: 601px) {
+  .ry {
+    --ry-bar: 64px;
+    --ry-p: clamp(40px, 6svh, 80px);
+    --ry-g: clamp(28px, 4.4svh, 56px);
+    --ry-gap: clamp(40px, 5.6vw, 80px);
+    /* the large photograph's height: what's left after padding, headline (59px), the 24px gap,
+       the tray (35px) and the gap to the photos; never wider than the content allows */
+    --ry-h: clamp(360px, min(calc(100svh - var(--ry-bar) - 2 * var(--ry-p) - 118px - var(--ry-g)),
+      calc((min(100vw - 2 * var(--m), 1280px) - var(--ry-gap)) / 1.3065)), 640px);
+    /* the words' column never narrower than 248px, so on short screens the line under the
+       small photograph keeps to three lines */
+    --ry-side: max(calc(var(--ry-h) * 0.5), 248px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    /* less 14px: the headline's line box already adds that above its capitals */
+    padding-top: calc(var(--ry-bar) + var(--ry-p) - 14px);
+    padding-bottom: var(--ry-p);
+  }
+  .ry-in {
+    width: 100%;
+  }
+  .ry-body {
+    grid-template-columns: calc(var(--ry-h) * 0.8065) var(--ry-side);
+    column-gap: var(--ry-gap);
+    max-width: none;
+    margin-top: var(--ry-g);
+  }
+  .ry-tex {
+    width: calc(var(--ry-h) * 0.5);
+  }
+}
+@media (min-width: 1200px) {
+  /* the numeral keeps its proportion to the large photograph (340 : 620) and its 80px
+     clearance from the small one */
+  .ry-big {
+    font-size: min(calc(var(--ry-h) * 0.548), calc((100cqw - var(--ry-h) * 0.8065 - var(--ry-side) - var(--ry-gap) - 80px) / 0.82));
+  }
+}
+@media (max-width: 600px) {
+  .ry {
+    --ry-p: clamp(24px, 5svh, 56px);
+    /* the large photograph: the screen's height less everything else (bar, padding, headline,
+       tray, words), from 200px up to the approved 360 : 205 proportion of its width (360px tall
+       at 390 wide), so tall phones never get a thin sliver; the small one keeps 210 : 360 */
+    --ry-mh: clamp(200px, calc(100svh - 372px), calc((100vw - 60px) * 1.09));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-top: calc(60px + var(--ry-p) - 6px);
+    padding-bottom: var(--ry-p);
+  }
+  .ry-in {
+    width: 100%;
+  }
+  .ry-switch {
+    margin-top: 16px;
+  }
+  .ry-body {
+    margin-top: clamp(20px, 3.4svh, 36px);
+  }
+  .ry-main {
+    height: var(--ry-mh);
+  }
+  .ry-tex {
+    height: calc(var(--ry-mh) * 0.5833);
+  }
+  .ry-words {
+    padding-top: clamp(14px, 2.4svh, 24px);
+  }
+  .ry-n {
+    margin-top: 12px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ry,
   .ry-title,
