@@ -308,9 +308,9 @@
 
 /* ── phones: two columns, designed for the width ── */
 @media (max-width: 800px) {
-  /* the footer's own phone margin: 16px, so the heading keeps to one line on a 360px screen */
+  /* the page margin, the same as the Hero's (24px on a phone) */
   :root.v3 .sf {
-    padding-inline: 16px;
+    padding-inline: var(--m);
   }
   .sf-in {
     padding: 80px 0 32px;
@@ -398,5 +398,12 @@
     grid-column: 1;
     width: 100%;
     margin-bottom: 0;
+  }
+}
+
+/* the smallest phones (under 376px): one step smaller, so the heading keeps to one line inside the page margins */
+@media (max-width: 375px) {
+  .sf-title {
+    font-size: 34px;
   }
 }

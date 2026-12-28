@@ -31,7 +31,7 @@
   --ry-chip-fg: #4a3730;
 }
 .ry-in {
-  max-width: 1280px;
+  max-width: 1360px; /* the same content width as every other section, so its left edge meets the page margin */
   margin: 0 auto;
 }
 /* the one headline: the section-heading type, a step larger here (54px) */
