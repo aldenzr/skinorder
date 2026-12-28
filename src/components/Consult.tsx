@@ -389,8 +389,10 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
   const note = fitNote(answers)
   const steps = buildRoutine(answers.concern, part, fit)
   const sum = routineSummary(answers.concern, answers.time, fit)
+  // v3 shows a quieter result (result3.css): no eyebrow, answers line, fit note or icons, one line per product
+  const v3 = document.documentElement.classList.contains('v3')
   // the v3 page has no box section, so its refill set-up lives here: the box comes back every 8 weeks
-  const refill = document.documentElement.classList.contains('v3') ? { weeks: 8 } : {}
+  const refill = v3 ? { weeks: 8 } : {}
   const key = routineKey(answers.concern, answers.time, { fit, ...refill })
   const inCart = lines.some((l) => l.key === key)
   const concernName = CONCERNS.find((c) => c.id === answers.concern)!.name
@@ -410,9 +412,11 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
     <motion.div className="cs-res" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
       <div className="cs-res-head">
         <div>
-          <motion.p className="mono cs-eyebrow" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.5 }}>
-            Your routine · {PLAN_LABEL[answers.time]}
-          </motion.p>
+          {!v3 && (
+            <motion.p className="mono cs-eyebrow" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.5 }}>
+              Your routine · {PLAN_LABEL[answers.time]}
+            </motion.p>
+          )}
           <h2 className="serif cs-res-title">
             <span className="cs-line">
               <motion.span initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ delay: 0.12, duration: 0.8, ease: EASE }}>
@@ -425,16 +429,18 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
               </motion.span>
             </span>
           </h2>
-          <motion.ul className="cs-answers" aria-label="Your answers, select one to change it" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
-            {QUESTIONS.map((q, i) => (
-              <li key={q.id}>
-                <button className={`step-${q.step}`} onClick={() => onEdit(i)}>
-                  <span className="mono">{q.short}</span> {label(q.id, answers[q.id])}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-          {note && (
+          {!v3 && (
+            <motion.ul className="cs-answers" aria-label="Your answers, select one to change it" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
+              {QUESTIONS.map((q, i) => (
+                <li key={q.id}>
+                  <button className={`step-${q.step}`} onClick={() => onEdit(i)}>
+                    <span className="mono">{q.short}</span> {label(q.id, answers[q.id])}
+                  </button>
+                </li>
+              ))}
+            </motion.ul>
+          )}
+          {note && !v3 && (
             <motion.p className="cs-fit" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }}>
               {note}
             </motion.p>
@@ -448,7 +454,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
                 <button key={p} role="tab" aria-selected={part === p} onClick={() => setPart(p)}>
                   {part === p && <motion.span layoutId="cs-day-pill" className="cs-day-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                   <span className="cs-day-in">
-                    {p === 'am' ? <Sun /> : <Moon />} {p === 'am' ? 'Morning · 4 steps' : 'Night · 3 steps'}
+                    {v3 ? (p === 'am' ? 'Morning' : 'Night') : <>{p === 'am' ? <Sun /> : <Moon />} {p === 'am' ? 'Morning · 4 steps' : 'Night · 3 steps'}</>}
                   </span>
                 </button>
               ))}
@@ -461,24 +467,24 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
         {steps.map((s, i) => (
           <li key={s.step.id} className={`cs-step step-${s.step.id}${s.product ? '' : ' is-rest'}`}>
             <motion.div
-              className="cs-step-in cs-glint"
+              className={v3 ? 'cs-step-in' : 'cs-step-in cs-glint'}
               style={{ transformOrigin: '0% 50%', ['--gd' as string]: `${1.25 + i * 0.16}s` }}
               initial={{ opacity: 0, y: 60, rotateY: -62, transformPerspective: 1200 }}
               animate={{ opacity: 1, y: 0, rotateY: 0 }}
               transition={{ delay: 0.3 + i * 0.16, duration: 1.05, ease: EASE }}
             >
               <p className="cs-step-head">
-                <span className="cs-step-n">{s.step.n}</span>
+                {!v3 && <span className="cs-step-n">{s.step.n}</span>}
                 <span>{s.step.name}</span>
               </p>
               <AnimatePresence mode="popLayout" initial={false}>
                 {s.product ? (
-                  <StepProduct key={s.product.id + part} p={s.product} part={part} answers={answers} delay={0.55 + i * 0.16} onAdd={() => addProduct(s.product!.id)} />
+                  <StepProduct key={s.product.id + part} p={s.product} part={part} answers={answers} delay={0.55 + i * 0.16} quiet={v3} onAdd={() => addProduct(s.product!.id)} />
                 ) : (
                   <motion.div key={'rest' + part} className="cs-rest" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    <Moon size={22} />
+                    {!v3 && <Moon size={22} />}
                     <p className="serif">Sunscreen rests tonight.</p>
-                    <p className="muted">{answers.time === 'pm' ? 'Not in a night box, but daytime skin still needs SPF.' : 'Back every morning, last step.'}</p>
+                    {!v3 && <p className="muted">{answers.time === 'pm' ? 'Not in a night box, but daytime skin still needs SPF.' : 'Back every morning, last step.'}</p>}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -489,12 +495,20 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
 
       <motion.div className="cs-sum" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.7, duration: 0.7, ease: EASE }}>
         <div className="cs-sum-text">
-          <p>
-            {sum.count} Skinorder products · <s><Count to={sum.total} /></s>
-          </p>
-          <p>
-            Skinorder routine box <b><Count to={sum.box} delay={1.1} /></b> <span className="muted">(demo, 10% off{refill.weeks ? ', refills every 8 weeks' : ''})</span>
-          </p>
+          {v3 ? (
+            <p>
+              Routine box <b><Count to={sum.box} delay={1.1} /></b>
+            </p>
+          ) : (
+            <>
+              <p>
+                {sum.count} Skinorder products · <s><Count to={sum.total} /></s>
+              </p>
+              <p>
+                Skinorder routine box <b><Count to={sum.box} delay={1.1} /></b> <span className="muted">(demo, 10% off{refill.weeks ? ', refills every 8 weeks' : ''})</span>
+              </p>
+            </>
+          )}
         </div>
         <div className="cs-sum-actions">
           <button className="btn-ghost" onClick={onRetake}>
@@ -531,7 +545,7 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
       </div>
 
       <p className="cs-note muted">
-        General guidance for a demo store, not a diagnosis. If your skin often reacts, check with a dermatologist before starting a new active.{' '}
+        {v3 ? 'General guidance, not a diagnosis.' : 'General guidance for a demo store, not a diagnosis. If your skin often reacts, check with a dermatologist before starting a new active.'}{' '}
         <a
           href="#help"
           onClick={(e) => {
@@ -547,14 +561,21 @@ function Results({ answers, onEdit, onRetake }: { answers: Required<Answers>; on
   )
 }
 
-function StepProduct({ p, part, answers, delay, onAdd }: { p: Product; part: Daypart; answers: Required<Answers>; delay: number; onAdd: () => void }) {
+function StepProduct({ p, part, answers, delay, quiet = false, onAdd }: { p: Product; part: Daypart; answers: Required<Answers>; delay: number; quiet?: boolean; onAdd: () => void }) {
   const [added, setAdded] = useState(false)
   const reduce = useReducedMotion()
-  const tip = tipFor(p, answers)
+  // quiet (v3): one description per product; the only usage note kept is the treat step's (e.g. "Ease in over the first week")
+  const tip = quiet ? (p.step === 'treat' ? tipFor(p, answers) : null) : tipFor(p, answers)
+  const name = <p className="cs-prod-name">{p.name}</p>
+  const meta = (
+    <p className="cs-prod-meta">
+      {p.size} · {money(p.price)}
+    </p>
+  )
   return (
     <motion.div className="cs-prod" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
       <div className="cs-prod-img">
-        {!reduce && (
+        {!reduce && !quiet && (
           <>
             <motion.span className="cs-halo" aria-hidden="true" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: [0, 1, 0], scale: [0.4, 1.05, 1.45] }} transition={{ delay: delay + 0.35, duration: 1.5, ease: EASE }} />
             {SPARK.map((a, k) => (
@@ -577,13 +598,22 @@ function StepProduct({ p, part, answers, delay, onAdd }: { p: Product; part: Day
           <Img k={p.img} sizes="160px" alt={`${brandById(p.brand).name} ${p.name}`} />
         </motion.div>
       </div>
-      <p className="mono cs-prod-brand">{brandById(p.brand).name}</p>
-      <p className="cs-prod-name">{p.name}</p>
-      <p className="cs-prod-meta">
-        {p.size} · {money(p.price)}
-      </p>
-      <p className="cs-prod-why">{whyFor(p, answers, part)}</p>
-      {tip && <p className="cs-prod-tip">{tip}</p>}
+      {quiet ? (
+        <>
+          {name}
+          <p className="cs-prod-why">{p.desc}</p>
+          {tip && <p className="cs-prod-tip">{tip}</p>}
+          {meta}
+        </>
+      ) : (
+        <>
+          <p className="mono cs-prod-brand">{brandById(p.brand).name}</p>
+          {name}
+          {meta}
+          <p className="cs-prod-why">{whyFor(p, answers, part)}</p>
+          {tip && <p className="cs-prod-tip">{tip}</p>}
+        </>
+      )}
       <button
         className="cs-prod-add"
         onClick={() => {

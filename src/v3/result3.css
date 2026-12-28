@@ -1,0 +1,508 @@
+/* Skin Consult result (v3): quiet editorial layout.
+   Desktop: four columns on one 4-column grid; the box price and actions sit opposite the headline.
+   Phones: one ruled list. White ground; colour only in the product photos, each centred in a warm tile.
+   Type: heading, 15 names, 14 buttons, 13 descriptions, 12 labels and size·price.
+   Buttons follow the site's own: dark 44px (primary), outline 44px (secondary), outline 34px (per product).
+   Spacing steps: 8 / 16 / 24 / 32 / 48 / 64. */
+
+/* the progress bars above the result read as one finished line, not four colours */
+:root.v3 .cs:has(.cs-res) .cs-bar {
+  background: var(--line) !important;
+}
+:root.v3 .cs:has(.cs-res) .cs-bar i {
+  background: var(--ink) !important;
+}
+
+:root.v3 .cs-res {
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+:root.v3 .cs-res .cs-res-title {
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+:root.v3 .cs-res .cs-line {
+  padding-bottom: 0.08em;
+}
+
+/* Morning / Night: underlined text tabs */
+:root.v3 .cs-res .cs-day {
+  width: auto;
+  gap: 24px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+:root.v3 .cs-res .cs-day button {
+  flex: none;
+  height: 32px;
+  padding: 0;
+  border-radius: 0;
+  font-size: 13px;
+}
+:root.v3 .cs-res .cs-day-in {
+  color: var(--ink-3);
+}
+:root.v3 .cs-res .cs-day button[aria-selected='true'] .cs-day-in {
+  color: var(--ink);
+}
+:root.v3 .cs-res .cs-day-pill {
+  inset: auto 0 0 0;
+  height: 1px;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+/* steps: no cards */
+:root.v3 .cs-res .cs-step-in {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+:root.v3 .cs-res .cs-step-head {
+  gap: 0;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* product photo: centred in a fixed warm tile, the same tile for every step */
+:root.v3 .cs-res .cs-prod-img {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  overflow: hidden;
+  background: #f5f2ee;
+}
+:root.v3 .cs-res .cs-prod-img > div,
+:root.v3 .cs-res .cs-prod-img picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+:root.v3 .cs-res .cs-prod-img img {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  filter: none;
+}
+
+/* hierarchy: name, then description, then size · price */
+:root.v3 .cs-res .cs-prod-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+:root.v3 .cs-res .cs-prod-why {
+  max-width: 34ch;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+:root.v3 .cs-res .cs-prod-tip {
+  display: block;
+  max-width: 34ch;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+:root.v3 .cs-res .cs-prod-tip::before {
+  display: none;
+}
+:root.v3 .cs-res .cs-prod-meta {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+/* per-product action: the site's small outline button */
+:root.v3 .cs-res .cs-prod-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--h-mini);
+  min-width: 112px;
+  padding: 0 15px;
+  translate: none;
+  border: 1px solid var(--line-2, #d6d6d6);
+  border-radius: 0;
+  background: #fff;
+  font: 500 var(--fs-small) / 1 var(--sans);
+  color: var(--ink);
+  box-shadow: none;
+}
+:root.v3 .cs-res .cs-prod-add:hover {
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+:root.v3 .cs-res .cs-rest {
+  min-height: 0;
+  color: var(--ink-3);
+}
+:root.v3 .cs-res .cs-rest .serif {
+  margin: 0;
+  max-width: none;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* box price and actions */
+:root.v3 .cs-res .cs-sum {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+:root.v3 .cs-res .cs-sum-text {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+:root.v3 .cs-res .cs-sum-text b {
+  margin-left: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+/* primary: the site's dark button */
+:root.v3 .cs-res .cs-add {
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 200px;
+  height: var(--h-btn);
+  padding: 0 20px;
+  border: 1px solid var(--btn);
+  border-radius: 0;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font: 500 var(--fs-btn) / 1 var(--sans);
+}
+:root.v3 .cs-res .cs-add.is-in {
+  border-color: var(--btn);
+  background: var(--btn);
+}
+:root.v3 .cs-res .cs-add:hover {
+  transform: none;
+}
+:root.v3 .cs-res .cs-add .btn-dot {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+:root.v3 .cs-res .cs-add .btn-dot svg {
+  width: 14px;
+  height: 14px;
+}
+/* secondary: same box, outlined */
+:root.v3 .cs-res :is(.cs-sum-actions, .cs-sum-more) .btn-ghost {
+  justify-content: center;
+  min-width: 200px;
+  height: var(--h-btn);
+  padding: 0 20px;
+  border: 1px solid var(--line-2, #d6d6d6);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 500 var(--fs-btn) / 1 var(--sans);
+}
+:root.v3 .cs-res :is(.cs-sum-actions, .cs-sum-more) .btn-ghost:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+:root.v3 .cs-res .cs-note {
+  max-width: 64ch;
+  margin-top: 32px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+:root.v3 .cs-res .cs-note a {
+  color: var(--ink-2);
+  text-decoration-color: var(--line);
+}
+
+/* ───────── desktop and tablet: four columns ───────── */
+@media (min-width: 601px) {
+  :root.v3 .cs-res {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: end;
+  }
+  :root.v3 .cs-res .cs-res-head {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    display: block;
+    margin: 0;
+  }
+  :root.v3 .cs-res .cs-day {
+    margin-top: 40px;
+  }
+  /* price and actions span columns 3–4, edge to edge with the columns below */
+  :root.v3 .cs-res .cs-sum {
+    grid-column: 3 / 5;
+    grid-row: 1;
+    align-self: end;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 16px;
+  }
+  :root.v3 .cs-res .cs-sum-text {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  :root.v3 .cs-res .cs-sum-text p {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  :root.v3 .cs-res .cs-sum-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  :root.v3 .cs-res .cs-sum-actions > * {
+    width: 100%;
+    min-width: 0;
+  }
+  :root.v3 .cs-res .cs-sum-more {
+    display: none;
+  }
+  :root.v3 .cs-res .cs-steps {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 48px;
+    margin-top: 72px;
+  }
+  :root.v3 .cs-res .cs-note {
+    grid-column: 1 / 3;
+    grid-row: 3;
+    align-self: start;
+    margin-top: 64px;
+  }
+  :root.v3 .cs-res .cs-step-in {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink);
+  }
+  :root.v3 .cs-res .cs-prod {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  :root.v3 .cs-res .cs-prod-img {
+    height: 208px;
+    margin: 20px 0 24px;
+  }
+  :root.v3 .cs-res .cs-prod-img img {
+    max-height: 144px;
+    max-width: 42%;
+  }
+  /* size · price and the button share one line across the four columns,
+     whether or not a column carries a usage note */
+  :root.v3 .cs-res .cs-prod-meta {
+    margin-top: auto;
+    padding: 12px 0 24px;
+  }
+  :root.v3 .cs-res .cs-prod-add {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+  :root.v3 .cs-res .cs-rest {
+    flex: none;
+    display: grid;
+    place-items: center;
+    height: 208px;
+    margin-top: 20px;
+    background: #f5f2ee;
+    text-align: center;
+  }
+}
+@media (max-width: 1100px) and (min-width: 601px) {
+  :root.v3 .cs-res {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root.v3 .cs-res :is(.cs-res-head, .cs-sum, .cs-note) {
+    grid-column: 1 / -1;
+  }
+  :root.v3 .cs-res .cs-sum {
+    grid-row: 3;
+    margin-top: 64px;
+  }
+  :root.v3 .cs-res .cs-note {
+    grid-row: 4;
+  }
+  :root.v3 .cs-res .cs-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 64px;
+  }
+}
+
+/* ───────── phones: one ruled list ───────── */
+@media (max-width: 600px) {
+  :root.v3 .cs-res {
+    padding: 24px 24px 72px;
+  }
+  :root.v3 .cs-res .cs-res-head {
+    display: block;
+    margin-bottom: 40px;
+  }
+  :root.v3 .cs-res .cs-day {
+    margin-top: 32px;
+  }
+  :root.v3 .cs-res .cs-steps {
+    display: block;
+    border-top: 1px solid var(--ink);
+  }
+  /* photo | step, name, description, button | size · price */
+  :root.v3 .cs-res .cs-step-in {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  :root.v3 .cs-res .cs-step:last-child .cs-step-in {
+    border-bottom: 0;
+  }
+  :root.v3 .cs-res .cs-step-head {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  :root.v3 .cs-res .cs-prod {
+    display: contents;
+  }
+  :root.v3 .cs-res .cs-prod-img {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    width: 72px;
+    height: 88px;
+  }
+  :root.v3 .cs-res .cs-prod-img img {
+    max-height: 68px;
+    max-width: 48px;
+  }
+  :root.v3 .cs-res .cs-prod-meta {
+    grid-column: 3;
+    grid-row: 1;
+    line-height: 20px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  :root.v3 .cs-res .cs-prod-name {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin-top: 4px;
+  }
+  :root.v3 .cs-res .cs-prod-why {
+    grid-column: 2 / -1;
+    grid-row: 3;
+    margin-top: 4px;
+  }
+  :root.v3 .cs-res .cs-prod-tip {
+    grid-column: 2 / -1;
+    grid-row: 4;
+  }
+  :root.v3 .cs-res .cs-prod-add {
+    grid-column: 2 / -1;
+    grid-row: 5;
+    justify-self: start;
+    margin-top: 16px;
+  }
+  /* sunscreen resting: the same empty tile, the note in the text column */
+  :root.v3 .cs-res .cs-step.is-rest .cs-step-in::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 72px;
+    height: 88px;
+    background: #f5f2ee;
+  }
+  :root.v3 .cs-res .cs-rest {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 4px;
+    text-align: left;
+  }
+  /* one slim sticky line: box price and the primary action */
+  :root.v3 .cs-res .cs-sum {
+    position: sticky;
+    bottom: 0;
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding: 12px 0;
+    background: #fff;
+    box-shadow:
+      0 -1px 0 var(--line),
+      -50vw 0 0 #fff,
+      50vw 0 0 #fff;
+  }
+  /* the shared phone rule hides the first summary line; here it is the only one */
+  :root.v3 .cs-res .cs-sum-text p:first-child {
+    display: block;
+  }
+  :root.v3 .cs-res .cs-sum-text b {
+    display: block;
+    margin: 2px 0 0;
+  }
+  :root.v3 .cs-res .cs-sum-actions {
+    flex: none;
+  }
+  :root.v3 .cs-res .cs-add {
+    min-width: 0;
+  }
+  :root.v3 .cs-res .cs-sum-more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  :root.v3 .cs-res .cs-sum-more .btn-ghost {
+    min-width: 0;
+    padding: 0 12px;
+    font-size: var(--fs-btn);
+    white-space: nowrap;
+  }
+  :root.v3 .cs-res .cs-note {
+    margin-top: 16px;
+  }
+}

@@ -40,6 +40,8 @@ export interface Product {
   brand: BrandId
   name: string
   short: string
+  /** one plain sentence on what it does (Skin Consult result) */
+  desc: string
   size: string
   price: number
   step: StepId
@@ -60,6 +62,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Gel Cleanser',
     short: 'Gel Cleanser',
+    desc: 'Cleans gently without drying your skin.',
     size: '120 mL',
     price: 16,
     step: 'cleanse',
@@ -74,6 +77,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Liquid Exfoliant',
     short: 'Liquid Exfoliant',
+    desc: 'Clears pores and smooths uneven texture.',
     size: '118 mL',
     price: 37,
     step: 'treat',
@@ -89,6 +93,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Brightening Serum',
     short: 'Brightening Serum',
+    desc: 'Evens out tone for a brighter look.',
     size: '20 mL',
     price: 59,
     step: 'treat',
@@ -104,6 +109,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Hydrating Serum',
     short: 'Hydrating Serum',
+    desc: 'Adds light moisture under your cream.',
     size: '40 mL',
     price: 16.99,
     step: 'treat',
@@ -119,6 +125,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Soothing Serum',
     short: 'Soothing Serum',
+    desc: 'Calms skin that reddens easily.',
     size: '30 mL',
     price: 54,
     step: 'treat',
@@ -134,6 +141,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Gel Cream',
     short: 'Gel Cream',
+    desc: 'Light moisture that sinks in quickly.',
     size: '50 mL',
     price: 14.99,
     step: 'hydrate',
@@ -149,6 +157,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Moisturising Cream',
     short: 'Moisturising Cream',
+    desc: 'Rich moisture that keeps skin comfortable.',
     size: '50 mL',
     price: 52,
     step: 'hydrate',
@@ -164,6 +173,7 @@ export const PRODUCTS: Product[] = [
     brand: 'skinorder',
     name: 'Daily Sunscreen',
     short: 'Daily Sunscreen',
+    desc: 'Light protection from everyday sun.',
     size: '50 mL',
     price: 38,
     step: 'protect',
