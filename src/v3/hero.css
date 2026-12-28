@@ -278,9 +278,6 @@
   letter-spacing: -0.025em;
   color: var(--hz-ink);
 }
-.hz-h1 .hx-em {
-  font-size: 1.2em;
-}
 .hz-sub {
   min-height: 3em;
   margin-top: 16px;
@@ -301,7 +298,7 @@
   gap: 12px;
   height: 44px;
   margin-top: 28px;
-  padding: 0 6px 0 20px;
+  padding: 0 20px;
   border: 0;
   border-radius: 999px;
   background: var(--hz-ink);
@@ -311,22 +308,17 @@
   cursor: pointer;
   transition: background-color 0.4s var(--ease);
 }
+/* the arrow alone, beside the words; it leans forward on hover */
 .hz-cta-ar {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(251, 246, 242, 0.14);
+  display: inline-block;
   font-size: 15px;
-  transition: transform 0.45s var(--ease), background-color 0.45s var(--ease);
+  transition: transform 0.45s var(--ease);
 }
 .hz-cta:hover {
   background: #3a2e27;
 }
 .hz-cta:hover .hz-cta-ar {
   transform: translateX(3px);
-  background: rgba(251, 246, 242, 0.22);
 }
 .hz-cta:focus-visible {
   outline: 2px solid var(--hz-ink);
@@ -457,6 +449,25 @@
   }
   .hz-cta {
     margin-top: 32px;
+  }
+}
+
+/* phones: no product card; her photo, the heading, the line under it and the button carry the
+   first screen. The card sat over the photo, so nothing else moves */
+@media (max-width: 800px) {
+  .hz-card-wrap {
+    display: none;
+  }
+  /* the description in exactly two lines: its size follows the text width (24.7 of these units
+     hold the sentence's longer line), never above the 15px it had nor below 12px. The block keeps the height of
+     the three lines it had, so the heading and the button stay where they were */
+  .hz-sub {
+    min-height: calc(3 * 15px * 1.55);
+  }
+  .hz-sub p {
+    font-size: clamp(12px, calc((100vw - 2 * var(--m)) / 24.7), 15px);
+    letter-spacing: -0.01em;
+    text-wrap: wrap;
   }
 }
 

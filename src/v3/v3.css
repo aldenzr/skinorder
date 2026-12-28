@@ -700,7 +700,7 @@
 }
 
 /* hero headline: same Figtree Light, one step up the scale (56px desktop, 34px
-   phone). "routine." keeps its Instrument Serif italic (.hx-em, 1.2em). */
+   phone). Both lines in the one face: "routine." is set like "Your skin." */
 :root.v3 .hz-h1 {
   font-family: var(--sans);
   font-size: clamp(34px, 3.8vw, 56px);

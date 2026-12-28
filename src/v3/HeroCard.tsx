@@ -184,7 +184,7 @@ export function HeroCard() {
       {/* bottom left: what we do, the way in */}
       <motion.div className="hz-lead" style={{ y: infoSY, opacity: fade }}>
         <h1 id="hx-title" className="hz-h1" aria-label="Your skin. Your routine.">
-          {[<>Your skin.</>, <>Your <em className="hx-em">routine.</em></>].map((l, i) => (
+          {[<>Your skin.</>, <>Your routine.</>].map((l, i) => (
             <span className="o-line" key={i}>
               <motion.span
                 initial={reduce ? false : { y: '105%', opacity: 0, filter: 'blur(8px)' }}
