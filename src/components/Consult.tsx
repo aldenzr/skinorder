@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, LayoutGroup, animate, motion, useIsPresent, useReducedMotion } from 'motion/react'
 import { CONCERNS, PLAN_LABEL, PRODUCTS, brandById, buildRoutine, money, routineSummary, type Daypart, type Product } from '../data/catalog'
 import { QUESTIONS, SUGGEST, fitFor, fitNote, isComplete, label, loadAnswers, saveAnswers, tipFor, whyFor, type Answers, type QuestionId } from '../data/consult'
 import { routineKey, useStore, type ConsultOpen } from '../state/store'
@@ -13,6 +13,8 @@ const EASE = [0.22, 1, 0.36, 1] as const
 type Stage = number | 'building' | 'results'
 /** The current (v3) site dresses the consult in its quieter result-screen language (result3.css, consult3.css). */
 const isV3 = () => document.documentElement.classList.contains('v3')
+/** v3 motion: content leaves quickly on an ease-in, the next arrives on the site's ease-out */
+const EASE_IN = [0.4, 0, 0.7, 0.2] as const
 
 /** The Skin Consult: a guided, four-question routine finder that ends in a shoppable routine. */
 export function Consult() {
@@ -40,12 +42,18 @@ function Panel({ init }: { init: ConsultOpen }) {
   // opened from a product: its drops land on the first photo, once
   const [drip, setDrip] = useState(() => (reduce ? undefined : PRODUCTS.find((x) => x.id === init.product)))
 
-  const go = useCallback((next: Stage, d = 1) => {
-    window.clearTimeout(timer.current)
-    setDrip(undefined)
-    setDir(d)
-    setStage(next)
-  }, [])
+  const go = useCallback(
+    (next: Stage, d = 1) => {
+      window.clearTimeout(timer.current)
+      setDrip(undefined)
+      setDir(d)
+      setStage(next)
+      // v3: each screen starts at the top, so a long answer list never leaves the next one half-scrolled
+      const el = root.current
+      if (isV3() && el && el.scrollTop > 0) el.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+    },
+    [reduce],
+  )
 
   // body lock, focus in, focus back out
   useEffect(() => {
@@ -87,7 +95,8 @@ function Panel({ init }: { init: ConsultOpen }) {
     setAnswers((a) => ({ ...a, [id]: v }))
     window.clearTimeout(timer.current)
     const from = qIndex
-    timer.current = window.setTimeout(() => advance(from), reduce ? 120 : 460)
+    // v3: a short beat to see the ring fill, then straight on
+    timer.current = window.setTimeout(() => advance(from), reduce ? 120 : isV3() ? 180 : 460)
   }
 
   // keyboard: Esc closes, digits answer, Enter continues
@@ -103,6 +112,7 @@ function Panel({ init }: { init: ConsultOpen }) {
     return () => window.removeEventListener('keydown', on)
   })
 
+  const v3 = isV3()
   const progress = (i: number) => (stage === 'building' || stage === 'results' ? 1 : i < qIndex ? 1 : i === qIndex ? (answers[QUESTIONS[i].id] ? 1 : 0.42) : 0)
 
   return (
@@ -124,7 +134,7 @@ function Panel({ init }: { init: ConsultOpen }) {
           <div className="cs-bars">
             {QUESTIONS.map((x, i) => (
               <span key={x.id} className={`cs-bar step-${x.step}`}>
-                <motion.i initial={false} animate={{ scaleX: progress(i) }} transition={{ duration: 0.7, ease: EASE }} />
+                <motion.i initial={false} animate={{ scaleX: progress(i) }} transition={{ duration: v3 ? 0.5 : 0.7, ease: EASE }} />
               </span>
             ))}
           </div>
@@ -154,8 +164,14 @@ function Panel({ init }: { init: ConsultOpen }) {
 
       <AnimatePresence mode="wait" initial={false} custom={dir}>
         {q && (
-          <motion.div key="q" className="cs-q" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
-            <Visual index={qIndex} drip={qIndex === 0 ? drip : undefined} />
+          <motion.div
+            key="q"
+            className="cs-q"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={v3 ? { opacity: 0, y: -12, transition: { duration: 0.3, ease: EASE_IN } } : { opacity: 0, transition: { duration: 0.25 } }}
+          >
+            <Visual index={qIndex} dir={dir} drip={qIndex === 0 ? drip : undefined} />
             <div className="cs-q-main">
               <AnimatePresence mode="wait" custom={dir} initial={false}>
                 <QuestionView
@@ -180,10 +196,12 @@ function Panel({ init }: { init: ConsultOpen }) {
                     <motion.button
                       className="btn cs-next"
                       onClick={() => advance(qIndex)}
-                      initial={{ opacity: 0, x: 12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 12 }}
+                      initial={{ opacity: 0, x: v3 ? 8 : 12 }}
+                      // v3: a beat late, so it doesn't flash in and out while a pick carries straight on
+                      animate={{ opacity: 1, x: 0, transition: { duration: 0.3, delay: v3 ? 0.2 : 0, ease: EASE } }}
+                      exit={{ opacity: 0, x: v3 ? 8 : 12 }}
                       transition={{ duration: 0.3, ease: EASE }}
+                      whileTap={v3 ? { scale: 0.98, transition: { duration: 0.1 } } : undefined}
                     >
                       {qIndex === QUESTIONS.length - 1 ? 'See my routine' : 'Continue'}
                       <span className="btn-dot">
@@ -207,24 +225,39 @@ function Panel({ init }: { init: ConsultOpen }) {
 
 /* ───────────── question screen ───────────── */
 
-function Visual({ index, drip }: { index: number; drip?: Product }) {
+function Visual({ index, dir, drip }: { index: number; dir: number; drip?: Product }) {
   const q = QUESTIONS[index]
+  const v3 = isV3()
   return (
     <div className={`cs-visual step-${q.step}`}>
       <AnimatePresence initial={false}>
         <motion.div
           key={q.id}
           className="cs-visual-img"
-          initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+          // v3: the next photo wipes in from the side the step comes from (below going on, above going back)
+          initial={{ clipPath: v3 && dir < 0 ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' }}
           animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-          exit={{ opacity: 0, transition: { delay: 0.8, duration: 0.01 } }}
-          transition={{ duration: 0.9, ease: EASE }}
+          exit={{ opacity: 0, transition: { delay: v3 ? 0.55 : 0.8, duration: 0.01 } }}
+          transition={v3 ? { duration: 0.5, delay: 0.02, ease: EASE } : { duration: 0.9, ease: EASE }}
         >
-          <motion.div className="cs-visual-zoom" initial={{ scale: 1.18 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: EASE }}>
-            <Img k={q.img} sizes="(max-width: 900px) 100vw, 42vw" alt={q.imgAlt} priority={index === 0} />
+          <motion.div
+            className="cs-visual-zoom"
+            initial={{ scale: v3 ? 1.06 : 1.18 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: v3 ? 0.65 : 1.4, ease: EASE }}
+          >
+            <Img k={q.img} sizes="(max-width: 900px) 100vw, 42vw" alt={q.imgAlt} priority={v3 || index === 0} />
           </motion.div>
         </motion.div>
       </AnimatePresence>
+      {/* v3: the other questions' photos load in the background, so each one is ready when its wipe starts */}
+      {v3 && (
+        <div hidden>
+          {QUESTIONS.filter((x) => x.id !== q.id).map((x) => (
+            <Img key={x.id} k={x.img} sizes="(max-width: 900px) 100vw, 42vw" alt="" loading="eager" />
+          ))}
+        </div>
+      )}
       <AnimatePresence>{drip && <SkinDrops key={drip.id} p={drip} />}</AnimatePresence>
       {/* v3 (consult3.css): the photo carries no numeral; the question says which step it is */}
       {!isV3() && (
@@ -248,6 +281,11 @@ function QuestionView({ index, dir, answers, onPick }: { index: number; dir: num
   const suggested = q.id === 'concern' && answers.feel ? SUGGEST[answers.feel] : null
   const fromHero = q.id === 'concern' && value && !answers.feel
   const sel = Math.max(0, q.options.findIndex((o) => o.value === value))
+  const v3 = isV3()
+  // a question on its way out takes no more picks: a fast second click can't answer (and skip) the next one
+  const present = useIsPresent()
+  // the answer chosen on this visit gets a brief acknowledgement (v3); one already chosen before doesn't replay it
+  const [arrived] = useState(value)
 
   useEffect(() => {
     // put keyboard focus on the current answer (or the first) as each question arrives
@@ -267,15 +305,25 @@ function QuestionView({ index, dir, answers, onPick }: { index: number; dir: num
     <motion.div
       className={`cs-question step-${q.step}`}
       custom={dir}
-      variants={{
-        enter: (d: number) => ({ opacity: 0, y: d * 40, filter: 'blur(6px)' }),
-        center: { opacity: 1, y: 0, filter: 'blur(0px)' },
-        exit: (d: number) => ({ opacity: 0, y: d * -40, filter: 'blur(6px)' }),
-      }}
+      variants={
+        v3
+          ? {
+              // v3: the question leaves quickly upwards and the next rises in (reversed going back)
+              enter: (d: number) => ({ opacity: 0, y: d * 20 }),
+              center: { opacity: 1, y: 0 },
+              exit: (d: number) => ({ opacity: 0, y: d * -12, transition: { duration: 0.16, ease: EASE_IN } }),
+            }
+          : {
+              enter: (d: number) => ({ opacity: 0, y: d * 40, filter: 'blur(6px)' }),
+              center: { opacity: 1, y: 0, filter: 'blur(0px)' },
+              exit: (d: number) => ({ opacity: 0, y: d * -40, filter: 'blur(6px)' }),
+            }
+      }
       initial="enter"
       animate="center"
       exit="exit"
-      transition={{ duration: 0.5, ease: EASE }}
+      transition={{ duration: v3 ? 0.34 : 0.5, ease: EASE }}
+      style={present ? undefined : { pointerEvents: 'none' }}
     >
       <p className="mono cs-eyebrow">
         {!isV3() && <span className="cs-step-dot" />} Question {index + 1} of {QUESTIONS.length} · {q.eyebrow}
@@ -284,7 +332,11 @@ function QuestionView({ index, dir, answers, onPick }: { index: number; dir: num
         {q.title.split(' ').map((w, i) => (
           <span key={i}>
             <span className="cs-word">
-              <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.08 + i * 0.045, duration: 0.7, ease: EASE }}>
+              <motion.span
+                initial={{ y: v3 && dir < 0 ? '-110%' : '110%' }}
+                animate={{ y: 0 }}
+                transition={v3 ? { delay: 0.02 + i * 0.02, duration: 0.36, ease: EASE } : { delay: 0.08 + i * 0.045, duration: 0.7, ease: EASE }}
+              >
                 {w}
               </motion.span>
             </span>{' '}
@@ -303,13 +355,14 @@ function QuestionView({ index, dir, answers, onPick }: { index: number; dir: num
               role="radio"
               aria-checked={on}
               tabIndex={i === sel ? 0 : -1}
-              className="cs-opt"
-              onClick={() => onPick(q.id, o.value)}
+              className={on && value !== arrived ? 'cs-opt is-new' : 'cs-opt'}
+              onClick={() => present && onPick(q.id, o.value)}
               onKeyDown={(e) => onKey(e, i)}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: v3 ? dir * 10 : 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 + i * 0.05, duration: 0.55, ease: EASE }}
-              whileTap={{ scale: 0.98 }}
+              transition={v3 ? { delay: 0.04 + i * 0.02, duration: 0.3, ease: EASE } : { delay: 0.25 + i * 0.05, duration: 0.55, ease: EASE }}
+              // v3 rows answer with the ring and a tint (consult3.css), not by shrinking
+              whileTap={v3 ? undefined : { scale: 0.98 }}
             >
               <span className="mono cs-opt-k" aria-hidden>
                 {i + 1}
@@ -323,7 +376,13 @@ function QuestionView({ index, dir, answers, onPick }: { index: number; dir: num
               )}
               <span className="cs-check" aria-hidden>
                 <svg viewBox="0 0 20 20">
-                  <motion.path d="M5.5 10.5l3 3 6-7" initial={false} animate={{ pathLength: on ? 1 : 0 }} transition={{ duration: 0.35, ease: EASE }} />
+                  <motion.path
+                    d="M5.5 10.5l3 3 6-7"
+                    initial={false}
+                    animate={{ pathLength: on ? 1 : 0 }}
+                    // v3: the tick draws as the ring finishes filling
+                    transition={v3 ? { duration: 0.2, delay: on ? 0.06 : 0, ease: EASE } : { duration: 0.35, ease: EASE }}
+                  />
                 </svg>
               </span>
             </motion.button>
@@ -357,29 +416,48 @@ function AnswerRail({ answers, current, onJump }: { answers: Answers; current: n
 function Building({ answers }: { answers: Required<Answers> }) {
   const part: Daypart = answers.time === 'pm' ? 'pm' : 'am'
   const steps = buildRoutine(answers.concern, part, fitFor(answers))
+  // v3: the steps settle into the ruled list one by one, then the heading; the whole screen lifts away into the result
+  const v3 = isV3()
+  const row = (i: number) => 0.15 + i * 0.12
   return (
-    <motion.div className="cs-build" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -24, transition: { duration: 0.4 } }} role="status">
+    <motion.div
+      className="cs-build"
+      initial={{ opacity: 0 }}
+      animate={v3 ? { opacity: 1, transition: { duration: 0.4 } } : { opacity: 1 }}
+      exit={v3 ? { opacity: 0, y: -12, transition: { duration: 0.35, ease: EASE_IN } } : { opacity: 0, y: -24, transition: { duration: 0.4 } }}
+      role="status"
+    >
       <p className="mono">Putting it in order</p>
       <div className="cs-stack">
         {steps.map((s, i) => (
           <motion.div
             key={s.step.id}
             className={`cs-stack-row step-${s.step.id}`}
-            initial={{ x: i % 2 ? 80 : -80, opacity: 0, rotate: i % 2 ? 3 : -3 }}
-            animate={{ x: 0, opacity: 1, rotate: 0 }}
-            transition={{ delay: 0.15 + i * 0.22, duration: 0.7, ease: EASE }}
+            initial={v3 ? { opacity: 0, y: 8 } : { x: i % 2 ? 80 : -80, opacity: 0, rotate: i % 2 ? 3 : -3 }}
+            animate={v3 ? { opacity: 1, y: 0 } : { x: 0, opacity: 1, rotate: 0 }}
+            transition={v3 ? { delay: row(i), duration: 0.45, ease: EASE } : { delay: 0.15 + i * 0.22, duration: 0.7, ease: EASE }}
           >
             <span className="cs-stack-n">{s.step.n}</span>
             <span className="cs-stack-name">{s.step.name}</span>
-            <motion.span className="cs-stack-prod" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + i * 0.22 }}>
+            <motion.span
+              className="cs-stack-prod"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={v3 ? { delay: row(i) + 0.15, duration: 0.4 } : { delay: 0.5 + i * 0.22 }}
+            >
               {s.product ? s.product.short : 'Rests tonight'}
             </motion.span>
           </motion.div>
         ))}
       </div>
-      <h2 className="serif">
+      <motion.h2
+        className="serif"
+        initial={v3 ? { opacity: 0, y: 12 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: row(steps.length) + 0.1, duration: 0.55, ease: EASE }}
+      >
         Your {label('concern', answers.concern).toLowerCase()} routine, <em>in order.</em>
-      </h2>
+      </motion.h2>
     </motion.div>
   )
 }

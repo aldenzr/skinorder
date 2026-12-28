@@ -363,3 +363,109 @@
     flex: 0 1 200px;
   }
 }
+
+/* ───────── motion: quiet feedback, never a change of layout ─────────
+   Small interactions 100–600ms on the site's ease-out; question and screen changes live in Consult.tsx
+   (Motion). Reduced motion keeps the colour changes and drops movement. */
+:root.v3 .cs-q .cs-opt {
+  position: relative;
+  isolation: isolate;
+}
+/* the answer just chosen: a faint warm tint that rises and fades while the ring fills */
+:root.v3 .cs-q .cs-opt::before {
+  content: '';
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  background: #f5f2ee;
+  opacity: 0;
+  pointer-events: none;
+}
+:root.v3 .cs-q .cs-opt.is-new::before {
+  animation: cs3-pick 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cs3-pick {
+  20% {
+    opacity: 1;
+  }
+}
+:root.v3 .cs-q .cs-opt-k {
+  transition: color 0.25s ease;
+}
+/* the ring fills with ink from its centre, then hands over to its own solid fill (so the chosen ring is
+   exactly the static one); the tick draws over it (Consult.tsx) */
+:root.v3 .cs-q .cs-check {
+  position: relative;
+}
+:root.v3 .cs-q .cs-opt[aria-checked='true'] .cs-check {
+  transition:
+    background-color 0s linear 0.24s,
+    border-color 0.2s ease;
+}
+:root.v3 .cs-q .cs-check::before {
+  content: '';
+  position: absolute;
+  inset: -1px; /* over the ring's own line */
+  border-radius: 50%;
+  background: var(--ink);
+  transform: scale(0);
+  transition: transform 0.2s ease;
+}
+:root.v3 .cs-q .cs-opt[aria-checked='true'] .cs-check::before {
+  transform: scale(1);
+  opacity: 0;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0s linear 0.24s;
+}
+:root.v3 .cs-q .cs-check svg {
+  position: relative;
+}
+/* pressing a row: the ring answers at once */
+:root.v3 .cs-q .cs-opt:active .cs-check {
+  border-color: var(--ink);
+}
+
+/* Back: the border darkens on hover, the arrow leans back, a slight press; Continue matches (its press is in Consult.tsx) */
+:root.v3 .cs-q .cs-back {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root.v3 .cs-q .cs-back:active {
+  transform: scale(0.98);
+  transition-duration: 0.2s, 0.2s, 0.1s;
+}
+:root.v3 .cs-q .cs-back svg,
+:root.v3 .cs-q .cs-next .btn-dot {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root.v3 .cs-q .cs-back:hover svg {
+  transform: translateX(-3px);
+}
+:root.v3 .cs-q .cs-next:hover .btn-dot {
+  transform: translateX(3px);
+}
+
+/* the controls give their own press feedback: no browser tap flash on phones */
+:root.v3 .cs-q :is(.cs-opt, .cs-back, .cs-next, .cs-rail button) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.v3 .cs-q .cs-opt.is-new::before {
+    animation: none;
+  }
+  :root.v3 .cs-q .cs-check,
+  :root.v3 .cs-q .cs-opt[aria-checked='true'] .cs-check,
+  :root.v3 .cs-q .cs-check::before,
+  :root.v3 .cs-q .cs-opt[aria-checked='true'] .cs-check::before {
+    transition: none;
+  }
+  :root.v3 .cs-q .cs-back:active,
+  :root.v3 .cs-q .cs-back:hover svg,
+  :root.v3 .cs-q .cs-next:hover .btn-dot {
+    transform: none;
+  }
+}
