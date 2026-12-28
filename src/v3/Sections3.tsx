@@ -699,7 +699,7 @@ export function Shelf3({ children }: { children?: React.ReactNode }) {
 }
 
 /* ── Nº 07 · Reviews (demo) ───── */
-const REVIEWS = [
+export const REVIEWS = [
   { quote: 'Four steps I can do half asleep.', name: 'Mira K.', concern: 'Breakouts' },
   { quote: "I finally threw out six bottles I didn't need.", name: 'Jonah L.', concern: 'Dryness' },
   { quote: 'Every bottle tells me which step it is.', name: 'Ana P.', concern: 'Redness' },
