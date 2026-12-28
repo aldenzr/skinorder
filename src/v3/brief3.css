@@ -2,124 +2,107 @@
    type classes (.o-label / .o-h2 / .o-sub / .o-pill / .o-mini) and step tints. */
 
 /* ───────────── 02 · Your routine: a morning and a night ─────────────
-   Image-led and quiet. A large photograph, a small texture still set high on the
-   other side, the steps as a numbered sequence with room around it. Night turns
-   the section warm dark; nothing else changes shape. */
+   One headline, the Morning / Night tray, two photographs side by side (a large
+   portrait, a smaller detail), one short line and the step count. Morning is warm
+   ivory; Night turns warm taupe and cocoa, with a soft matte grade on its photos. */
 .ry {
+  --ry-bg: #f6f3ef;
   --ry-fg: var(--ink);
-  --ry-2: #7d7570;
-  --ry-3: #b3aba5;
-  padding: clamp(112px, 11vw, 176px) var(--m) clamp(40px, 4vw, 64px);
-  background: #fff;
+  --ry-2: #737373;
+  --ry-tray: #ebe5de;
+  --ry-tab: rgba(16, 15, 13, 0.45);
+  --ry-chip: #fff;
+  --ry-chip-fg: var(--ink);
+  padding: clamp(112px, 11vw, 176px) var(--m) clamp(64px, 8.4vw, 120px);
+  background: var(--ry-bg);
   color: var(--ry-fg);
   overflow-x: clip;
   transition: background-color 1.1s cubic-bezier(0.22, 1, 0.36, 1), color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ry.ry-is-pm {
-  --ry-fg: #f3eee9;
-  --ry-2: rgba(243, 238, 233, 0.6);
-  --ry-3: rgba(243, 238, 233, 0.38);
-  background: #070504;
+  --ry-bg: #7b665d;
+  --ry-fg: #f7efe9;
+  --ry-2: rgba(247, 239, 233, 0.78);
+  --ry-tray: rgba(255, 248, 243, 0.13);
+  --ry-tab: rgba(247, 239, 233, 0.6);
+  --ry-chip: #f3e9e3;
+  --ry-chip-fg: #4a3730;
 }
 .ry-in {
   max-width: 1280px;
   margin: 0 auto;
 }
-.ry-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 32px;
-}
-.ry-title {
+/* the one headline: the section-heading type, a step larger here (54px) */
+:root.v3 .ry .ry-title {
   margin: 0;
-  font-size: clamp(26px, 2.6vw, 38px);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-size: 54px;
   color: var(--ry-fg);
+  text-wrap: balance;
   transition: color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.ry-br {
+  display: none;
+}
 
-/* Morning / Night: two words and a sliding hairline */
+/* Morning / Night: an inset tray, the chosen half on a light chip */
 .ry-switch {
-  display: flex;
-  gap: 28px;
+  display: inline-flex;
+  margin-top: 40px;
+  padding: 3px;
+  background: var(--ry-tray);
+  transition: background-color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ry-sw {
-  position: relative;
-  padding: 6px 0 10px;
+  padding: 9px 14px 8px;
   font-size: 12px;
   font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ry-3);
-  transition: color 0.5s ease;
+  color: var(--ry-tab);
+  transition: color 0.35s ease, background-color 0.35s ease;
 }
-.ry-sw[aria-selected='true'],
 .ry-sw:hover {
   color: var(--ry-fg);
 }
+.ry-sw[aria-selected='true'] {
+  background: var(--ry-chip);
+  color: var(--ry-chip-fg);
+  cursor: default;
+}
 .ry-sw:focus-visible {
   outline: 1px solid var(--ry-fg);
-  outline-offset: 4px;
-}
-.ry-sw-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: currentColor;
+  outline-offset: 2px;
 }
 
-/* the composition: two modest photographs set left of centre, the routine in a
-   narrow column far right, and the rest left empty on purpose */
+/* the pair: the large photograph left; the small one heads the right column and the
+   words follow under it, their last line on the large photograph's bottom edge.
+   At 1280px wide: 680px, a 96px gap, 380px. */
 .ry-body {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 1.4fr) minmax(0, 3.6fr);
-  margin-top: clamp(64px, 7vw, 112px);
-}
-.ry-pics {
-  grid-column: 1;
-  position: relative;
-  padding: clamp(96px, 10vw, 150px) 0 0 7%;
+  grid-template-columns: 53.125% 29.6875%;
+  column-gap: 7.5%;
+  margin-top: 56px;
 }
 .ry-main {
   position: relative;
-  width: 58%;
   margin: 0;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 680 / 840;
   overflow: hidden;
-  background: #efe9e2;
-}
-/* the detail sits higher and just over the portrait's right edge */
-.ry-tex {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  left: 57%;
-  width: 29%;
-  margin: 0;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: #efe9e2;
-}
-.ry-is-pm .ry-main,
-.ry-is-pm .ry-tex {
-  background: #070504;
-}
-/* subtle corners on both photographs (all states) */
-.ry-main,
-.ry-tex {
-  border-radius: 6px;
 }
 .ry-side {
-  grid-column: 3;
   display: flex;
   flex-direction: column;
-  padding-top: clamp(4px, 1vw, 16px);
+}
+.ry-tex {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 380 / 480;
+  overflow: hidden;
+}
+.ry-words {
+  margin-top: auto;
+  padding-top: 48px;
 }
 
 /* stacked photographs: the chosen one wipes up and settles from a slight zoom;
@@ -140,6 +123,11 @@
 .ry-shot-late.is-on {
   transition-delay: 0.18s;
 }
+.ry-shot picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .ry-shot img {
   display: block;
   width: 100%;
@@ -152,134 +140,159 @@
   transform: scale(1);
   transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.ry-main .ry-shot img {
+.ry-main .ry-shot-am img {
   object-position: 50% 30%;
 }
-.ry-tex .ry-shot img {
-  object-position: 30% 30%;
+.ry-main .ry-shot-pm img {
+  object-position: 50% 25%;
 }
-.ry-is-pm .ry-tex img {
-  filter: brightness(0.8);
+/* the detail crops: the lotion on the arm (Morning), the hand at the cheek (Night) */
+.ry-tex .ry-shot-am picture {
+  transform: scale(1.35);
+  transform-origin: 50% 42%;
+}
+.ry-tex .ry-shot-am img {
+  object-position: 50% 42%;
+}
+.ry-tex .ry-shot-pm picture {
+  transform: scale(1.5);
+  transform-origin: 56% 72%;
+}
+.ry-tex .ry-shot-pm img {
+  object-position: 50% 60%;
+}
+/* Night's photographs get a warm matte grade: warmer, a little softer, and the
+   blacks lifted towards cocoa so they sit in the taupe (CSS only, files unchanged) */
+.ry-shot-pm img {
+  filter: sepia(0.28) saturate(0.82) contrast(0.94);
+}
+.ry-shot-pm::before,
+.ry-shot-pm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ry-shot-pm::before {
+  background: #4c3a33;
+  mix-blend-mode: lighten;
+}
+.ry-shot-pm::after {
+  background: #b98b72;
+  mix-blend-mode: soft-light;
 }
 
-/* the words: a small kicker, one headline, one paragraph, one quiet line */
-.ry-seq {
-  max-width: 25em;
+/* the words: one short line and the step count, cross-fading between the halves */
+.ry-swap {
+  display: grid;
 }
-.ry-head2 {
-  margin: 0;
-  font-size: clamp(36px, 3.6vw, 54px);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  color: var(--ry-fg);
+.ry-v {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+.ry-v.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    visibility 0s;
 }
 .ry-body-t {
-  margin: 28px 0 0;
-  max-width: 24em;
-  font-size: 18.5px;
+  margin: 0;
+  max-width: 22em;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--ry-2);
   text-wrap: pretty;
+  transition: color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-
-/* the signature, bottom left: a small brand line under the pictures */
-.ry-sign {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-top: clamp(64px, 6vw, 96px);
-}
-.ry-sign-l {
-  display: grid;
-  gap: 8px;
-}
-/* the step count, bottom right: small, but meant to be read */
-.ry-sign-n {
-  font-size: 13px;
+.ry-n {
+  margin: 24px 0 0;
+  padding-bottom: 1px;
+  font-size: 12px;
   font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.14em;
-  color: var(--ry-fg);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.ry-sign-t {
-  font-size: 14px;
-  font-weight: 300;
-  font-style: italic;
   color: var(--ry-2);
+  transition: color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (max-width: 1100px) and (min-width: 801px) {
-  .ry-body {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 0.6fr) minmax(0, 4.4fr);
-  }
-  .ry-pics {
-    padding-left: 0;
-  }
-  .ry-main {
-    width: 64%;
-  }
-  .ry-tex {
-    left: 60%;
-    width: 34%;
-  }
-}
-/* phones: one screen. Title and tabs share a row; the two photographs keep their
-   overlap but take their size from the screen's height (the words below them need
-   about 500px), so heading, pictures, copy and sign-off are seen together. */
-@media (max-width: 800px) {
+/* phones: headline on two lines, the tray, the pair (62 / 38, bottoms aligned),
+   then the line and the step count under both photographs */
+@media (max-width: 600px) {
   .ry {
-    --ry-mw: clamp(150px, calc((100svh - 500px) / 1.5), 60%);
-    padding-top: 104px;
-    padding-bottom: 40px;
+    padding: 104px var(--m) 64px;
   }
-  .ry-head {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
+  :root.v3 .ry .ry-title {
+    font-size: 32px;
+  }
+  .ry-br {
+    display: inline;
   }
   .ry-switch {
-    gap: 20px;
+    margin-top: 24px;
   }
   .ry-body {
-    display: block;
-    margin-top: 40px;
-  }
-  /* the portrait on the left, the detail higher and over its right edge */
-  .ry-pics {
-    padding: calc(var(--ry-mw) * 0.25) 0 0;
-  }
-  .ry-main {
-    width: var(--ry-mw);
-  }
-  .ry-tex {
-    left: calc(var(--ry-mw) * 0.9);
-    right: auto;
-    width: calc(var(--ry-mw) * 0.62);
+    grid-template-columns: 62fr 38fr;
+    column-gap: 12px;
+    align-items: end;
+    margin-top: 32px;
   }
   .ry-side {
-    padding-top: 40px;
+    display: contents;
   }
-  .ry-seq {
-    padding-right: 0;
+  .ry-main {
+    aspect-ratio: auto;
+    height: 360px;
+    grid-row: 1;
+  }
+  .ry-tex {
+    aspect-ratio: auto;
+    height: 210px;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ry-words {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    padding-top: 32px;
   }
   .ry-body-t {
-    margin-top: 18px;
-    font-size: 16px;
+    max-width: none;
+    font-size: 15px;
     line-height: 1.6;
   }
-  /* the sign-off stays with the copy above it */
-  .ry-sign {
-    margin-top: 48px;
+  .ry-n {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 370px) {
+  :root.v3 .ry .ry-title {
+    font-size: 28px;
+  }
+  .ry-main {
+    height: 330px;
+  }
+  .ry-tex {
+    height: 190px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .ry,
+  .ry-title,
+  .ry-switch,
+  .ry-sw,
+  .ry-v,
+  .ry-v.is-on,
+  .ry-body-t,
+  .ry-n,
   .ry-shot,
   .ry-shot.is-on,
   .ry-shot img,
