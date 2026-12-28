@@ -119,6 +119,10 @@ export function YourRoutine() {
               <p className="ry-n ry-swap">{swap((x) => `${count(x)} steps`)}</p>
             </div>
           </div>
+          {/* the step count again, oversized and quiet, in the open space on wide screens */}
+          <p className="ry-big ry-swap" aria-hidden>
+            {swap((x) => String(count(x)).padStart(2, '0'))}
+          </p>
         </motion.div>
       </div>
     </section>

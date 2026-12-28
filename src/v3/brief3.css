@@ -3,19 +3,21 @@
 
 /* ───────────── 02 · Your routine: a morning and a night ─────────────
    One headline, the Morning / Night tray, two photographs side by side (a large
-   portrait, a smaller detail), one short line and the step count. Morning is warm
-   ivory; Night turns warm taupe and cocoa, with a soft matte grade on its photos. */
+   portrait, a smaller detail), one short line and the step count. Morning is a clean
+   warm white; Night turns warm taupe and cocoa, with a soft matte grade on its photos.
+   One section-gap of page white above the band keeps it from butting into the shelf. */
 .ry {
-  --ry-bg: #f6f3ef;
+  --ry-bg: #faf8f5;
   --ry-fg: var(--ink);
   --ry-2: #737373;
-  --ry-tray: #ebe5de;
+  --ry-tray: #eeeae5;
   --ry-tab: rgba(16, 15, 13, 0.45);
   --ry-chip: #fff;
   --ry-chip-fg: var(--ink);
   padding: clamp(112px, 11vw, 176px) var(--m) clamp(64px, 8.4vw, 120px);
   background: var(--ry-bg);
   color: var(--ry-fg);
+  margin-top: var(--sec-y);
   overflow-x: clip;
   transition: background-color 1.1s cubic-bezier(0.22, 1, 0.36, 1), color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -223,11 +225,90 @@
   transition: color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* desktop and tablet: a more compact composition. The large photograph is about as
+   wide as the headline (500 × 620 at full width), the small one 310 × 390, and the
+   section's padding and gaps are tighter, so heading, tray, pair and words read as one
+   contained block (about 1020px tall at 1440 instead of 1310). Heading and tray read as
+   one group (24px), the pair opens a clear step below (56px), and the top padding allows
+   for the space the headline's line box adds above its capitals, so the optical top and
+   bottom margins match. The small photograph and its words drop as one stack, so the
+   large photograph, the step count and the 04 / 03 baseline all end on one line. */
+@media (min-width: 601px) {
+  .ry {
+    padding-top: clamp(88px, 7.4vw, 106px);
+    padding-bottom: clamp(88px, 8.4vw, 120px);
+  }
+  .ry-switch {
+    margin-top: 24px;
+  }
+  .ry-body {
+    grid-template-columns: 500fr 310fr;
+    column-gap: clamp(40px, 5.6vw, 80px);
+    max-width: 890px;
+    margin-top: 56px;
+  }
+  .ry-main {
+    aspect-ratio: 500 / 620;
+  }
+  .ry-tex {
+    aspect-ratio: 310 / 390;
+  }
+  .ry-side {
+    justify-content: flex-end;
+  }
+  .ry-words {
+    margin-top: 0;
+    padding-top: 28px;
+  }
+  .ry-body-t {
+    max-width: none;
+  }
+  .ry-n {
+    margin-top: 16px;
+  }
+}
+/* the oversized step number (04 / 03): Instrument Serif, low contrast, only where the
+   open space to the right of the pair is wide enough */
+.ry-big {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .ry-in {
+    container-type: inline-size;
+  }
+  .ry-body {
+    position: relative;
+  }
+  .ry-big {
+    display: grid;
+    position: absolute;
+    margin: 0;
+    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+    font-weight: 400;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+    pointer-events: none;
+    transition: color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    /* right-aligned to the content edge, its baseline on the large photograph's bottom line;
+       it shrinks below 1440 so it always keeps 80px clear of the small photograph */
+    right: calc(100% - 100cqw);
+    bottom: -0.035em;
+    font-size: min(340px, calc((100cqw - 970px) / 0.82));
+    color: var(--ry-fg);
+    opacity: 0.08;
+    text-align: right;
+  }
+}
 /* phones: headline on two lines, the tray, the pair (62 / 38, bottoms aligned),
    then the line and the step count under both photographs */
 @media (max-width: 600px) {
   .ry {
-    padding: 104px var(--m) 64px;
+    /* even optical margins (the headline's line box adds ~6px above its capitals) */
+    padding: 88px var(--m) 88px;
+    /* the next section's headline opens only 64px down on phones: make the room under
+       the band one full section-gap, matching the room above it */
+    margin-bottom: calc(var(--sec-y) - 64px);
   }
   :root.v3 .ry .ry-title {
     font-size: 32px;
@@ -236,13 +317,13 @@
     display: inline;
   }
   .ry-switch {
-    margin-top: 24px;
+    margin-top: 20px;
   }
   .ry-body {
     grid-template-columns: 62fr 38fr;
     column-gap: 12px;
     align-items: end;
-    margin-top: 32px;
+    margin-top: 40px;
   }
   .ry-side {
     display: contents;
@@ -262,7 +343,7 @@
     grid-column: 1 / -1;
     grid-row: 2;
     margin: 0;
-    padding-top: 32px;
+    padding-top: 24px;
   }
   .ry-body-t {
     max-width: none;
@@ -270,7 +351,7 @@
     line-height: 1.6;
   }
   .ry-n {
-    margin-top: 18px;
+    margin-top: 16px;
   }
 }
 @media (max-width: 370px) {
