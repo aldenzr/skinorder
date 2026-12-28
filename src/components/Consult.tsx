@@ -228,6 +228,11 @@ function Panel({ init }: { init: ConsultOpen }) {
 function Visual({ index, dir, drip }: { index: number; dir: number; drip?: Product }) {
   const q = QUESTIONS[index]
   const v3 = isV3()
+  // v3: the other photos wait until the one on screen has loaded, so they never slow the first photo down;
+  // then they load one at a time, the next question's first
+  const [shown, setShown] = useState(false)
+  const [warmed, setWarmed] = useState(0)
+  const ahead = [...QUESTIONS.slice(index + 1), ...QUESTIONS.slice(0, index).reverse()]
   return (
     <div className={`cs-visual step-${q.step}`}>
       <AnimatePresence initial={false}>
@@ -246,15 +251,23 @@ function Visual({ index, dir, drip }: { index: number; dir: number; drip?: Produ
             animate={{ scale: 1 }}
             transition={{ duration: v3 ? 0.65 : 1.4, ease: EASE }}
           >
-            <Img k={q.img} sizes="(max-width: 900px) 100vw, 42vw" alt={q.imgAlt} priority={v3 || index === 0} />
+            <Img k={q.img} sizes="(max-width: 900px) 100vw, 42vw" alt={q.imgAlt} priority={v3 || index === 0} onLoad={v3 ? () => setShown(true) : undefined} />
           </motion.div>
         </motion.div>
       </AnimatePresence>
       {/* v3: the other questions' photos load in the background, so each one is ready when its wipe starts */}
-      {v3 && (
+      {v3 && shown && (
         <div hidden>
-          {QUESTIONS.filter((x) => x.id !== q.id).map((x) => (
-            <Img key={x.id} k={x.img} sizes="(max-width: 900px) 100vw, 42vw" alt="" loading="eager" />
+          {ahead.slice(0, warmed + 1).map((x, i) => (
+            <Img
+              key={x.id}
+              k={x.img}
+              sizes="(max-width: 900px) 100vw, 42vw"
+              alt=""
+              loading="eager"
+              fetchPriority="low"
+              onLoad={() => setWarmed((n) => Math.max(n, i + 1))}
+            />
           ))}
         </div>
       )}
