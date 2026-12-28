@@ -1,267 +1,197 @@
-/* ───────────── Our promise: tilted oval + floating cards ───────────── */
-.op {
+/* ───────────── From the counter · "Four" ─────────────
+   The quote, a portrait plate, and the word "four" crossing into the plate, where a
+   white copy of the word (clipped to the plate) takes over. One promise per letter below.
+
+   Desktop is one screen, set on the site's 12-column grid:
+     · the quote, columns 1–6, top
+     · the plate, columns 7–12, from the top down to the promises
+     · "four", from column 4, its baseline just above the plate's foot; the f and o sit
+       on the page, the u splits at the plate's edge, the r is white on the photograph
+     · the four promises, one per three columns, so O · 02 starts under the word and
+       U · 03 under the plate's edge
+   The plate is set as insets of the stage (--t --r --b --l), so the clip on the white
+   copy always matches it. Sharp corners only. */
+
+:root.v3 section.o4 {
+  container-type: inline-size;
   overflow: hidden;
-  padding-bottom: clamp(60px, 7vw, 110px);
+  display: grid;
+  box-sizing: border-box;
+  /* one screen: the fixed bar (scrolled height) plus the same air above as below */
+  --air: clamp(28px, 4.6svh, 52px);
+  min-height: min(100svh, 1040px);
+  padding-top: calc(var(--nav-bar-s) + var(--air));
+  padding-bottom: var(--air);
 }
-.op .o-h2 {
-  margin-top: 30px;
+.o4-in {
+  /* W: the content column; the word is sized from it and from the screen's height */
+  --W: min(100cqw, 1360px);
+  --F: min(calc(var(--W) * 0.24), 38svh);
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* head · the word's row (never shorter than the word, so it can't meet the quote) · promises */
+  grid-template-rows: auto minmax(calc(var(--F) * 0.86), 1fr) auto;
+  column-gap: 20px;
 }
-.op-stage {
+
+.o4-head {
+  grid-column: 1 / 7;
+  grid-row: 1;
   position: relative;
-  max-width: 1440px;
-  margin: clamp(40px, 5vw, 70px) auto 0;
-  height: clamp(760px, 66vw, 960px);
+  z-index: 3;
 }
-.op-oval {
-  position: absolute;
-  left: 52%;
-  top: 50%;
-  width: min(1040px, 74vw);
-  aspect-ratio: 1.82;
-  margin-left: calc(min(1040px, 74vw) / -2);
-  margin-top: calc(min(1040px, 74vw) / -3.64);
-  border-radius: 50%;
-  overflow: hidden;
-  background: radial-gradient(60% 70% at 50% 40%, #f5ede5, #ece0d4);
-  will-change: transform;
+/* keeps the room the removed label took (one 11px line and its gap), so the quote stays put */
+.o4-head::before {
+  content: '\200b';
+  display: block;
+  margin: 0 0 clamp(16px, 2.4svh, 26px);
+  font-size: 11px;
 }
-/* a cutout of Noor stands inside the oval: her head sits clear, and the oval's edge crops her arms and body */
-.op-photo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 40%;
-  aspect-ratio: 1639 / 2596;
-  translate: -50% -38%;
+/* the quote keeps the site's section-heading type; only its alignment is local */
+.o4 .o4-q {
+  margin: 0;
+  text-align: left;
+  max-width: 13em;
 }
-.op-photo-in {
+
+.o4-stage {
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+  position: relative;
+  /* the plate: columns 7–12, the stage's full height */
+  --t: 0%;
+  --r: 0%;
+  --b: 0%;
+  --l: calc(50% + 10px);
+}
+.o4-word {
   position: absolute;
   inset: 0;
+  margin: 0;
+  pointer-events: none;
 }
-.op-photo picture,
-.op-photo img {
+.o4-word span {
+  position: absolute;
+  /* the f's ink starts 0.03em in, so the word's ink starts exactly on column 4 */
+  left: calc(25% + 5px - 0.03em);
+  /* line-height 1 puts the baseline 0.85em down the line box: baseline 0.06em above the foot */
+  bottom: calc(var(--F) * -0.09);
+  font-family: var(--sans);
+  font-weight: 200;
+  font-size: var(--F);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.o4-word.is-on {
+  z-index: 2;
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l));
+}
+.o4-word.is-on span {
+  color: #fff;
+}
+.o4-plate {
+  position: absolute;
+  inset: var(--t) var(--r) var(--b) var(--l);
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 0;
+  background: #b48a6a;
+}
+.o4-photo,
+.o4-photo picture {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
 }
-.op-line {
-  position: absolute;
-  right: 6%;
-  top: -40px;
-  width: 260px;
-  height: 420px;
-  overflow: visible;
-  pointer-events: none;
-}
-.op-line path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-.op-float {
-  position: absolute;
-  z-index: 3;
-  will-change: transform;
-  pointer-events: none;
-}
-.op-float img {
+.o4-photo img {
   display: block;
+  width: 100%;
   height: 100%;
-  width: auto;
-}
-.op-float picture {
-  display: block;
-  height: 100%;
-}
-.op-float-1 {
-  right: 13%;
-  top: 2%;
-  height: clamp(150px, 14vw, 210px);
-}
-.op-float-2 {
-  left: 36%;
-  bottom: -2%;
-  height: clamp(120px, 11vw, 170px);
-}
-.op-bob {
-  display: block;
-  height: 100%;
-  animation: op-bob 6s ease-in-out infinite alternate;
-}
-.op-bob-2 {
-  animation-duration: 7.5s;
-  animation-delay: -2s;
-}
-@keyframes op-bob {
-  from {
-    transform: translate3d(0, -8px, 0) rotate(-3deg);
-  }
-  to {
-    transform: translate3d(0, 10px, 0) rotate(3deg);
-  }
-}
-.op-card {
-  position: absolute;
-  z-index: 2;
-  width: clamp(196px, 15.5vw, 240px);
-  will-change: transform;
-}
-.op-card-in {
-  background: #f4f4f4;
-  border-radius: 18px;
-  padding: 20px 22px 24px;
-  text-align: center;
-  transition: transform 0.6s var(--ease), background 0.4s;
-}
-.op-card-in:hover {
-  transform: translateY(-6px);
-  background: #f0eef3;
-}
-.op-icon {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ink);
-}
-.op-icon svg {
-  width: 26px;
-  height: 26px;
-}
-.op-card h3 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-.op-card p {
-  margin: 10px 0 0;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: #3f3f3f;
-}
-.op-card-1 {
-  left: 3%;
-  top: 16%;
-}
-.op-card-2 {
-  left: 23%;
-  top: -2%;
-}
-.op-card-3 {
-  right: 3%;
-  top: 50%;
-}
-.op-card-4 {
-  left: 9%;
-  top: 64%;
-}
-.op-credit {
-  text-align: right;
-  max-width: 1440px;
-  margin: 14px auto 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .op-bob {
-    animation: none;
-  }
+  object-fit: cover;
+  object-position: 40% 32%;
 }
 
-/* tablets and phones: the oval on top, the cards as a stack that overlaps its lower edge */
-/* phones and tablets: one screen. The quote, Noor's portrait in its oval and
-   the four promises are seen together: the oval takes its size from the height
-   the words and cards leave (~500px), and the promises sit two by two. */
-@media (max-width: 900px) {
-  .op {
-    /* the oval is tilted: it shows about 1.06x its width in height, a quarter of its
-       width above and below its own box */
-    --ov: clamp(56vw, calc((100svh - 500px) / 1.06), 104vw);
-  }
-  .op-stage {
-    height: auto;
-    margin-top: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .op-oval {
-    position: relative;
-    left: auto;
-    top: auto;
-    margin: calc(var(--ov) * 0.256) 0 calc(var(--ov) * 0.256 - 40px);
-    width: var(--ov);
-    flex: none;
-  }
-  .op-line {
-    display: none;
-  }
-  .op-float-1 {
-    right: max(var(--m), calc(50% - var(--ov) * 0.5));
-    top: 0;
-    height: calc(var(--ov) * 0.3);
-  }
-  .op-float-2 {
-    left: max(var(--m), calc(50% - var(--ov) * 0.5));
-    top: calc(var(--ov) * 0.4);
-    bottom: auto;
-    height: calc(var(--ov) * 0.24);
-  }
-  /* the four promises as a quiet two-by-two list under hairlines, clear of the oval:
-     no grey boxes competing with the portrait */
-  .op-cards {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 20px;
-    width: 100%;
-    max-width: 560px;
-    margin-top: 40px; /* the oval's own margin leaves 40px under it: this keeps the list clear of its foot */
-    /* the section clips its overflow: room below, so each row rising into place is seen (and revealed) */
-    padding-bottom: 40px;
-  }
-  .op-card {
-    position: relative;
-    inset: auto;
-    width: auto;
-    transform: none !important; /* no parallax once the cards are stacked */
-  }
-  .op-card-in {
+/* one promise per letter: f · o · u · r, each three columns wide */
+.o4-letters {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  list-style: none;
+  margin: clamp(26px, 4.4svh, 46px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 20px; /* breaks the rule between columns, on the grid's own gutters */
+}
+.o4-letters li {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+.o4-l {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.o4-letters h3 {
+  margin: 0;
+  max-width: 14em;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+/* phones: a flowing composition, not one screen. Quote, then the plate (indented from the
+   left, like the desktop plate is from the centre), the word on the page at the left
+   crossing into it, then the promises two by two. */
+@media (max-width: 760px) {
+  :root.v3 section.o4 {
     display: block;
-    height: 100%;
-    padding: 12px 0 0;
-    background: none;
-    border-top: 1px solid rgba(26, 24, 22, 0.16);
-    text-align: left;
+    min-height: 0;
+    padding-top: var(--sec-y);
+    padding-bottom: clamp(48px, 13vw, 64px);
   }
-  .op-card-in:hover {
-    transform: none;
-    background: none;
+  .o4-in {
+    --W: 100cqw;
+    --F: calc(var(--W) * 0.42);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
   }
-  .op-card h3 {
-    font-size: 15px;
-    line-height: 1.3;
-    text-wrap: balance;
+  .o4-head {
+    grid-column: 1;
   }
-}
-@media (max-width: 380px) {
-  .op-card h3 {
-    font-size: 14px;
+  .o4 .o4-q {
+    max-width: 12em;
   }
-}
-/* short phones: the quote a step smaller so the four promises stay on screen */
-@media (max-width: 900px) and (max-height: 720px) {
-  :root.v3 .op .op-q {
-    font-size: 30px;
+  .o4-stage {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 30px;
+    height: calc(var(--W) * 1.14);
+    --l: 22%;
   }
-  :root.v3 .op .op-who {
-    margin-top: 14px;
+  .o4-word span {
+    left: -0.03em;
+  }
+  .o4-photo img {
+    object-position: 42% 24%;
+  }
+  .o4-letters {
+    grid-column: 1;
+    margin-top: 30px;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 26px;
+  }
+  .o4-letters h3 {
+    font-size: 16px;
   }
 }
