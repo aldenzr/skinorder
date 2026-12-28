@@ -50,7 +50,8 @@ export function OurPromise() {
       >
         <div className="o4-head">
           <Say id="o4-title" className="o4-q">
-            “Not more products. The right four, in the right order.”
+            Skincare that<br />
+            asks very little.
           </Say>
         </div>
 
