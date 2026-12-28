@@ -180,9 +180,11 @@ const FACTS = [
    the side pair level with the tube, the lower pair under it */
 const ARC = {
   desk: [[-30, -11], [-15, 25], [15, 25], [30, -11]] as const,
-  phone: [[-29, 5], [-16, 27], [16, 27], [29, 5]] as const,
+  // phones: a staggered pinwheel round the centred tube, opened out to the edges - Cleanse upper left, Gel upper
+  // right, Size lower left, Morning and night lower right (order of FACTS: Cleanse, Gel, Morning and night, Size)
+  phone: [[-13, -26], [30, -13], [12, 26], [-30, 15]] as const,
 }
-const TUBE_Y = { desk: -14, phone: -17 } // where the tube sits (vh) while the facts are out
+const TUBE_Y = { desk: -14, phone: 4 } // where the tube sits (vh) while the facts are out
 
 function Fact({ p, i, phone, still }: { p: MotionValue<number>; i: number; phone: boolean; still: boolean }) {
   const [fx, fy] = (phone ? ARC.phone : ARC.desk)[i]
