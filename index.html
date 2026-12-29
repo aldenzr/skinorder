@@ -42,6 +42,9 @@
     </script>
   </head>
   <body>
+    <!-- the opening's first frame, painted before any script (Intro.tsx takes over) -->
+    <div id="intro-veil" style="position:fixed;inset:0;z-index:2147483001;background:#8a786d"></div>
+    <script>if (/[?&]intro=0/.test(location.search)) document.getElementById('intro-veil').remove()</script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

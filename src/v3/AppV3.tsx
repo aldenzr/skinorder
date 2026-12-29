@@ -8,6 +8,7 @@ import { Consult } from '../components/Consult'
 import { Header3 } from './Header3'
 import { Hero3 } from './Hero3'
 import { HeroCard } from './HeroCard'
+import { Intro } from './Intro' // the opening sequence
 
 // the earlier orbit hero stays reachable at ?orbit
 const ORBIT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('orbit')
@@ -62,6 +63,7 @@ export default function AppV3() {
           <ReviewsStrip />
         </main>
         <Footer3 />
+        <Intro />
         <CartDrawer />
         <Consult />
       </StoreProvider>
