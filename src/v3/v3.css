@@ -243,25 +243,6 @@
   gap: 34px;
   font-size: 15px;
 }
-.o-links > a {
-  position: relative;
-}
-.o-links > a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.4s var(--ease);
-}
-.o-links > a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
 /* the nav pill: same size as Find your routine */
 .o-links .o-pill {
   margin-left: 6px;
@@ -343,6 +324,8 @@
     --nav-h: 84px;
     --nav-bar: 68px;
     --nav-bar-s: 60px;
+    /* a menu link lands its section right under the scrolled bar, so nothing of the section above shows in a gap */
+    scroll-padding-top: var(--nav-bar-s);
   }
 }
 
