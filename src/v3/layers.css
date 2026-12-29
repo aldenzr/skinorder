@@ -1,0 +1,419 @@
+/* Prototype · Layers (?layers). Inherits the Your routine band: colours, headline, tray. */
+:root.v3 .ry.ly {
+  --ly-card: #fff;
+  --ly-line: rgba(16, 15, 13, 0.1);
+  --ly-2: #737373;
+  display: block;
+  min-height: 0;
+  padding: 0 var(--m);
+  /* one screen, plus room for each layer to be set down */
+  height: calc(100svh + (var(--ly-n) - 1) * 78svh);
+  overflow: visible;
+}
+:root.v3 .ry.ly.ry-is-pm {
+  --ly-card: #86716a;
+  --ly-line: rgba(247, 239, 233, 0.16);
+  --ly-2: rgba(247, 239, 233, 0.72);
+}
+.ly-stick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* clip only below and to the sides: the plates rise in from the screen's foot */
+  box-sizing: border-box;
+  padding: calc(var(--nav-bar-s) + clamp(28px, 5svh, 64px)) 0 clamp(28px, 5svh, 64px);
+}
+.ly-in {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+}
+.ly-copy {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ly-body {
+  margin: 28px 0 0;
+  max-width: 26em;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--ly-2);
+  transition: color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* the step on top: one quiet line at the foot of the column */
+.ly-now {
+  margin-top: auto;
+  display: grid;
+  width: 100%;
+  max-width: 26em;
+  border-top: 1px solid var(--ly-line);
+  padding-top: 16px;
+}
+.ly-line {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ly-line.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+.ly-k {
+  display: inline-block;
+  min-width: 2.4em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  color: var(--ly-2);
+}
+.ly-stage {
+  grid-column: 7 / 13;
+  position: relative;
+  height: 100%;
+}
+.ly-plate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+/* two shadows, cross-faded: long and soft while the plate is lifted, close once it rests */
+.ly-sh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ly-sh-lift {
+  box-shadow: 0 40px 80px -24px rgba(40, 28, 20, 0.28), 0 18px 36px -18px rgba(40, 28, 20, 0.18);
+}
+.ly-sh-sit {
+  box-shadow: 0 -1px 0 rgba(40, 28, 20, 0.05), 0 10px 24px -14px rgba(40, 28, 20, 0.16);
+}
+.ly-face {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ly-card);
+  overflow: hidden;
+  transition: background-color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ly-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--ly-line);
+  font-size: var(--fs-body);
+}
+.ly-no {
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  color: var(--ly-2);
+}
+.ly-name {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.ly-prod {
+  margin-left: auto;
+  font-size: var(--fs-small);
+  color: var(--ly-2);
+}
+.ly-img {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+.ly-imgin {
+  position: absolute;
+  inset: -6% 0 0;
+}
+.ly-imgin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ly-imgin img {
+  filter: var(--ly-g, sepia(0));
+}
+/* Night: v2's grade on top of each texture's own */
+.ry-is-pm .ly-imgin img {
+  filter: var(--ly-g, sepia(0)) saturate(0.85) brightness(0.92);
+}
+.ly-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--ry-bg);
+  pointer-events: none;
+}
+
+/* phones: headline and tray above, the stack fills the rest of the screen, the step line under it */
+@media (max-width: 900px) {
+  :root.v3 .ry.ly {
+    height: calc(100svh + (var(--ly-n) - 1) * 70svh);
+  }
+  .ly-stick {
+    padding: calc(var(--nav-bar-s) + 24px) 0 20px;
+  }
+  .ly-in {
+    display: flex;
+    flex-direction: column;
+  }
+  .ly-copy {
+    display: contents;
+  }
+  :root.v3 .ry.ly .ry-title {
+    font-size: 32px;
+  }
+  .ry.ly .ry-br {
+    display: inline;
+  }
+  .ry.ly .ry-switch {
+    margin-top: 18px;
+  }
+  .ry.ly .ly-body {
+    display: none;
+  }
+  .ly-stage {
+    order: 4;
+    flex: 1;
+    margin-top: 18px;
+  }
+  /* the step line sits above the stack, so a rising plate never crosses it */
+  .ly-now {
+    order: 3;
+    margin-top: 20px;
+    max-width: none;
+    padding-top: 12px;
+    min-height: 3em;
+  }
+  .ly-line {
+    font-size: 14px;
+  }
+  .ly-head {
+    gap: 12px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}
+
+/* reduced motion: no pinning; the four plates simply sit one under another */
+:root.v3 .ry.ly.ly-still {
+  height: auto;
+  padding-top: clamp(88px, 11vw, 176px);
+  padding-bottom: clamp(64px, 8.4vw, 120px);
+}
+.ly-still .ly-stick {
+  position: static;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+}
+.ly-still .ly-stage {
+  display: grid;
+  gap: 16px;
+  height: auto;
+}
+.ly-still .ly-plate {
+  position: relative;
+}
+.ly-still .ly-sh-lift,
+.ly-still .ly-now {
+  display: none;
+}
+
+/* ───────── v2: motion refinements (scoped to .ly2) ───────── */
+/* Morning / Night: one quicker, softer curve for the band and its words */
+:root.v3 .ry.ly2,
+:root.v3 .ry.ly2 .ry-title,
+.ly2 .ly-body,
+.ly2 .ly-k,
+.ly2 .ly-now {
+  transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1), color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly2 .ly-switch {
+  transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* the chip slides (shared layout); the words over it only change colour */
+.ly2 .ly-switch .ry-sw {
+  position: relative;
+  background: transparent;
+  transition: color 0.3s ease 0.06s;
+}
+.ly-chip {
+  position: absolute;
+  inset: 0;
+  background: var(--ry-chip);
+  transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly-sw-t {
+  position: relative;
+}
+/* the line under the headline: the old one leaves quickly, the new one arrives just after */
+.ly-x {
+  display: grid;
+}
+.ly-x > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly-x > span.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease 0.2s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* the step line keeps its crossfade, a little shorter so fast scrolling never stacks two lines */
+.ly2 .ly-line {
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly2 .ly-line.is-on {
+  transition-delay: 0.05s;
+}
+/* the plate's own layer (Protect leaves and returns on it) */
+.ly-hold {
+  position: absolute;
+  inset: 0;
+}
+/* plates: colour, line and grade change with a short stagger (delays set inline, top first) */
+.ly2 .ly-face {
+  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly2 .ly-head,
+.ly2 .ly-no,
+.ly2 .ly-name {
+  transition: color 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly2 .ly-imgin img {
+  transition: filter 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly2 .ly-veil {
+  transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly2 .ly-plate {
+  backface-visibility: hidden;
+}
+
+/* reduced motion: no pin, no travel; Morning / Night is a short plain fade */
+.ly2.ly-still .ly-hold {
+  position: relative;
+  height: 100%;
+}
+.ly2.ly-still .ly-plate[aria-hidden='true'] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.v3 .ry.ly2,
+  .ly2 *,
+  .ly2 .ly-x > span,
+  .ly2 .ly-x > span.is-on {
+    transition-duration: 0.2s !important;
+    transition-delay: 0s !important;
+    transform: none !important;
+  }
+}
+
+/* words dip around the colour change: out by 0.18 s, colour snaps at 0.22 s while unseen,
+   back in by 0.6 s. Two identical keyframes, alternated, so each switch restarts the dip. */
+@keyframes ly-dip-a {
+  0% { opacity: 1; }
+  30%, 42% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes ly-dip-b {
+  0% { opacity: 1; }
+  30%, 42% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.ly-dip-a .ry-title,
+.ly-dip-a .ly-now,
+.ly-dip-a .ly-no,
+.ly-dip-a .ly-name {
+  animation: ly-dip-a 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ly-dip-b .ry-title,
+.ly-dip-b .ly-now,
+.ly-dip-b .ly-no,
+.ly-dip-b .ly-name {
+  animation: ly-dip-b 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+:root.v3 .ry.ly2 .ry-title,
+.ly2 .ly-now,
+.ly2 .ly-k,
+.ly2 .ly-line,
+.ly2 .ly-no,
+.ly2 .ly-name {
+  transition-property: opacity, transform, border-color, color;
+  transition-duration: 0.3s, 0.45s, 0.7s, 0s;
+  transition-delay: 0s, 0s, 0s, 0.22s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ly2 .ry-title,
+  .ly2 .ly-now,
+  .ly2 .ly-no,
+  .ly2 .ly-name {
+    animation: none !important;
+  }
+}
+
+/* ───────── v6: Morning → Night on scroll ─────────
+   The same distance per plate as v2 (78svh desktop, 70svh phones; 206 / 185svh for the build),
+   plus a short morning rest (40 / 36svh) and Night's own stretch (80 / 72svh). The parts in
+   Layers.tsx (P0, P1, TURN) are fractions of these totals: 336svh and 301svh of scroll. */
+:root.v3 .ry.ly.ly6 {
+  height: calc(100svh + 336svh);
+}
+@media (max-width: 900px) {
+  :root.v3 .ry.ly.ly6 {
+    height: calc(100svh + 301svh);
+  }
+}
+:root.v3 .ry.ly.ly6.ly-still {
+  height: auto;
+}
+
+/* ───────── v7: two sequences (Morning 01–04, Night 01–03): 358svh of scroll, phones 322svh ───────── */
+:root.v3 .ry.ly.ly7 {
+  height: calc(100svh + 358svh);
+}
+@media (max-width: 900px) {
+  :root.v3 .ry.ly.ly7 {
+    height: calc(100svh + 322svh);
+  }
+}
+:root.v3 .ry.ly.ly7.ly-still {
+  height: auto;
+}
+
+/* v8: separate Morning and Night photographs. The Night grade is baked into its files, so the
+   v2 Night filter no longer applies; the Night image fades in over the Morning one instead. */
+.ly-imgin img.ly-pm-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.ry-is-pm .ly-imgin img {
+  filter: var(--ly-g, sepia(0));
+}
+.ry-is-pm .ly-imgin img.ly-pm-img {
+  opacity: 1;
+}
+.ly2 .ly-imgin img.ly-pm-img {
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}

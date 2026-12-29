@@ -17,7 +17,8 @@ import { Shelf3 } from './Shop3'
 import { HowItWorks } from './HowItWorks'
 import { Editorial } from './Editorial'
 import { OurPromise } from './Promise'
-import { YourRoutine } from './Brief3'
+// YourRoutine (./Brief3) is kept in the code but no longer shown; Layers replaces it as Section 02.
+import { Layers } from './Layers'
 import './v3.css'
 import './sections3.css'
 import './overlays3.css'
@@ -54,7 +55,7 @@ export default function AppV3() {
         <main id="main">
           {ORBIT ? <Hero3 /> : <HeroCard />}
           <Shelf3 />
-          <YourRoutine />
+          <Layers />
           <Editorial />
           <HowItWorks />
           <OurPromise />
