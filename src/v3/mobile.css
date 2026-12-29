@@ -9,4 +9,17 @@
     margin-inline: 32px;
     padding-inline: 0;
   }
+  /* bag: easier quantity taps (34 → 40px), the row stays compact; "Remove" gets a taller
+     tap area without moving its text */
+  :root.v3 .qty {
+    height: 40px;
+  }
+  :root.v3 .qty button {
+    width: 40px;
+    height: 40px;
+  }
+  :root.v3 .line-remove {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
 }

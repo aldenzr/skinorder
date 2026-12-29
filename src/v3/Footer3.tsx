@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import wmRaw from "../assets/brand/skinorder-wordmark-nav.svg?raw";
 import { HELP_HREF } from "../data/help";
 import { EASE } from "../lib/Reveal";
+import { HEADING_IN } from "../lib/motion";
 import { useStore } from "../state/store";
 import "./footer3.css";
 
@@ -112,7 +113,9 @@ export function Footer3() {
         {/* top band: the sign-up in columns 1-5; Explore, Help and Follow in 7-12 */}
         <div className="sf-top">
           <div className="sf-sign">
-            <h2 className="sf-title">Letters, now and then</h2>
+            <motion.h2 className="sf-title" {...HEADING_IN}>
+              Letters, now and then
+            </motion.h2>
             {state === "done" ? (
               <p className="sf-done" role="status" tabIndex={-1} ref={doneRef}>
                 Thank you. You're on the list (demo, nothing is sent).

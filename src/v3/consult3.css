@@ -469,3 +469,9 @@
     transform: none;
   }
 }
+
+/* the top bar stays solid white: with its blur off, text scrolling under the 86% white bar
+   showed through it (result screen, long questions on phones) */
+:root.v3 .cs-top {
+  background: #fff;
+}

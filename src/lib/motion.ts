@@ -23,6 +23,17 @@ export const RISE = { s: 12, m: 18, l: 28 } as const
 /** When an entrance fires: once, as soon as half the element is in view. */
 export const VIEW = { once: true, amount: 0.5 } as const
 
+/** Every section heading arrives the same way: a short rise and fade, once, when most of it
+ *  is in view. Spread onto a motion.h2. */
+export const HEADING_IN = {
+  initial: { opacity: 0, y: RISE.m },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.6 },
+  // a little quicker than other entrances: the house curve's long landing makes an 18px rise
+  // feel slow at 0.9s; at 0.7s it reads as settled while the reader's eye arrives
+  transition: { duration: 0.7, ease: EASE },
+} as const
+
 /** The spring between scroll position and scroll-linked motion: it glides with
  *  the page instead of stepping with each wheel notch, and settles without overshoot. */
 export const SCROLL_SPRING = { stiffness: 120, damping: 30, mass: 0.4, restDelta: 0.0005 } as const

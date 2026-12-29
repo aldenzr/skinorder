@@ -1,10 +1,13 @@
+import { motion } from 'motion/react'
 import { Img } from '../lib/Img'
+import { HEADING_IN } from '../lib/motion'
 
 /* ── Section 3 · editorial ────────────────────────────────────
    After the CHARMÉ reference: a white band with the statement set from
    the container's centre line, then three equal portrait plates sharing
    the container's outer edges. Photos are Pexels (free licence) with the
-   Skinorder renders composited in. No motion, no buttons. */
+   Skinorder renders composited in. No buttons; the heading arrives like every
+   section heading (HEADING_IN), the rest stays still. */
 
 const PLATES = [
   { k: 'e/ed-ritual', alt: 'Skinorder Brightening Serum and Gel Cleanser on a sunlit ledge beside a clay vase' },
@@ -18,10 +21,10 @@ export function Editorial() {
       <div className="ed-in">
         <div className="ed-top">
           <div className="ed-copy">
-            <h2 className="ed-h" id="ed-h">
+            <motion.h2 className="ed-h" id="ed-h" {...HEADING_IN}>
               <span>Calm skin,</span>
               <span>kept in order.</span>
-            </h2>
+            </motion.h2>
             <p className="ed-sub">
               <span className="ed-sub-full">
                 Thoughtfully designed skincare essentials for balanced, healthy-

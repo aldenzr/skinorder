@@ -4,7 +4,7 @@ import { CONCERNS, PRODUCTS, STEPS, brandById, money, stepById, type Product, ty
 import { QuickView, type FlyFrom } from '../sections/Shop'
 import { Img, isSquat } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
-import { DUR, GLIDE, VIEW, SCROLL_SPRING } from '../lib/motion'
+import { DUR, GLIDE, VIEW, SCROLL_SPRING, HEADING_IN } from '../lib/motion'
 import { useStore } from '../state/store'
 import { createPortal } from 'react-dom'
 import { HELP_HREF } from '../data/help'
@@ -21,14 +21,7 @@ export function Label({ children }: { children: React.ReactNode }) {
 /** Centred statement that rises in line by line. */
 export function Say({ id, children, className = '' }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
-    <motion.h2
-      id={id}
-      className={'o-h2 ' + className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration: 1, ease: EASE }}
-    >
+    <motion.h2 id={id} className={'o-h2 ' + className} {...HEADING_IN}>
       {children}
     </motion.h2>
   )

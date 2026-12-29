@@ -1532,8 +1532,8 @@
   position: absolute;
   top: 20px;
   right: 20px;
-  width: 40px;
-  height: 40px;
+  width: var(--h-btn, 44px); /* the site's round icon button, as the Bag's and the Consult's close */
+  height: var(--h-btn, 44px);
   border-color: color-mix(in srgb, currentColor 14%, transparent);
   background: #fff;
 }
@@ -1578,7 +1578,7 @@
   max-width: 30em;
   font-size: 16px;
   line-height: 1.55;
-  color: #3d3d3d;
+  color: var(--ink-2); /* the site's description grey */
 }
 /* bottom group: pushed to the foot of the panel */
 :root.v3 .qv-row {
@@ -1619,7 +1619,7 @@
 :root.v3 .qv .qv-actions > * {
   width: 100%;
   min-width: 0;
-  height: 48px;
+  height: var(--h-btn, 44px); /* the site's button height and type (system.css) */
 }
 :root.v3 .qv .qv-actions .btn {
   justify-content: space-between;
@@ -1629,12 +1629,12 @@
 :root.v3 .qv-actions .btn-ghost {
   justify-content: center;
   padding: 0 16px;
-  height: 48px;
-  font: 500 14.5px/1 var(--sans);
+  height: var(--h-btn, 44px);
+  font: 500 var(--fs-btn, 14px)/1 var(--sans);
   letter-spacing: -0.005em;
 }
 :root.v3 .qv .qv-actions .btn {
-  font-size: 14.5px;
+  font-size: var(--fs-btn, 14px);
 }
 :root.v3 .qv-actions .btn-ghost:hover {
   border-color: var(--ink);

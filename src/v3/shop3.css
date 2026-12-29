@@ -94,12 +94,12 @@
   gap: 8px;
   margin-left: 4px;
 }
-/* subtle outline arrows, the o-mini outline at round size */
+/* subtle outline arrows, the o-mini outline at the site's round-button size (44px) */
 .sp-arrow {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: var(--h-btn, 44px);
+  height: var(--h-btn, 44px);
   padding: 0;
   border: 1px solid var(--line-2);
   border-radius: 50%;
@@ -107,7 +107,7 @@
   color: var(--ink);
   font-size: 15px;
   cursor: pointer;
-  transition: border-color 0.25s, background 0.25s, color 0.25s, opacity 0.25s;
+  transition: border-color var(--t-ui), background-color var(--t-ui), color var(--t-ui), opacity var(--t-ui);
 }
 .sp-arrow:hover:not(:disabled) {
   background: var(--btn);
@@ -427,12 +427,9 @@
   -webkit-user-drag: none;
 }
 
-/* the one-line title over the row: Skinorder's heading face at a medium size, in proportion
-   to the cards rather than a section headline; never wraps */
+/* the one-line title over the row: the site's section-heading type (v3.css), like every
+   other section; never wraps */
 :root.v3 .sp .o-h2.sp-title-one {
-  font-size: clamp(28px, 2.5vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
   white-space: nowrap;
   text-wrap: nowrap;
   margin-bottom: 0;
@@ -444,5 +441,5 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: clamp(24px, 2.2vw, 32px);
+  margin-bottom: var(--head-gap); /* section heading → its content, as in every section */
 }

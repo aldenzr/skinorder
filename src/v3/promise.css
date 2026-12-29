@@ -135,10 +135,12 @@
   border-top: 1px solid var(--ink);
 }
 .o4-l {
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  /* the site's small label (system.css): 12px, 0.12em, secondary grey */
+  font-size: var(--fs-label, 12px);
+  font-weight: 500;
+  letter-spacing: var(--ls-label, 0.12em);
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 .o4-letters h3 {
   margin: 0;

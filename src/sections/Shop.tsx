@@ -294,10 +294,10 @@ export function QuickView({ p, onClose, from }: { p: Product; onClose: () => voi
               }}
             >
               {added ? (
-                'Added to cart'
+                'Added to bag'
               ) : (
                 <span>
-                  Add to cart<span className="qv-btn-more"> · {money(p.price)}</span>
+                  Add to bag<span className="qv-btn-more"> · {money(p.price)}</span>
                 </span>
               )}
               <span className="btn-dot">

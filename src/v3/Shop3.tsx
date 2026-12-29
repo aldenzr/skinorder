@@ -5,6 +5,7 @@ import { PRODUCTS, money, stepById, type Product } from '../data/catalog'
 import { QuickView, type FlyFrom } from '../sections/Shop'
 import { Img, isSquat } from '../lib/Img'
 import { EASE } from '../lib/Reveal'
+import { HEADING_IN } from '../lib/motion'
 import { useStore } from '../state/store'
 import './shop3.css'
 
@@ -165,9 +166,9 @@ export function Shelf3() {
       <div className="sp-in">
         <div className="sp-line">
           <div className="sp-head-row">
-            <h2 id="sp-title" className="o-h2 sp-h2 sp-title-one">
+            <motion.h2 id="sp-title" className="o-h2 sp-h2 sp-title-one" {...HEADING_IN}>
               The essentials
-            </h2>
+            </motion.h2>
             <div className="sp-arrows">
               <button type="button" className="sp-arrow sp-prev" onClick={() => slide(-1)} disabled={ends.start} aria-controls="sp-row" aria-label="Previous product">
                 <span aria-hidden>←</span>

@@ -49,7 +49,7 @@ export function CartDrawer() {
             className="cart"
             role="dialog"
             aria-modal="true"
-            aria-label="Your cart"
+            aria-label="Your bag"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -57,9 +57,9 @@ export function CartDrawer() {
           >
             <div className="cart-head">
               <h2 className="serif">
-                Your cart <span className="cart-count">{count}</span>
+                Your bag <span className="cart-count">{count}</span>
               </h2>
-              <button className="cart-x" onClick={() => setCartOpen(false)} aria-label="Close cart">
+              <button className="cart-x" onClick={() => setCartOpen(false)} aria-label="Close bag">
                 <Close />
               </button>
             </div>

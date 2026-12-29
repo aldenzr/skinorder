@@ -242,7 +242,7 @@
   margin-top: 32px;
   font-size: 12px;
   line-height: 1.5;
-  color: var(--ink-3);
+  color: var(--ink-2); /* a disclaimer: quiet, but readable (ink-3 is 2.6:1) */
 }
 :root.v3 .cs-res .cs-note a {
   color: var(--ink-2);
