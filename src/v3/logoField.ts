@@ -146,19 +146,6 @@ function blur(g: Float64Array, W: number, H: number, sigma: number) {
   }
 }
 
-/** a shape with the envelope's outline and the dark spaces blurred by sigma (symbol units), keeping where they are denser than theta */
-function pooled(cov: Float64Array, covE: Float64Array, W: number, H: number, unit: number, sigma: number, theta: number) {
-  const N = W * H
-  const pool = new Float64Array(N)
-  for (let i = 0; i < N; i++) pool[i] = Math.max(0, covE[i] - cov[i])
-  blur(pool, W, H, sigma / unit)
-  const out = new Float64Array(N)
-  for (let i = 0; i < N; i++) out[i] = Math.min(covE[i], 1 - Math.max(0, Math.min(1, (pool[i] - theta) * 12 + 0.5)))
-  return out
-}
-const SOFT = { sigma: 45, theta: 0.6 } // S: only the finest detail eased out
-const POOL = { sigma: 130, theta: 0.6 } // P: one soft oval
-
 /** local thickness (pixels): the largest inscribed disc covering each point, discs centred on the ridge of m */
 function thickness(m: Float64Array, W: number, H: number) {
   const N = W * H
@@ -219,17 +206,6 @@ export async function buildField(d: string, unit: number, box = { x: 537, y: 234
   const env = new Float32Array(N)
   const enc = (sd: number) => Math.max(0, Math.min(255, Math.round((0.5 - (sd * unit) / (2 * FIELD_R)) * 255)))
   ctx.setTransform(1, 0, 0, 1, 0, 0)
-  const pack = async (r: Float64Array, g: Float64Array, b: Float64Array | null) => {
-    const img = ctx.createImageData(W, H)
-    for (let i = 0; i < N; i++) {
-      img.data[i * 4] = enc(r[i])
-      img.data[i * 4 + 1] = enc(g[i])
-      img.data[i * 4 + 2] = b ? enc(b[i]) : 0
-      img.data[i * 4 + 3] = 255
-    }
-    ctx.putImageData(img, 0, 0)
-    return cv.convertToBlob({ type: 'image/png' })
-  }
   for (let i = 0; i < N; i++) env[i] = sdE[i] * unit
   // D: the dark spaces, E minus L (coverage arithmetic, so E minus D is L to the pixel)
   const covD = new Float64Array(N)
