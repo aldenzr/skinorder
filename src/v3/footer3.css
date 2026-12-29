@@ -1,6 +1,6 @@
 /* ───────────── Footer (Footer3.tsx) ─────────────
    The page's last section, in the site's own system: white like the page, the content width
-   every section uses (1360px between the page margins) with one hairline across its top in the
+   every section uses (page margin to page margin) with one hairline across its top in the
    site's line colour, and the shared type roles: the section heading (--fs-h2, Figtree Light),
    15px body for links and the help line, 13px for the small print. The button espresso
    (--btn) is the one accent: Join the list, the field's line on focus, hovers, the wordmark.
@@ -25,7 +25,7 @@
 /* the content width, with the hairline across exactly that width. Reviews ends in its own white
    space, so the line sits right after it, with as much room below it as above */
 .sf-in {
-  max-width: 1360px;
+  max-width: var(--content);
   margin-inline: auto;
   padding: clamp(72px, 6.6vw, 96px) 0 clamp(32px, 2.8vw, 40px);
   border-top: 1px solid var(--line, #e3e3e3);

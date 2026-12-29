@@ -8,7 +8,7 @@
   --sp-tile-h: #eeeeee;
 }
 .sp-in {
-  max-width: 1360px;
+  max-width: var(--content);
   margin: 0 auto;
 }
 .sp-tile.is-out img {

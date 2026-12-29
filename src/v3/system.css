@@ -44,6 +44,9 @@
   --head-gap: clamp(40px, 4vw, 64px); /* section heading → its content */
   /* page margin: never tighter than 24px on a phone, up to 64px on wide screens */
   --m: clamp(24px, 4vw, 64px);
+  /* content width: the Hero's. Every section's content runs from page margin to page margin, so
+     left and right edges line up down the page at every width (no narrower centred column) */
+  --content: 100%;
 }
 
 /* ── type roles ───────────────────────────────────────────── */

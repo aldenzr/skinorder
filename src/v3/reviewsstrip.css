@@ -8,14 +8,14 @@
   color: var(--ink);
 }
 
-/* the rotated title is gone; its column stays as space, so the strip keeps its place
-   (the column was one line of the title: --rss-t wide) */
+/* the rotated title is gone, and so is its column: the strip starts on the page margin,
+   like every other section */
 .rss {
-  grid-template-columns: var(--rss-t) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .rss-body {
-  grid-column: 2;
+  grid-column: 1;
   min-width: 0;
 }
 .rss-stage {

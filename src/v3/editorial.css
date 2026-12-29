@@ -8,7 +8,7 @@
   padding: 0 var(--m) clamp(96px, 9vw, 136px);
 }
 .ed-in {
-  max-width: 1360px;
+  max-width: var(--content);
   margin: 0 auto;
 }
 .ed-top {
