@@ -10,9 +10,9 @@ import { HEADING_IN } from '../lib/motion'
    section heading (HEADING_IN), the rest stays still. */
 
 const PLATES = [
-  { k: 'e/ed-ritual', alt: 'Skinorder Brightening Serum and Gel Cleanser on a sunlit ledge beside a clay vase' },
-  { k: 'e/ed-hand', alt: 'A hand holding a jar of Skinorder Moisturising Cream' },
-  { k: 'e/ed-plinth', alt: 'Skinorder Hydrating Serum, Brightening Serum and Gel Cream on a white plinth in a beam of light' },
+  { k: 'e/ed-shoot-cleanser', alt: 'Skinorder Brightening Serum and Gel Cleanser on a sunlit ledge beside a clay vase' },
+  { k: 'e/ed-shoot-linen', alt: 'A hand holding a jar of Skinorder Moisturising Cream' },
+  { k: 'e/ed-shoot-exfoliant', alt: 'Skinorder Hydrating Serum, Brightening Serum and Gel Cream on a white plinth in a beam of light' },
 ]
 
 export function Editorial() {

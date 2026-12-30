@@ -19,6 +19,9 @@ const jobs = [
   ...fs.readdirSync('assets-src/faces').filter((f) => f.startsWith('hold-')).map((f) => ({ src: 'assets-src/faces/' + f, key: 'f/' + f.replace('.png', ''), widths: [240, 480] })),
   // Section 3 editorial plates: Skinorder products in a plaster studio set, rendered locally in Blender (no photos, no AI).
   ...['ed-ritual', 'ed-hand', 'ed-plinth'].map(f => ({ src: `assets-src/editorial/${f}.jpg`, key: 'e/' + f, widths: [640, 1080, 1600, 2400] })),
+  // Section 3 editorial plates (Dec 30 photoshoot): user-selected Blender renders, used byte-for-byte as the sources.
+  // AVIF at q72: q62 smears the small label type.
+  ...['ed-shoot-cleanser', 'ed-shoot-linen', 'ed-shoot-exfoliant'].map(f => ({ src: `assets-src/editorial/${f}.jpg`, key: 'e/' + f, widths: [640, 1080, 1600], aq: 72 })),
   // Shop editorial photo: Pexels 6954633 by Olha Ruskykh (Pexels License), unedited original 3936x2624.
   { src: 'assets-src/stock/shop-ritual.jpg', key: 's/shop-ritual', widths: [640, 1080, 1600, 2400, 3200, 3840] },
   // Reviews photo: Pexels 6954624 by Olha Ruskykh (Pexels License), unedited original 2624x3936.
@@ -36,7 +39,7 @@ if (only) Object.assign(manifest, JSON.parse(fs.readFileSync('src/data/images.js
     for (const w of ws) {
       const base = path.join(OUT, `${j.key}-${w}`);
       const im = sharp(j.src).resize({ width: w });
-      await im.clone().avif({ quality: 62, effort: 4 }).toFile(base + '.avif');
+      await im.clone().avif({ quality: j.aq || 62, effort: 4 }).toFile(base + '.avif');
       await im.clone().webp({ quality: 84 }).toFile(base + '.webp');
     }
     manifest[j.key] = { w: meta.width, h: meta.height, widths: ws };
