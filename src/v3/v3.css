@@ -237,6 +237,11 @@
   align-items: center;
   color: var(--ink);
 }
+/* the wordmark is hidden at the top of the page until the hero name lands on it (heroMerge.ts);
+   a keyboard user who reaches it still sees what they are on */
+.o-logo:focus-visible {
+  opacity: 1 !important;
+}
 .o-links {
   display: flex;
   align-items: center;

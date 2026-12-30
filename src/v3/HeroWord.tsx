@@ -15,13 +15,17 @@ import wmMainRaw from '../assets/brand/skinorder-wordmark-main.svg?raw'
 const SW = 11
 const PATHS = wmMainRaw
   .match(/<path [^>]*\/>/g)!
-  .map((p) =>
+  .map((p, i) =>
     p
-      .replace(/stroke-width="[\d.]+"/, `stroke-width="${SW}"`)
+      // the weight is set once on the letter's group (WordGlyph), so it can change with one write
+      .replace(/ stroke-width="[\d.]+"/, '')
       .replace(/^<path d="M177\.2,-127\.2 a10\.8,10\.8 0 1 0 21\.6,0 a10\.8,10\.8 0 1 0 -21\.6,0/, () => {
         const r = (10.8 * SW) / 20
         return `<path d="M${188 - r},-127.2 a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 ${-2 * r},0`
-      }),
+      })
+      // the i–n stroke and the i's dot are named: on the way into the bar the stroke takes the bar
+      // wordmark's U-turn and the dot grows with the weight (heroMerge.ts, the look)
+      .replace(/^<path /, i === 4 ? '<path class="hz-in" ' : i === 5 ? '<path class="hz-dot" ' : '<path '),
   )
 const CLIP = wmMainRaw.match(/<clipPath[\s\S]*?<\/clipPath>/)![0]
 
@@ -41,21 +45,49 @@ const Y0 = -141
 const Y1 = 15
 const BOX = Y1 - Y0
 
+/** the light-to-page colour and fade every letter is drawn with. Defined once for the whole name
+    (both of its windows): every letter shares the wordmark's coordinates, so one gradient and one
+    mask serve them all, and the merge's look (heroMerge.ts) changes them with a handful of writes.
+    At the top of the page they are exactly the values below. */
+export const WORD_COL = 'hz-wm-col'
+export const WORD_FADE = 'hz-wm-fade'
+export const HERO_STOPS = ['#c49a83', '#c9a08a', '#ecd6c8']
+export const HERO_MASK = [0.72, 0.15] // the fade at the gradient's middle and lower stops
+export function WordDefs() {
+  const band = `x1="0" y1="${Y0}" x2="0" y2="${Y1 + 22}" gradientUnits="userSpaceOnUse"`
+  const mx = GLYPHS[0].x0 - 40
+  const mw = GLYPHS[GLYPHS.length - 1].x1 - mx + 40
+  return (
+    <svg
+      className="hz-defs"
+      width="0"
+      height="0"
+      style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}
+      aria-hidden
+      dangerouslySetInnerHTML={{
+        __html:
+          `<defs>` +
+          `<linearGradient id="${WORD_COL}" ${band}><stop offset="0" stop-color="${HERO_STOPS[0]}"/><stop offset=".42" stop-color="${HERO_STOPS[1]}"/><stop offset=".86" stop-color="${HERO_STOPS[2]}"/></linearGradient>` +
+          `<linearGradient id="${WORD_FADE}-g" ${band}><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff" stop-opacity="${HERO_MASK[0]}"/><stop offset=".86" stop-color="#fff" stop-opacity="${HERO_MASK[1]}"/></linearGradient>` +
+          `<mask id="${WORD_FADE}" maskUnits="userSpaceOnUse" x="${mx}" y="${Y0 - 20}" width="${mw}" height="${BOX + 40}"><rect x="${mx}" y="${Y0 - 20}" width="${mw}" height="${BOX + 40}" fill="url(#${WORD_FADE}-g)"/></mask>` +
+          `</defs>`,
+      }}
+    />
+  )
+}
+
 /** one letter of the wordmark, lit from above and fading into the page below, like the type before it.
     The colour is drawn opaque and the fade is a mask over the whole letter, so where strokes
-    cross (k, d) they read as one shape instead of doubling up. */
+    cross (k, d) they read as one shape instead of doubling up. Colour and fade: WordDefs. */
 export function WordGlyph({ g }: { g: (typeof GLYPHS)[number] }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const col = `hzc-${uid}`
-  const fade = `hzf-${uid}`
   const w = g.x1 - g.x0
   const inner = g.p
     .map((i) => PATHS[i])
     .join('')
-    .replaceAll('currentColor', `url(#${col})`)
+    .replaceAll('currentColor', `url(#${WORD_COL})`)
     .replaceAll('so-wm-', `hzw-${uid}-`)
-  const clip = CLIP.replaceAll('so-wm-', `hzw-${uid}-`)
-  const band = `x1="0" y1="${Y0}" x2="0" y2="${Y1 + 22}" gradientUnits="userSpaceOnUse"`
+  const clip = g.p.some((i) => PATHS[i].includes('clip-path')) ? `<defs>${CLIP.replaceAll('so-wm-', `hzw-${uid}-`)}</defs>` : ''
   return (
     <svg
       className="hz-glyph"
@@ -63,12 +95,7 @@ export function WordGlyph({ g }: { g: (typeof GLYPHS)[number] }) {
       style={{ ['--gw' as string]: w / BOX }}
       aria-hidden
       dangerouslySetInnerHTML={{
-        __html:
-          `<defs>${clip}` +
-          `<linearGradient id="${col}" ${band}><stop offset="0" stop-color="#c49a83"/><stop offset=".42" stop-color="#c9a08a"/><stop offset=".86" stop-color="#ecd6c8"/></linearGradient>` +
-          `<linearGradient id="${fade}-g" ${band}><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff" stop-opacity=".72"/><stop offset=".86" stop-color="#fff" stop-opacity=".15"/></linearGradient>` +
-          `<mask id="${fade}" maskUnits="userSpaceOnUse" x="${g.x0 - 20}" y="${Y0 - 20}" width="${w + 40}" height="${BOX + 40}"><rect x="${g.x0 - 20}" y="${Y0 - 20}" width="${w + 40}" height="${BOX + 40}" fill="url(#${fade}-g)"/></mask>` +
-          `</defs><g mask="url(#${fade})">${inner}</g>`,
+        __html: `${clip}<g class="hz-g" stroke-width="${SW}" mask="url(#${WORD_FADE})">${inner}</g>`,
       }}
     />
   )

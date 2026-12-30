@@ -97,6 +97,7 @@
 .hz-ch {
   display: block;
   overflow: hidden;
+  transform-origin: 0 0; /* the merge scales each letter from its top-left corner (heroMerge.ts) */
   padding: 0.06em 0 0.06em;
   /* each letter keeps its own layer while it shrinks into the bar, so the scroll only moves and
      scales it on the GPU instead of redrawing its masked strokes every frame */
@@ -112,6 +113,11 @@
   display: block;
   height: 0.72em;
   width: calc(0.72em * var(--gw));
+  overflow: visible;
+}
+/* the s's box starts at its thin stroke's edge; once the name is on its way into the bar the
+   heavier stroke may pass it */
+.hz.is-merging .hz-ch:first-of-type {
   overflow: visible;
 }
 
