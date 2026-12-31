@@ -27,8 +27,11 @@
   /* W: the content column; the word is sized from it and from the screen's height */
   --W: min(100cqw, 1360px);
   --F: min(calc(var(--W) * 0.24), 38svh);
+  /* the section meets the page margins like every other one; past 1360px of content the composition
+     (word, plate, the promises' columns) keeps its 1360px size, anchored to the right margin, and the
+     extra width goes to the quote's side and the first promise. At 1360px or less nothing moves. */
   width: 100%;
-  max-width: 1360px;
+  max-width: var(--content, 100%);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -65,7 +68,7 @@
   --t: 0%;
   --r: 0%;
   --b: 0%;
-  --l: calc(50% + 10px);
+  --l: calc(100% - var(--W) / 2 + 10px); /* = 50% + 10px when the stage is the composition's width */
 }
 .o4-word {
   position: absolute;
@@ -76,7 +79,7 @@
 .o4-word span {
   position: absolute;
   /* the f's ink starts 0.03em in, so the word's ink starts exactly on column 4 */
-  left: calc(25% + 5px - 0.03em);
+  left: calc(100% - var(--W) * 0.75 + 5px - 0.03em); /* = 25% + 5px when the stage is the composition's width */
   /* line-height 1 puts the baseline 0.85em down the line box: baseline 0.06em above the foot */
   bottom: calc(var(--F) * -0.09);
   font-family: var(--sans);
@@ -124,7 +127,9 @@
   margin: clamp(26px, 4.4svh, 46px) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* four equal columns at the composition's width; wider, the first takes the extra, so O · 02 still
+     starts under the word and U · 03 under the plate's edge */
+  grid-template-columns: minmax(0, 1fr) repeat(3, calc((var(--W) - 60px) / 4));
   column-gap: 20px; /* breaks the rule between columns, on the grid's own gutters */
 }
 .o4-letters li {

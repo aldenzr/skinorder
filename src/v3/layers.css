@@ -13,7 +13,20 @@
 :root.v3 .ry.ly.ry-is-pm {
   --ly-card: #86716a;
   --ly-line: rgba(247, 239, 233, 0.16);
-  --ly-2: rgba(247, 239, 233, 0.72);
+  /* text only, for AA (4.5:1) on the unchanged Night colours: the line and step numbers on the
+     band 4.7:1 (was 3.3:1); the tray a touch quieter so its unchosen word can reach 4.6:1 */
+  --ly-2: #f5eee9;
+  --ry-tray: rgba(255, 248, 243, 0.07);
+  --ry-tab: #fff;
+}
+/* on the plates' heads (#86716a) only white reaches AA: 4.6:1 (was 2.9–4.0:1) */
+:root.v3 .ry.ly.ry-is-pm .ly-head {
+  --ly-2: #fff;
+  color: #fff;
+}
+/* Morning's unchosen word on its tray: 5.0:1 (was 3.0:1) */
+:root.v3 .ry.ly:not(.ry-is-pm) {
+  --ry-tab: rgba(16, 15, 13, 0.62);
 }
 .ly-stick {
   position: sticky;

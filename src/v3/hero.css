@@ -252,14 +252,14 @@
   text-align: center;
 }
 .hz-card-n {
-  font-size: 10.5px;
+  font-size: 11.5px; /* a step up for legibility (was 10.5px) */
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.005em;
 }
 .hz-card-p {
-  font-size: 9.5px;
-  color: var(--hz-mute);
+  font-size: 10.5px; /* was 9.5px */
+  color: #74655c; /* the muted brown a shade deeper: 4.8:1 even at the card's edge (was 4.1:1) */
   font-variant-numeric: tabular-nums;
 }
 /* ── bottom left: one figure, the brands, the promise (after Sincère's stat corner) ── */
@@ -428,10 +428,10 @@
     inset: 7% 0 37%;
   }
   .hz-card-n {
-    font-size: 10px;
+    font-size: 11px;
   }
   .hz-card-p {
-    font-size: 9px;
+    font-size: 10px;
   }
   .hz-lead {
     position: relative;

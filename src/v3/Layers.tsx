@@ -89,8 +89,8 @@ const TEX_PM: Partial<Record<StepId, Pic>> = {
   hydrate: pic('l8/pm-hydrate'),
 }
 const DAY = {
-  am: { name: 'Morning', body: 'Refresh, hydrate and prepare your skin for the day ahead, in a few light, gentle steps.' },
-  pm: { name: 'Night', body: 'Calm and nourish your skin at the end of the day, and let it restore overnight.' },
+  am: { name: 'Morning', word: 'start', body: 'Refresh, hydrate and prepare your skin for the day ahead, in a few light, gentle steps.' },
+  pm: { name: 'Night', word: 'end', body: 'Calm and nourish your skin at the end of the day, and let it restore overnight.' },
 } as const
 const SLOTS = 4 // the section is always built for four plates
 const inNight = (id: StepId) => id !== 'protect'
@@ -147,11 +147,17 @@ export function Layers() {
   // so they never pass through a low-contrast mid-tone against the changing band
   const [dips, setDips] = useState(0)
   const partNow = useRef<Daypart>('am')
+  // the headline's one changing word (start / end) turns at the dip's low point, when the words are out
+  const [titlePart, setTitlePart] = useState<Daypart>('am')
+  const titleTimer = useRef(0)
   const choose = (x: Daypart) => {
     if (x === partNow.current) return
     partNow.current = x
     setPart(x)
     setDips((n) => n + 1)
+    clearTimeout(titleTimer.current)
+    if (reduce) setTitlePart(x)
+    else titleTimer.current = window.setTimeout(() => setTitlePart(partNow.current), 210)
   }
   const reduce = !!useReducedMotion()
   const sec = useRef<HTMLElement>(null)
@@ -231,7 +237,7 @@ export function Layers() {
         <div className="ly-in">
           <div className="ly-copy">
             <h2 id="ry-title" className="ry-title">
-              A softer start <br className="ry-br" />
+              A softer {DAY[titlePart].word} <br className="ry-br" />
               to your day.
             </h2>
             <div className="ry-switch ly-switch" role="tablist" aria-label="Time of day">
