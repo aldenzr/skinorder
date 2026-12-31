@@ -43,6 +43,8 @@
   --nav-bar: 84px; /* the bar itself, at the top of the page */
   --nav-bar-s: 64px; /* the bar once scrolled */
   --promo-h: 0px;
+  /* a menu link lands its section right under the scrolled bar, at every width (was nav-h + 8: a strip of the section above showed) */
+  scroll-padding-top: var(--nav-bar-s);
 
   --l1: #cbbcff;
   --l2: #ffbfdc;

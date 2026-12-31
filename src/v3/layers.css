@@ -2,7 +2,7 @@
 :root.v3 .ry.ly {
   --ly-card: #fff;
   --ly-line: rgba(16, 15, 13, 0.1);
-  --ly-2: #737373;
+  --ly-2: #6e6e6e; /* #737373 is 4.47:1 on this warm white; this is 4.7:1 (AA), the same quiet grey */
   display: block;
   min-height: 0;
   padding: 0 var(--m);

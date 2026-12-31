@@ -194,7 +194,7 @@ export function Intro() {
     else markReady()
     const failsafe = setTimeout(markReady, 3200)
     // the symbol's two distance fields, made once from its path, off the page's thread
-    const useField = async (f: LogoField) => {
+    const applyField = async (f: LogoField) => {
       if (!alive) return
       shape = f
       mE.current!.setAttribute('d', f.pathE)
@@ -203,10 +203,10 @@ export function Intro() {
     }
     const unit = innerWidth < 700 ? 3 : 2
     let worker: Worker | null = null
-    const onPage = () => buildField(SYM_D, unit).then(useField, () => end())
+    const onPage = () => buildField(SYM_D, unit).then(applyField, () => end())
     try {
       worker = new Worker(new URL('./logoFieldWorker.ts', import.meta.url), { type: 'module' })
-      worker.onmessage = (e) => (e.data.ok ? useField(e.data.f) : onPage(), worker?.terminate())
+      worker.onmessage = (e) => (e.data.ok ? applyField(e.data.f) : onPage(), worker?.terminate())
       worker.onerror = () => (onPage(), worker?.terminate())
       worker.postMessage({ d: SYM_D, unit })
     } catch {
