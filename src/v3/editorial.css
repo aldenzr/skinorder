@@ -132,7 +132,9 @@
       var(--ed-pt) + 2.2 * var(--fs-h2) + var(--ed-sub-m) + var(--ed-lines) *
         var(--lh-lead) * var(--fs-lead) + var(--ed-gap) + var(--ed-pb)
     );
-    padding-bottom: var(--ed-pb);
+    /* the plates still fit the screen as above (--ed-pb); the space under them that the
+       next section meets follows the page's section rhythm */
+    padding-bottom: clamp(96px, 9vw, 136px);
   }
   .ed-top {
     padding: var(--ed-pt) 0 var(--ed-gap);
